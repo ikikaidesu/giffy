@@ -1,0 +1,23 @@
+﻿<Window x:Class="giffy.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:giffy"
+        mc:Ignorable="d"
+        xmlns:e="clr-namespace:giffy.view.elements"
+        Title="Giffy" MinHeight="600" MinWidth="800" Background="#1E1E2E">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="75"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <e:v_sideBarNav Grid.Column="0" 
+                        goToGifsCommand="{Binding goToGifPageCommand}"
+                        goToDiscoverCommand="{Binding goToDiscoverPageCommand}"
+                        goToSettingsCommand="{Binding goToSettingsCommand}"/>
+
+        <ContentControl Grid.Column="1"  Content="{Binding currentView}"/>
+    </Grid>
+</Window>

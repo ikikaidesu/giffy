@@ -1,0 +1,34 @@
+﻿<Application x:Class="giffy.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:giffy"
+             xmlns:view="clr-namespace:giffy.view"
+             xmlns:vm="clr-namespace:giffy.viewModel"
+             xmlns:cnvtr="clr-namespace:giffy.utilities.converters">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/utilities/styles/s_toggleButton.xaml"/>
+                <ResourceDictionary Source="/utilities/styles/s_radioButton.xaml"/>
+
+                <ResourceDictionary Source="/utilities/data/icons.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <cnvtr:cnvtr_enumPagesToBoolConverter x:Key="enumPagesToBoolConverter"/>
+            
+            
+            <DataTemplate DataType="{x:Type vm:vm_gifs}">
+                <view:v_gifs/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type vm:vm_discover}">
+                <view:v_discover/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type vm:vm_settings}">
+                <view:v_settings/>
+            </DataTemplate>
+            
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
