@@ -5,11 +5,181 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:giffy.view"
              mc:Ignorable="d" 
-             d:DesignHeight="600" d:DesignWidth="800">
+             xmlns:el="clr-namespace:giffy.view.elements"
+             d:DesignHeight="600" d:DesignWidth="725">
     <Grid>
-        <TextBlock Text="{Binding Text}" 
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- верхняя часть -->
+        <StackPanel Orientation="Vertical"
+                    Margin="15,0,15,0"
+                    Grid.Row="0">
+            <TextBlock Text="Ваши gif" 
                    Foreground="White"
-                   VerticalAlignment="Center"
-                   HorizontalAlignment="Center"/>
+                   FontSize="32"
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Top"/>
+            <Grid Margin="0,25,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="0.5*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="Станьте твоцом собственных мемов, пускай их никто и не увидит..."
+                           TextWrapping="Wrap"
+                           Grid.Column="0"
+                           Foreground="#D9D9D9"
+                           FontSize="18"
+                           />
+                <Button HorizontalAlignment="Right"
+                        Grid.Column="1"
+                        Style="{StaticResource button_transparent}"
+                        VerticalAlignment="Top">
+
+                    <Border CornerRadius="5"
+                            Background="#CBA6F7"
+                            Padding="10">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource iconPlus}"
+                                  Fill="#1E1E2E"
+                                  Height="16"
+                                  Width="16"
+                                  Stretch="Uniform"
+                                  Margin="0,0,5,0"/>
+
+                            <TextBlock Text="Создать"
+                                       Grid.Column="0"
+                                       Foreground="#1E1E2E"
+                                       FontSize="16"/>
+                        </StackPanel>
+                    </Border>
+                </Button>
+            </Grid>
+
+            <Border Height="1"
+                    Background="#D9D9D9"
+                    Margin="0,15,0,0"
+                    CornerRadius="1"/>
+        </StackPanel>
+        
+        <!-- нижняя часть -->
+        <ListView Grid.Row="1" 
+                  Margin="15,30,15,0"
+                  Style="{StaticResource listView_default}"
+                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                  ScrollViewer.VerticalScrollBarVisibility="Visible"
+                  d:ItemsSource="{d:SampleData ItemCount=3}">
+
+            <ListView.Template>
+                <ControlTemplate>
+                    <ScrollViewer Style="{StaticResource scrollViewer_default}">
+                            <ItemsPresenter />
+                        </ScrollViewer>
+                </ControlTemplate>
+            </ListView.Template>
+            
+            <ListView.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel>
+                        
+                    </WrapPanel>
+                </ItemsPanelTemplate>
+            </ListView.ItemsPanel>
+
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border Padding="5"
+                            Background="#252538"
+                            MinWidth="326"
+                            CornerRadius="10"
+                            Width="326">
+                        <StackPanel Orientation="Vertical">
+                            <Border Height="175">
+                                <Border.Background>
+                                    <ImageBrush d:ImageSource="/utilities/data/images/c632c49a-c474-4e11-99c2-84c1260c60f8.png"
+                                                ImageSource="{Binding path}"
+                                                Stretch="UniformToFill"/>
+                                </Border.Background>
+
+                                <Grid VerticalAlignment="Top">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Background="#BF067B00"
+                                            Grid.Column="0"
+                                            Style="{StaticResource border_gifsButtons}"
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Left"
+                                            Margin="5,5,0,0">
+                                        <TextBlock d:Text="F12" 
+                                                   Text="{Binding bind}"
+                                                   Foreground="#FF0DFF00" 
+                                                   FontSize="12"/>
+                                    </Border>
+
+                                    <StackPanel Orientation="Horizontal" 
+                                                Grid.Column="1"
+                                                HorizontalAlignment="Right"
+                                                Margin="0,5,5,0">
+                                        <Button Style="{StaticResource button_transparent}">
+                                            <Border Background="#BF7C0000" 
+                                                    Style="{StaticResource border_gifsButtons}"
+                                                    Margin="0,0,5,0">
+                                                <Path Data="{StaticResource iconTrash}"
+                                                      Stroke="#FF0000"
+                                                      Height="16"
+                                                      Width="16"
+                                                      Stretch="Uniform"/>
+                                            </Border>
+                                        </Button>
+                                        <Button Style="{StaticResource button_transparent}">
+                                            <Border Background="#BF806C00" 
+                                                    Style="{StaticResource border_gifsButtons}">
+                                                <Path Data="{StaticResource iconEdit}"
+                                                        Stroke="#FFD700"
+                                                        Height="16"
+                                                        Width="16"
+                                                        Stretch="Uniform"/>
+                                            </Border>
+                                        </Button>
+                                    </StackPanel>
+
+                                </Grid>
+
+                            </Border>
+                            <Grid Margin="0,10,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock d:Text="жесткий килл круто ffffffffffffffff ffffff"
+                                           Text="{Binding name}"
+                                           TextWrapping="Wrap"
+                                           Grid.Column="0"
+                                           FontSize="14"
+                                           Foreground="White"/>
+
+                                <TextBlock d:Text="10 августа 2026"
+                                           Text="{Binding date}"
+                                           Grid.Column="1"
+                                           FontSize="12"
+                                           Margin="10,0,0,0"
+                                           Foreground="#D9D9D9"
+                                           VerticalAlignment="Top"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <!--<el:v_gifDelete Grid.RowSpan="2"/>-->
+
     </Grid>
 </UserControl>

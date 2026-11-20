@@ -63,6 +63,9 @@
     <Compile Include="viewModel\vm_gifs.cs" />
     <Compile Include="viewModel\vm_navigation.cs" />
     <Compile Include="viewModel\vm_settings.cs" />
+    <Compile Include="view\elements\v_gifDelete.xaml.cs">
+      <DependentUpon>v_gifDelete.xaml</DependentUpon>
+    </Compile>
     <Compile Include="view\elements\v_sideBarNav.xaml.cs">
       <DependentUpon>v_sideBarNav.xaml</DependentUpon>
     </Compile>
@@ -91,11 +94,43 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="utilities\styles\s_border.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="utilities\styles\s_button.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="utilities\styles\s_grid.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="utilities\styles\s_listView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="utilities\styles\s_radioButton.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="utilities\styles\s_scrollBar.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="utilities\styles\s_scrollViewer.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="utilities\styles\s_textblock.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="utilities\styles\s_toggleButton.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="view\elements\v_gifDelete.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -144,6 +179,9 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="models\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="utilities\data\images\c632c49a-c474-4e11-99c2-84c1260c60f8.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

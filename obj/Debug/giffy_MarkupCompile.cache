@@ -10,11 +10,11 @@ none
 false
 DEBUG;TRACE
 E:\бебра 2\giffy\App.xaml
-8-1752076203
+16-2011327127
 
-17264909849
+18-2015832527
 13-38814620
-MainWindow.xaml;utilities\data\icons.xaml;utilities\styles\s_radioButton.xaml;utilities\styles\s_toggleButton.xaml;view\elements\v_sideBarNav.xaml;view\v_discover.xaml;view\v_gifs.xaml;view\v_settings.xaml;
+MainWindow.xaml;utilities\data\icons.xaml;utilities\styles\s_border.xaml;utilities\styles\s_button.xaml;utilities\styles\s_grid.xaml;utilities\styles\s_listView.xaml;utilities\styles\s_radioButton.xaml;utilities\styles\s_scrollBar.xaml;utilities\styles\s_scrollViewer.xaml;utilities\styles\s_textblock.xaml;utilities\styles\s_toggleButton.xaml;view\elements\v_gifDelete.xaml;view\elements\v_sideBarNav.xaml;view\v_discover.xaml;view\v_gifs.xaml;view\v_settings.xaml;
 
 False
 

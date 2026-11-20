@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:giffy"
         mc:Ignorable="d"
         xmlns:e="clr-namespace:giffy.view.elements"
-        Title="Giffy" MinHeight="600" MinWidth="800" Background="#1E1E2E">
+        Title="Giffy" MinHeight="600" Height="600" MinWidth="800" Width="800" Background="#1E1E2E">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="75"/>

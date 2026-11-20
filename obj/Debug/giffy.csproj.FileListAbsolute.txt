@@ -26,3 +26,12 @@ E:\бебра 2\giffy\obj\Debug\utilities\styles\s_toggleButton.baml
 E:\бебра 2\giffy\obj\Debug\view\v_discover.g.cs
 E:\бебра 2\giffy\obj\Debug\view\v_discover.baml
 E:\бебра 2\giffy\obj\Debug\utilities\styles\s_radioButton.baml
+E:\бебра 2\giffy\obj\Debug\utilities\styles\s_listView.baml
+E:\бебра 2\giffy\obj\Debug\utilities\styles\s_scrollViewer.baml
+E:\бебра 2\giffy\obj\Debug\utilities\styles\s_border.baml
+E:\бебра 2\giffy\obj\Debug\utilities\styles\s_button.baml
+E:\бебра 2\giffy\obj\Debug\utilities\styles\s_grid.baml
+E:\бебра 2\giffy\obj\Debug\utilities\styles\s_textblock.baml
+E:\бебра 2\giffy\obj\Debug\view\elements\v_gifDelete.g.cs
+E:\бебра 2\giffy\obj\Debug\view\elements\v_gifDelete.baml
+E:\бебра 2\giffy\obj\Debug\utilities\styles\s_scrollBar.baml

@@ -28,7 +28,8 @@
                              Margin="0,0,0,15"
                              Style="{StaticResource radioButton_sideBarNav}"
                              Tag="{StaticResource iconGifPage}"
-                             Command="{Binding goToGifsCommand, ElementName=sideBarNav}"/>
+                             Command="{Binding goToGifsCommand, ElementName=sideBarNav}"
+                             IsChecked="True"/>
 
                 <RadioButton GroupName="sideBarNav"
                              Margin="0,0,0,15"
