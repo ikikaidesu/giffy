@@ -3,52 +3,56 @@
   "WorkspaceRootPath": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|e:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\styles\\s_scrollviewer.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|solutionrelative:utilities\\styles\\s_scrollviewer.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|e:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\view\\v_gifs.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|solutionrelative:view\\v_gifs.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|solutionrelative:app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|e:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\styles\\s_scrollbar.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|solutionrelative:utilities\\styles\\s_scrollbar.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|e:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\styles\\s_grid.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|solutionrelative:utilities\\styles\\s_grid.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|e:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\view\\elements\\v_gifdelete.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|solutionrelative:view\\elements\\v_gifdelete.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|e:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|solutionrelative:mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|e:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\view\\elements\\v_addeditgif.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|solutionrelative:view\\elements\\v_addeditgif.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|e:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\styles\\s_textblock.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|solutionrelative:utilities\\styles\\s_textblock.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|e:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\view\\elements\\v_gifaddeditbind.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|solutionrelative:view\\elements\\v_gifaddeditbind.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|e:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\view\\elements\\v_gifdelete.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|solutionrelative:view\\elements\\v_gifdelete.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|e:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\styles\\s_border.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|solutionrelative:utilities\\styles\\s_border.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|e:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\styles\\s_button.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|solutionrelative:utilities\\styles\\s_button.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\view\\v_gifs.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|solutionrelative:view\\v_gifs.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|e:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\styles\\s_listview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|solutionrelative:utilities\\styles\\s_listview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|e:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\models\\m_gifs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|solutionrelative:models\\m_gifs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|solutionrelative:app.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|e:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\styles\\s_image.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|solutionrelative:utilities\\styles\\s_image.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|e:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\styles\\s_textbox.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|solutionrelative:utilities\\styles\\s_textbox.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\data\\icons.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
       "RelativeMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|solutionrelative:utilities\\data\\icons.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|e:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\viewmodel\\vm_gifs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|solutionrelative:viewmodel\\vm_gifs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E745C762-AC93-4FC8-B786-4191FC782A3B}|giffy.csproj|solutionrelative:mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     }
   ],
   "DocumentGroupContainers": [
@@ -58,119 +62,95 @@
       "DocumentGroups": [
         {
           "DockedHeight": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "s_scrollBar.xaml",
-              "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\styles\\s_scrollBar.xaml",
-              "RelativeDocumentMoniker": "utilities\\styles\\s_scrollBar.xaml",
-              "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\styles\\s_scrollBar.xaml",
-              "RelativeToolTip": "utilities\\styles\\s_scrollBar.xaml",
+              "DocumentIndex": 2,
+              "Title": "v_gifAddEditBind.xaml",
+              "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\view\\elements\\v_gifAddEditBind.xaml",
+              "RelativeDocumentMoniker": "view\\elements\\v_gifAddEditBind.xaml",
+              "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\view\\elements\\v_gifAddEditBind.xaml",
+              "RelativeToolTip": "view\\elements\\v_gifAddEditBind.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-11-20T17:21:15.517Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "s_scrollViewer.xaml",
-              "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\styles\\s_scrollViewer.xaml",
-              "RelativeDocumentMoniker": "utilities\\styles\\s_scrollViewer.xaml",
-              "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\styles\\s_scrollViewer.xaml",
-              "RelativeToolTip": "utilities\\styles\\s_scrollViewer.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-11-20T17:18:16.073Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "s_grid.xaml",
-              "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\styles\\s_grid.xaml",
-              "RelativeDocumentMoniker": "utilities\\styles\\s_grid.xaml",
-              "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\styles\\s_grid.xaml",
-              "RelativeToolTip": "utilities\\styles\\s_grid.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-11-20T16:50:18.886Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "s_textblock.xaml",
-              "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\styles\\s_textblock.xaml",
-              "RelativeDocumentMoniker": "utilities\\styles\\s_textblock.xaml",
-              "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\styles\\s_textblock.xaml",
-              "RelativeToolTip": "utilities\\styles\\s_textblock.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-11-20T16:47:36.283Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "v_gifDelete.xaml",
-              "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\view\\elements\\v_gifDelete.xaml",
-              "RelativeDocumentMoniker": "view\\elements\\v_gifDelete.xaml",
-              "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\view\\elements\\v_gifDelete.xaml",
-              "RelativeToolTip": "view\\elements\\v_gifDelete.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-11-20T16:40:58.941Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "MainWindow.xaml",
-              "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\MainWindow.xaml",
-              "RelativeDocumentMoniker": "MainWindow.xaml",
-              "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\MainWindow.xaml",
-              "RelativeToolTip": "MainWindow.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-11-20T16:36:29.389Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "s_button.xaml",
-              "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\styles\\s_button.xaml",
-              "RelativeDocumentMoniker": "utilities\\styles\\s_button.xaml",
-              "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\styles\\s_button.xaml",
-              "RelativeToolTip": "utilities\\styles\\s_button.xaml",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-11-20T16:32:03.458Z",
+              "WhenOpened": "2026-11-22T14:18:46.524Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 8,
+              "Title": "s_image.xaml",
+              "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\styles\\s_image.xaml",
+              "RelativeDocumentMoniker": "utilities\\styles\\s_image.xaml",
+              "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\styles\\s_image.xaml",
+              "RelativeToolTip": "utilities\\styles\\s_image.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-22T13:50:40.5Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
               "Title": "s_border.xaml",
               "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\styles\\s_border.xaml",
               "RelativeDocumentMoniker": "utilities\\styles\\s_border.xaml",
               "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\styles\\s_border.xaml",
               "RelativeToolTip": "utilities\\styles\\s_border.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-11-20T16:22:32.66Z",
+              "WhenOpened": "2026-11-22T12:05:20.447Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "s_listView.xaml",
-              "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\styles\\s_listView.xaml",
-              "RelativeDocumentMoniker": "utilities\\styles\\s_listView.xaml",
-              "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\styles\\s_listView.xaml",
-              "RelativeToolTip": "utilities\\styles\\s_listView.xaml",
+              "DocumentIndex": 9,
+              "Title": "s_textbox.xaml",
+              "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\styles\\s_textbox.xaml",
+              "RelativeDocumentMoniker": "utilities\\styles\\s_textbox.xaml",
+              "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\styles\\s_textbox.xaml",
+              "RelativeToolTip": "utilities\\styles\\s_textbox.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-11-20T16:03:50.211Z",
+              "WhenOpened": "2026-11-22T12:08:34.142Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "s_textblock.xaml",
+              "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\styles\\s_textblock.xaml",
+              "RelativeDocumentMoniker": "utilities\\styles\\s_textblock.xaml",
+              "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\styles\\s_textblock.xaml",
+              "RelativeToolTip": "utilities\\styles\\s_textblock.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-22T12:05:11.766Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "v_addEditGif.xaml",
+              "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\view\\elements\\v_addEditGif.xaml",
+              "RelativeDocumentMoniker": "view\\elements\\v_addEditGif.xaml",
+              "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\view\\elements\\v_addEditGif.xaml",
+              "RelativeToolTip": "view\\elements\\v_addEditGif.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-22T12:03:53.796Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "v_gifDelete.xaml",
+              "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\view\\elements\\v_gifDelete.xaml",
+              "RelativeDocumentMoniker": "view\\elements\\v_gifDelete.xaml",
+              "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\view\\elements\\v_gifDelete.xaml",
+              "RelativeToolTip": "view\\elements\\v_gifDelete.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-22T12:06:22.738Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
               "Title": "v_gifs.xaml",
               "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\view\\v_gifs.xaml",
               "RelativeDocumentMoniker": "view\\v_gifs.xaml",
@@ -183,6 +163,32 @@
             {
               "$type": "Document",
               "DocumentIndex": 11,
+              "Title": "vm_gifs.cs",
+              "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\viewModel\\vm_gifs.cs",
+              "RelativeDocumentMoniker": "viewModel\\vm_gifs.cs",
+              "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\viewModel\\vm_gifs.cs",
+              "RelativeToolTip": "viewModel\\vm_gifs.cs",
+              "ViewState": "AgIAABsAAAAAAAAAAAAIwCgAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-22T11:41:03.325Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "m_gifs.cs",
+              "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\models\\m_gifs.cs",
+              "RelativeDocumentMoniker": "models\\m_gifs.cs",
+              "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\models\\m_gifs.cs",
+              "RelativeToolTip": "models\\m_gifs.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-22T11:35:27.222Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
               "Title": "icons.xaml",
               "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\utilities\\data\\icons.xaml",
               "RelativeDocumentMoniker": "utilities\\data\\icons.xaml",
@@ -194,7 +200,19 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 12,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "MainWindow.xaml",
+              "ToolTip": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\MainWindow.xaml",
+              "RelativeToolTip": "MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-11-20T16:36:29.389Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
               "Title": "App.xaml",
               "DocumentMoniker": "E:\\\u0431\u0435\u0431\u0440\u0430 2\\giffy\\App.xaml",
               "RelativeDocumentMoniker": "App.xaml",

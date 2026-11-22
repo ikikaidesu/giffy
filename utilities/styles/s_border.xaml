@@ -8,6 +8,25 @@
     <Style TargetType="Border" x:Key="border_gifDeletePopupButton">
         <Setter Property="CornerRadius" Value="5"/>
         <Setter Property="Padding" Value="5"/>
-        <Setter Property="Width" Value="50"/>
+        <Setter Property="Width" Value="75"/>
     </Style>
+
+    <Style TargetType="Border" x:Key="border_gifAddEditFile">
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="Padding" Value="10"/>
+        <Setter Property="Background" Value="#2A2A3E"/>
+        <Setter Property="Height" Value="50"/>
+    </Style>
+
+    <Style TargetType="Border" x:Key="border_gifAddEditBind">
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="Padding" Value="15"/>
+        <Setter Property="Background" Value="#2A2A3E"/>
+    </Style>
+
+    <Style TargetType="Border" x:Key="border_gifAddEditBindBack">
+        <Setter Property="CornerRadius" Value="5"/>
+        <Setter Property="Padding" Value="5"/>
+    </Style>
+
 </ResourceDictionary>

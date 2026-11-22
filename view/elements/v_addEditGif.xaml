@@ -1,0 +1,68 @@
+﻿<UserControl x:Class="giffy.view.elements.v_addEditGif"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:giffy.view.elements"
+             mc:Ignorable="d" 
+             xmlns:el="clr-namespace:giffy.view.elements"
+             d:DesignHeight="600" d:DesignWidth="725">
+    <Grid>
+        <Grid Style="{StaticResource Grid_backgroundFade}"/>
+
+        <Border Padding="20,20,0,20"
+                Background="#252538"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                CornerRadius="10"
+                Width="650"
+                Height="500">
+            <ScrollViewer Style="{StaticResource scrollViewer_default}"> 
+                <StackPanel Orientation="Vertical"
+                            Margin="0,0,15,0">
+
+                    <!-- выбор файла -->
+                    <StackPanel Orientation="Vertical">
+                        <TextBlock Text="Файл видео(только .gif и .webm) " 
+                               Style="{StaticResource TextBlock_gifAddEditPopupButton}"/>
+                        <ContentControl Style="{StaticResource ContentControl_gifAddEditFile}"/>
+                        <Image Style="{StaticResource image_gifAddEditFile}"
+                           HorizontalAlignment="Left"
+                           d:Source="E:\бебра 2\giffy\utilities\data\images\cat-yes-sir.gif"
+                           Source="{Binding path}">
+                        </Image>
+                    </StackPanel>
+
+                    <!-- бинд -->
+                    <StackPanel Orientation="Vertical"
+                            Margin="0,25,0,0">
+                        <TextBlock Text="Выберите клавишу для привязки" 
+                               Style="{StaticResource TextBlock_gifAddEditPopupButton}"/>
+                        <Button Style="{StaticResource button_transparent}">
+                            <Border Margin="0,10,0,0" 
+                                    HorizontalAlignment="Left"
+                                    Style="{StaticResource border_gifAddEditBind}">
+                                <TextBlock Text="Бинд" 
+                                           FontSize="24"
+                                           Foreground="White"/>
+                            </Border>
+                        </Button>
+                    </StackPanel>
+
+                    <!-- название -->
+                    <StackPanel Orientation="Vertical"
+                            Margin="0,25,0,0">
+                        <TextBlock Text="Название" 
+                               Style="{StaticResource TextBlock_gifAddEditPopupButton}"/>
+                        <TextBox Margin="0,10,0,0"
+                             Tag="Введите название..."
+                             Style="{StaticResource TextBox_gifAddEditPopupButton}"/>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!--<el:v_gifAddEditBind />-->
+
+    </Grid>
+</UserControl>

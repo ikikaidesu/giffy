@@ -24,5 +24,12 @@ namespace giffy.view.elements
         {
             InitializeComponent();
         }
+
+        public ICommand closeCommand
+        {
+            get => (ICommand)GetValue(closeCommandProperty);
+            set => SetValue(closeCommandProperty, value);
+        }
+        public static readonly DependencyProperty closeCommandProperty = DependencyProperty.Register("closeCommand", typeof(ICommand), typeof(v_gifDelete), new PropertyMetadata(default));
     }
 }

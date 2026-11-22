@@ -67,16 +67,17 @@
         
         <!-- нижняя часть -->
         <ListView Grid.Row="1" 
-                  Margin="15,30,15,0"
+                  Margin="15,30,15,15"
                   Style="{StaticResource listView_default}"
                   ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                   ScrollViewer.VerticalScrollBarVisibility="Visible"
+                  ItemsSource="{Binding gifs}"
                   d:ItemsSource="{d:SampleData ItemCount=3}">
 
             <ListView.Template>
                 <ControlTemplate>
                     <ScrollViewer Style="{StaticResource scrollViewer_default}">
-                            <ItemsPresenter />
+                            <ItemsPresenter/>
                         </ScrollViewer>
                 </ControlTemplate>
             </ListView.Template>
@@ -92,12 +93,14 @@
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <Border Padding="5"
+                            Margin="0"
                             Background="#252538"
-                            MinWidth="326"
                             CornerRadius="10"
-                            Width="326">
+                            Width="320"
+                            Height="235">
                         <StackPanel Orientation="Vertical">
-                            <Border Height="175">
+                            <Border MinHeight="175" 
+                                    Height="175">
                                 <Border.Background>
                                     <ImageBrush d:ImageSource="/utilities/data/images/c632c49a-c474-4e11-99c2-84c1260c60f8.png"
                                                 ImageSource="{Binding path}"
@@ -126,7 +129,8 @@
                                                 Grid.Column="1"
                                                 HorizontalAlignment="Right"
                                                 Margin="0,5,5,0">
-                                        <Button Style="{StaticResource button_transparent}">
+                                        <Button Style="{StaticResource button_transparent}"
+                                                Command="{Binding DataContext.openDeleteGifCommand,RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}">
                                             <Border Background="#BF7C0000" 
                                                     Style="{StaticResource border_gifsButtons}"
                                                     Margin="0,0,5,0">
@@ -166,7 +170,7 @@
                                            Foreground="White"/>
 
                                 <TextBlock d:Text="10 августа 2026"
-                                           Text="{Binding date}"
+                                           Text="{Binding createDate}"
                                            Grid.Column="1"
                                            FontSize="12"
                                            Margin="10,0,0,0"
@@ -179,7 +183,10 @@
             </ListView.ItemTemplate>
         </ListView>
 
-        <!--<el:v_gifDelete Grid.RowSpan="2"/>-->
+        <el:v_gifDelete Grid.RowSpan="2" 
+                        closeCommand="{Binding closeDeleteGidCommand}"
+                        Visibility="{Binding deleteGifVisibility, Converter={StaticResource boolVisibilityConverter}}" 
+                        d:Visibility="Hidden"/>
 
     </Grid>
 </UserControl>

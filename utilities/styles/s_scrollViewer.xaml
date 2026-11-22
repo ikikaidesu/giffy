@@ -2,9 +2,9 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Style TargetType="ScrollViewer" x:Key="scrollViewer_default">
         
-        <!--<Style.Resources>
-            <Style TargetType="ScrollBar" BasedOn="{StaticResource scrollBar_default}"/>
-        </Style.Resources>-->
+        <Style.Resources>
+            <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource scrollBar_default}"/>
+        </Style.Resources>
         
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
@@ -33,6 +33,7 @@
                             Maximum="{TemplateBinding ScrollableHeight}"
                             ViewportSize="{TemplateBinding ViewportHeight}"
                             Value="{TemplateBinding VerticalOffset}"
+                            Width="6"
                             Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"/>
                     </Grid>
                 </ControlTemplate>

@@ -1,0 +1,53 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style TargetType="ContentControl" x:Key="ContentControl_gifAddEditFile">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border Style="{StaticResource border_gifAddEditFile}"
+                            Margin="0,10,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Button Style="{StaticResource button_transparent}">
+                                <Grid>
+                                    <Path Data="{StaticResource iconFile}"
+                                          Stroke="White"
+                                          Height="32"
+                                          Width="32"
+                                          Stretch="Uniform"/>
+                                </Grid>
+                            </Button>
+
+                            <Grid Margin="15,0,0,0">
+                                <TextBlock Foreground="White"
+                                           Text="{Binding path}"
+                                           FontSize="16"
+                                           VerticalAlignment="Center"
+                                           Margin="1,0,50,0"
+                                           x:Name="NameBox"
+                                           Width="auto"/>
+                                <!--добавим текст блок который будет исчезать при нажатии-->
+                                <TextBlock IsHitTestVisible="False"
+                                           Text="Выберите файл..."
+                                           Foreground="Gray"
+                                           FontSize="20"
+                                           VerticalAlignment="Center">
+                                    <TextBlock.Style>
+                                        <Style TargetType="{x:Type TextBlock}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Text, ElementName=NameBox}" Value="">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                            <Setter Property="Visibility" Value="Hidden"/>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

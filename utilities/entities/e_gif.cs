@@ -1,0 +1,66 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace giffy.utilities.entities
+{
+    public class e_gif : mainViewModel
+    {
+        private int _id;
+        public int id
+        {
+            get { return _id; }
+            set
+            {
+                _id = value;
+                OnPropertyChanged(nameof(id));
+            }
+        }
+
+        private string _path;
+        public string path
+        {
+            get { return _path; }
+            set
+            {
+                _path = value;
+                OnPropertyChanged(nameof(path));
+            }
+        }
+
+        private string _bind;
+        public string bind
+        { 
+            get { return _bind; }
+            set
+            {
+                _bind = value;
+                OnPropertyChanged(nameof(bind));
+            }
+        }
+
+        private string _name;
+        public string name
+        {
+            get { return _name; }
+            set
+            {
+                _name = value;
+                OnPropertyChanged(nameof(name));
+            }
+        }
+
+        private DateTime _createDate;
+        public DateTime createDate
+        {
+            get { return _createDate; }
+            set
+            {
+                _createDate = value;
+                OnPropertyChanged(nameof(createDate));
+            }
+        }
+    }
+}

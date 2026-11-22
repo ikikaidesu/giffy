@@ -55,7 +55,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="models\m_gifs.cs" />
+    <Compile Include="utilities\converters\cnvtr_boolVisibilityConverter.cs" />
     <Compile Include="utilities\converters\cnvtr_enumPagesToBoolConverter.cs" />
+    <Compile Include="utilities\entities\e_gif.cs" />
     <Compile Include="utilities\enums\e_pages.cs" />
     <Compile Include="utilities\mainViewModel.cs" />
     <Compile Include="utilities\relayCommand.cs" />
@@ -63,6 +66,12 @@
     <Compile Include="viewModel\vm_gifs.cs" />
     <Compile Include="viewModel\vm_navigation.cs" />
     <Compile Include="viewModel\vm_settings.cs" />
+    <Compile Include="view\elements\v_addEditGif.xaml.cs">
+      <DependentUpon>v_addEditGif.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="view\elements\v_gifAddEditBind.xaml.cs">
+      <DependentUpon>v_gifAddEditBind.xaml</DependentUpon>
+    </Compile>
     <Compile Include="view\elements\v_gifDelete.xaml.cs">
       <DependentUpon>v_gifDelete.xaml</DependentUpon>
     </Compile>
@@ -102,7 +111,15 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="utilities\styles\s_contentControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="utilities\styles\s_grid.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="utilities\styles\s_image.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -126,7 +143,19 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="utilities\styles\s_textbox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="utilities\styles\s_toggleButton.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="view\elements\v_addEditGif.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="view\elements\v_gifAddEditBind.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -178,7 +207,7 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="models\" />
+    <Resource Include="utilities\data\images\cat-yes-sir.gif" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="utilities\data\images\c632c49a-c474-4e11-99c2-84c1260c60f8.png" />
