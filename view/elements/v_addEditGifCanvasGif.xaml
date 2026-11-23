@@ -6,12 +6,25 @@
              xmlns:local="clr-namespace:giffy.view.elements"
              mc:Ignorable="d" 
              x:Name="canvasGif"
-             MouseDown="OnMouseDown" MouseUp="OnMouseUp"
+             MouseDown="OnMouseDown" 
+             MouseUp="OnMouseUp"
              Cursor="Hand">
     <Grid>
         <Image Style="{StaticResource image_gifAddEditCanvasGif}"
-                               d:Source="E:\бебра 2\giffy\utilities\data\images\cat-yes-sir.gif"
-                               Source="{Binding gifPath, ElementName=canvasGif}"/>
-        <TextBlock Name="test" Text="123" Foreground="blue" FontSize="32"/>
+               d:Source="E:\бебра 2\giffy\utilities\data\images\cat-yes-sir.gif"
+               Source="{Binding gifPath, ElementName=canvasGif}"/>
+        <Grid HorizontalAlignment="Center"
+              VerticalAlignment="Center">
+            <Border Padding="10"
+                    CornerRadius="50"
+                    Background="#BF000000">
+                <Path Data="{StaticResource iconMove}"
+                                  Stroke="White"
+                                  StrokeThickness="2"
+                                  Height="52"
+                                  Width="52"
+                                  Stretch="Uniform"/>
+            </Border>
+        </Grid>
     </Grid>
 </UserControl>

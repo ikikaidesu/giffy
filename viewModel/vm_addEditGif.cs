@@ -47,13 +47,19 @@ namespace giffy.viewModel
             bindGifVisibility = false;
             currentGif.name = "agasgasg";
             currentGif.bind = "F10";
-            currentGif.path = "E:\\бебра 2\\giffy\\utilities\\data\\images\\c632c49a-c474-4e11-99c2-84c1260c60f8.png";
+            currentGif.path = "E:\\бебра 2\\giffy\\utilities\\data\\images\\cat-yes-sir.gif";
             Vector pos = new Vector()
             {
                 X = 100,
                 Y = 100
             };
             currentGif.pos = pos;
+            Vector size = new Vector()
+            {
+                X = 250,
+                Y = 350
+            };
+            currentGif.size = size;
 
             openBindGifCommand = new relayCommand(openBindGif);
             closeBindGifCommand = new relayCommand(closeBindGif);
@@ -67,6 +73,11 @@ namespace giffy.viewModel
 
         private void closeBindGif(object obj)
         {
+            if (obj.GetType() == typeof(string))
+            {
+                currentGif.bind = obj.ToString();
+            }
+
             bindGifVisibility = false;
         }
 
@@ -77,5 +88,6 @@ namespace giffy.viewModel
                 currentGif.pos = (Vector)obj;
             }
         }
+
     }
 }

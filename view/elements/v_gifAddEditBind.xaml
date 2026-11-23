@@ -6,6 +6,9 @@
              xmlns:local="clr-namespace:giffy.view.elements"
              mc:Ignorable="d" 
              Name="gifAddEditBind"
+             PreviewKeyDown="gifAddEditBind_KeyDown"
+             Focusable="True"
+             IsVisibleChanged="gifAddEditBind_IsVisibleChanged"
              d:DesignHeight="600" d:DesignWidth="720">
     <Grid>
         <Grid Style="{StaticResource Grid_backgroundFade}"/>

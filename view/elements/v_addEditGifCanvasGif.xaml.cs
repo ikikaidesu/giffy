@@ -14,6 +14,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Xml.Linq;
 
 namespace giffy.view.elements
 {
@@ -25,9 +26,10 @@ namespace giffy.view.elements
         public v_addEditGifCanvasGif()
         {
             InitializeComponent();
-            isClicked = false;
         }
 
+
+        // передача пути на гифку
         public string gifPath
         {
             get => (string)GetValue(gifPathProperty);
@@ -36,6 +38,8 @@ namespace giffy.view.elements
         public static readonly DependencyProperty gifPathProperty = DependencyProperty.Register("gifPath", typeof(string), typeof(v_addEditGifCanvasGif), new PropertyMetadata(default));
 
 
+        // передача команды которую вызвать чтобы подвинуть гифку
+        // движение работает так, что тут я высчитываю координаты куда двигать и просто вызываю метод который меняет координаты
         public ICommand moveCommand
         {
             get => (ICommand)GetValue(moveCommandProperty);
@@ -43,10 +47,10 @@ namespace giffy.view.elements
         }
         public static readonly DependencyProperty moveCommandProperty = DependencyProperty.Register("moveCommand", typeof(ICommand), typeof(v_addEditGifCanvasGif), new PropertyMetadata(default));
 
-        private bool isClicked;
+        // канвас
         private Canvas container;
+        // позиция мышки
         private Vector relativeMousePos;
-        private TextBlock testTextblock;
 
 
 
@@ -64,75 +68,90 @@ namespace giffy.view.elements
             return t;
         }
 
-        // по нажатию на левую клавишу начинаем следить за мышью
+        // по нажатию мышки начинаем следить за мышью
         void OnMouseDown(object sender, MouseButtonEventArgs e)
         {
-            isClicked = true;
             container = FindParent<Canvas>();
-            testTextblock = this.FindName("test") as TextBlock;
-            relativeMousePos = e.GetPosition(this) - new Point();
+            relativeMousePos = (Vector)e.GetPosition(this);
+            // подписываем движение мыши к методу и проверку не потерялась ли она
+            // (дабы если чел убрал прогу завершить движение)
+            // именно программно чтобы потом отвязать дабы пользователь мог бесконечно иметь возможность двигать
             MouseMove += OnDragMove;
-            //LostMouseCapture += OnLostCapture;
+            LostMouseCapture += OnLostCapture;
+            // настройка дабы связь мышки с объектом ничего не сбивало
+            // и наводясь на что угодня он также мог двигать
             Mouse.Capture(this);
         }
 
         // клавиша отпущена - завершаем процесс
         void OnMouseUp(object sender, MouseButtonEventArgs e)
         {
-            //FinishDrag(sender, e);
-            UpdatePosition(e);
             Mouse.Capture(null);
+            FinishDrag(sender, e);
+        }
+        // потеряли фокус (например, юзер переключился в другое окно) - завершаем тоже
+        void OnLostCapture(object sender, MouseEventArgs e)
+        {
+            FinishDrag(sender, e);
         }
 
-        //// потеряли фокус (например, юзер переключился в другое окно) - завершаем тоже
-        //void OnLostCapture(object sender, MouseEventArgs e)
-        //{
-        //    FinishDrag(sender, e);
-        //}
-
+        // при движении мыши
         void OnDragMove(object sender, MouseEventArgs e)
         {
             UpdatePosition(e);
         }
 
-        //void FinishDrag(object sender, MouseEventArgs e)
-        //{
-        //    MouseMove -= OnDragMove;
-        //    LostMouseCapture -= OnLostCapture;
-        //    UpdatePosition(e);
-        //}
+        // завершение движения объекта
+        void FinishDrag(object sender, MouseEventArgs e)
+        {
+            MouseMove -= OnDragMove;
+            LostMouseCapture -= OnLostCapture;
+            UpdatePosition(e);
+        }
 
-        // требуем у VM обновить позицию через команду
+        // обновялем позицию
         void UpdatePosition(MouseEventArgs e)
         {
             var point = e.GetPosition(container);
-            // не забываем проверку на null
-            testTextblock.Text = point.ToString();
 
-            //углы гифки
+            // размеры гифки
             double gifWidth = this.ActualWidth;
             double gifHeight = this.ActualHeight;
-            Vector gifSize = new Vector()
-            {
-                X = gifWidth,
-                Y = gifHeight
-            };
-            // левый верх
-            Vector leftUpPos = new Vector()
-            {
-
-            };
 
             // размеры канваса
             double canvasWidth = container.ActualWidth;
             double canvasHeight = container.ActualHeight;
 
-            if ((point.X > 0 && point.X <= canvasWidth) && (point.Y > 0 && point.Y <= canvasHeight))
+            // координаты гифки
+            // середина
+            Vector pos = (Vector)(point - relativeMousePos);
+            // координаты сторон
+            double leftX = pos.X;
+            double rightX = pos.X + gifWidth;
+            double topY = pos.Y;
+            double bottomY = pos.Y + gifHeight;
+
+            // если пользователь хочет выйти за какой-то из пределов, то просто придаем координате показатель предела
+            // дабы если он коснулся предела он мог двигать объект в противоположные стороны
+            if (leftX < 0)
             {
-                Vector pos = (Vector)(point - relativeMousePos);
-                moveCommand.Execute(pos);
+                pos.X = 0;
             }
-            //RequestMoveCommand?.Execute(point - relativeMousePos);
+            if (rightX > canvasWidth)
+            {
+                pos.X = canvasWidth - gifWidth;
+            }
+            if (topY < 0)
+            {
+                pos.Y = 0;
+            }
+            if (bottomY > canvasHeight)
+            {
+                pos.Y = canvasHeight - gifHeight;
+            }
+
+            // обновляем позицию
+            moveCommand.Execute(pos);
         }
     }
 }

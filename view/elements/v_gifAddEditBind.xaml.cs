@@ -31,5 +31,19 @@ namespace giffy.view.elements
             set => SetValue(closeCommandProperty, value);
         }
         public static readonly DependencyProperty closeCommandProperty = DependencyProperty.Register("closeCommand", typeof(ICommand), typeof(v_gifAddEditBind), new PropertyMetadata(default));
+
+        private void gifAddEditBind_KeyDown(object sender, KeyEventArgs e)
+        {
+            string bind = e.Key.ToString();
+            closeCommand.Execute(bind);
+        }
+
+        private void gifAddEditBind_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if (IsVisible)
+            {
+                Keyboard.Focus(this);
+            }
+        }
     }
 }

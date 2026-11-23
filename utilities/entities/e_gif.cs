@@ -74,5 +74,16 @@ namespace giffy.utilities.entities
                 OnPropertyChanged(nameof(pos));
             }
         }
+
+        private Vector _size;
+        public Vector size
+        {
+            get { return _size; }
+            set
+            {
+                _size = value;
+                OnPropertyChanged(nameof(size));
+            }
+        }
     }
 }

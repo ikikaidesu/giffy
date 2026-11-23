@@ -12,7 +12,7 @@
     </Style>
 
     <Style TargetType="Image" x:Key="image_gifAddEditCanvasGif">
-        <Setter Property="Stretch" Value="Uniform"/>
+        <Setter Property="Stretch" Value="UniformToFill"/>
         <Style.Triggers>
             <Trigger Property="Source" Value="{x:Null}">
                 <Setter Property="Visibility" Value="Collapsed"/>
