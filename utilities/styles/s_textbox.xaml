@@ -17,14 +17,15 @@
                                      BorderThickness="0"
                                      Foreground="White"
                                      CaretBrush="White"
-                                     FontSize="16"
+                                     FontSize="20"
+                                     Text="{TemplateBinding Tag}"
                                      VerticalAlignment="Center"
-                                     Margin="1,0,50,0"
+                                     MaxLength="100"
                                      x:Name="NameBox"
                                      Width="auto"/>
                             <!--добавим текст блок который будет исчезать при нажатии-->
                             <TextBlock IsHitTestVisible="False"
-                                       Text="{TemplateBinding Tag}"
+                                       Text="Введите название..."
                                        Foreground="Gray"
                                        FontSize="20"
                                        VerticalAlignment="Center">

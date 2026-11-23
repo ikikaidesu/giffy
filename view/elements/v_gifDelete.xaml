@@ -5,11 +5,8 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:giffy.view.elements"
              mc:Ignorable="d" 
-             Name="gifDelete"
-             d:DesignHeight="600" d:DesignWidth="725">
+             Name="gifDelete">
     <Grid>
-        <Grid Style="{StaticResource Grid_backgroundFade}"/>
-        
         <Border Padding="20"
                 Background="#252538"
                 HorizontalAlignment="Center"

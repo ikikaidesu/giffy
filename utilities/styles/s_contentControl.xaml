@@ -9,18 +9,18 @@
                             Margin="0,10,0,0">
                         <StackPanel Orientation="Horizontal">
                             <Button Style="{StaticResource button_transparent}">
-                                <Grid>
+                                <Border Background="{TemplateBinding Background}">
                                     <Path Data="{StaticResource iconFile}"
                                           Stroke="White"
                                           Height="32"
                                           Width="32"
                                           Stretch="Uniform"/>
-                                </Grid>
+                                </Border>
                             </Button>
 
                             <Grid Margin="15,0,0,0">
                                 <TextBlock Foreground="White"
-                                           Text="{Binding path}"
+                                           Text="{TemplateBinding Tag}"
                                            FontSize="16"
                                            VerticalAlignment="Center"
                                            Margin="1,0,50,0"

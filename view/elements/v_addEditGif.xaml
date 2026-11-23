@@ -5,64 +5,145 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:giffy.view.elements"
              mc:Ignorable="d" 
+             x:Name="addEditGif"
              xmlns:el="clr-namespace:giffy.view.elements"
-             d:DesignHeight="600" d:DesignWidth="725">
+             MinWidth="600"
+             MinHeight="400">
     <Grid>
-        <Grid Style="{StaticResource Grid_backgroundFade}"/>
-
         <Border Padding="20,20,0,20"
                 Background="#252538"
-                HorizontalAlignment="Center"
-                VerticalAlignment="Center"
-                CornerRadius="10"
-                Width="650"
-                Height="500">
-            <ScrollViewer Style="{StaticResource scrollViewer_default}"> 
-                <StackPanel Orientation="Vertical"
-                            Margin="0,0,15,0">
+                CornerRadius="10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <!-- элементы для взаимодействия с гифкой -->
+                <ScrollViewer Style="{StaticResource scrollViewer_default}"
+                              Grid.Row="0">
+                    <Grid Margin="0,0,15,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
 
-                    <!-- выбор файла -->
-                    <StackPanel Orientation="Vertical">
-                        <TextBlock Text="Файл видео(только .gif и .webm) " 
+                        <!-- выбор файла -->
+                        <StackPanel Orientation="Vertical" Grid.Row="0">
+                            <TextBlock Text="Выберите файл видео(только .gif и .webm) " 
                                Style="{StaticResource TextBlock_gifAddEditPopupButton}"/>
-                        <ContentControl Style="{StaticResource ContentControl_gifAddEditFile}"/>
-                        <Image Style="{StaticResource image_gifAddEditFile}"
-                           HorizontalAlignment="Left"
-                           d:Source="E:\бебра 2\giffy\utilities\data\images\cat-yes-sir.gif"
-                           Source="{Binding path}">
-                        </Image>
-                    </StackPanel>
+                            <ContentControl Style="{StaticResource ContentControl_gifAddEditFile}"
+                                            Tag="{Binding currentGif.path}"/>
+                            <Image Style="{StaticResource image_gifAddEditFile}"
+                               Margin="0,10,0,0"
+                               HorizontalAlignment="Left"
+                               d:Source="E:\бебра 2\giffy\utilities\data\images\cat-yes-sir.gif"
+                               Source="{Binding currentGif.path}">
+                            </Image>
+                        </StackPanel>
 
-                    <!-- бинд -->
-                    <StackPanel Orientation="Vertical"
-                            Margin="0,25,0,0">
-                        <TextBlock Text="Выберите клавишу для привязки" 
+                        <!-- бинд -->
+                        <StackPanel Orientation="Vertical"
+                                    Margin="0,25,0,0"
+                                    Grid.Row="1">
+                            <TextBlock Text="Выберите клавишу для привязки" 
                                Style="{StaticResource TextBlock_gifAddEditPopupButton}"/>
-                        <Button Style="{StaticResource button_transparent}">
-                            <Border Margin="0,10,0,0" 
+                            <Button Style="{StaticResource button_transparent}"
+                                Command="{Binding openBindGifCommand}">
+                                <Border Margin="0,10,0,0" 
                                     HorizontalAlignment="Left"
                                     Style="{StaticResource border_gifAddEditBind}">
-                                <TextBlock Text="Бинд" 
+                                    <TextBlock Text="{Binding currentGif.bind, TargetNullValue='Бинд'}" 
+                                           d:Text="Бинд" 
                                            FontSize="24"
                                            Foreground="White"/>
-                            </Border>
-                        </Button>
-                    </StackPanel>
+                                </Border>
+                            </Button>
+                        </StackPanel>
 
-                    <!-- название -->
-                    <StackPanel Orientation="Vertical"
-                            Margin="0,25,0,0">
-                        <TextBlock Text="Название" 
-                               Style="{StaticResource TextBlock_gifAddEditPopupButton}"/>
-                        <TextBox Margin="0,10,0,0"
-                             Tag="Введите название..."
-                             Style="{StaticResource TextBox_gifAddEditPopupButton}"/>
-                    </StackPanel>
-                </StackPanel>
-            </ScrollViewer>
+                        <!-- название -->
+                        <StackPanel Orientation="Vertical"
+                                    Margin="0,25,0,0"
+                                    Grid.Row="2">
+                            <TextBlock Text="Введите название" 
+                                   Style="{StaticResource TextBlock_gifAddEditPopupButton}"/>
+                            <TextBox Margin="0,10,0,0"
+                                     Tag="{Binding currentGif.name}"
+                                     Style="{StaticResource TextBox_gifAddEditPopupButton}"/>
+                        </StackPanel>
+
+                        <!-- расположение гифки -->
+                        <Grid Margin="0,25,0,0"
+                              Grid.Row="3">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="Выберите расположение и размер" 
+                                       HorizontalAlignment="Center"
+                                       Style="{StaticResource TextBlock_gifAddEditPopupButton}"
+                                       Grid.Row="0"/>
+                            <Canvas Margin="0,15,0,0"
+                                    Background="#2A2A3E"
+                                    MinHeight="300"
+                                    MinWidth="550"
+                                    MaxHeight="720"
+                                    MaxWidth="1280"
+                                    Grid.Row="1">
+                                <el:v_addEditGifCanvasGif gifPath="{Binding currentGif.path}"
+                                                          moveCommand="{Binding moveGifCommand}"
+                                                          Canvas.Top="{Binding currentGif.pos.Y}"
+                                                          Canvas.Left="{Binding currentGif.pos.X}"/>
+                            </Canvas>
+
+                        </Grid>
+                    </Grid>
+                </ScrollViewer>
+                
+                
+                <!-- кнопки сохранить и назад -->
+                <Grid Margin="0,25,15,0"
+                      Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button Grid.Column="0"
+                                    Style="{StaticResource button_transparent}"
+                                    HorizontalAlignment="Left">
+
+                        <Border Background="#CBA6F7"
+                                            Style="{StaticResource border_gifAddEditButton}">
+                            <TextBlock Text="Сохранить"
+                                                Grid.Column="0"
+                                                Style="{StaticResource TextBlock_textButton}"/>
+                        </Border>
+                    </Button>
+
+                    <Button Grid.Column="1"
+                                    Style="{StaticResource button_transparent}"
+                                    HorizontalAlignment="Right"
+                                    Command="{Binding closeCommand, ElementName=addEditGif}">
+
+                        <Border Background="#CBA6F7"
+                                        Style="{StaticResource border_gifAddEditButton}">
+                            <TextBlock Text="Назад"
+                                                Grid.Column="0"
+                                                Style="{StaticResource TextBlock_textButton}"/>
+                        </Border>
+                    </Button>
+                </Grid>
+                
+            </Grid>
         </Border>
 
-        <!--<el:v_gifAddEditBind />-->
+        <!-- окошко для привязки -->
+        <el:v_gifAddEditBind closeCommand="{Binding closeBindGifCommand}"
+                             Visibility="{Binding bindGifVisibility, Converter={StaticResource boolVisibilityConverter}}"
+                             d:Visibility="Collapsed"/>
 
     </Grid>
 </UserControl>

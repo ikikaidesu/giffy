@@ -62,10 +62,15 @@
     <Compile Include="utilities\enums\e_pages.cs" />
     <Compile Include="utilities\mainViewModel.cs" />
     <Compile Include="utilities\relayCommand.cs" />
+    <Compile Include="viewModel\vm_addEditGif.cs" />
     <Compile Include="viewModel\vm_discover.cs" />
     <Compile Include="viewModel\vm_gifs.cs" />
     <Compile Include="viewModel\vm_navigation.cs" />
     <Compile Include="viewModel\vm_settings.cs" />
+    <Compile Include="viewModel\vm_test.cs" />
+    <Compile Include="view\elements\v_addEditGifCanvasGif.xaml.cs">
+      <DependentUpon>v_addEditGifCanvasGif.xaml</DependentUpon>
+    </Compile>
     <Compile Include="view\elements\v_addEditGif.xaml.cs">
       <DependentUpon>v_addEditGif.xaml</DependentUpon>
     </Compile>
@@ -148,6 +153,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="utilities\styles\s_toggleButton.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="view\elements\v_addEditGifCanvasGif.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

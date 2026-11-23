@@ -4,6 +4,7 @@
              xmlns:local="clr-namespace:giffy"
              xmlns:view="clr-namespace:giffy.view"
              xmlns:vm="clr-namespace:giffy.viewModel"
+             xmlns:el="clr-namespace:giffy.view.elements"
              xmlns:cnvtr="clr-namespace:giffy.utilities.converters">
     <Application.Resources>
         <ResourceDictionary>
@@ -38,6 +39,10 @@
 
             <DataTemplate DataType="{x:Type vm:vm_settings}">
                 <view:v_settings/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type vm:vm_addEditGif}">
+                <el:v_addEditGif/>
             </DataTemplate>
             
         </ResourceDictionary>

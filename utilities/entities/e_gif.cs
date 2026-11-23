@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 
 namespace giffy.utilities.entities
 {
@@ -60,6 +61,17 @@ namespace giffy.utilities.entities
             {
                 _createDate = value;
                 OnPropertyChanged(nameof(createDate));
+            }
+        }
+
+        private Vector _pos;
+        public Vector pos
+        {
+            get { return _pos; }
+            set
+            {
+                _pos = value;
+                OnPropertyChanged(nameof(pos));
             }
         }
     }

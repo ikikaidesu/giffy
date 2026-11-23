@@ -4,7 +4,8 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:giffy.view"
-             mc:Ignorable="d" 
+             mc:Ignorable="d"
+             x:Name="gifs"
              xmlns:el="clr-namespace:giffy.view.elements"
              d:DesignHeight="600" d:DesignWidth="725">
     <Grid>
@@ -104,7 +105,7 @@
                                 <Border.Background>
                                     <ImageBrush d:ImageSource="/utilities/data/images/c632c49a-c474-4e11-99c2-84c1260c60f8.png"
                                                 ImageSource="{Binding path}"
-                                                Stretch="UniformToFill"/>
+                                                Stretch="Uniform"/>
                                 </Border.Background>
 
                                 <Grid VerticalAlignment="Top">
@@ -141,7 +142,8 @@
                                                       Stretch="Uniform"/>
                                             </Border>
                                         </Button>
-                                        <Button Style="{StaticResource button_transparent}">
+                                        <Button Style="{StaticResource button_transparent}"
+                                                Command="{Binding DataContext.openAddEditGifCommand,RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}">
                                             <Border Background="#BF806C00" 
                                                     Style="{StaticResource border_gifsButtons}">
                                                 <Path Data="{StaticResource iconEdit}"
@@ -183,10 +185,24 @@
             </ListView.ItemTemplate>
         </ListView>
 
-        <el:v_gifDelete Grid.RowSpan="2" 
-                        closeCommand="{Binding closeDeleteGidCommand}"
-                        Visibility="{Binding deleteGifVisibility, Converter={StaticResource boolVisibilityConverter}}" 
-                        d:Visibility="Hidden"/>
+        <Grid Grid.RowSpan="2"
+              Visibility="{Binding deleteGifVisibility, Converter={StaticResource boolVisibilityConverter}}" 
+              d:Visibility="Collapsed">
+            <Grid Style="{StaticResource Grid_backgroundFade}"/>
+            <el:v_gifDelete Grid.RowSpan="2" 
+                            closeCommand="{Binding closeDeleteGidCommand}"/>
+        </Grid>
+
+        <!-- добавить/изменить гифку-->
+        <Grid Grid.RowSpan="2"
+              Visibility="{Binding DataContext.addEditGifVisibility, ElementName=gifs, Converter={StaticResource boolVisibilityConverter}}" 
+              d:Visibility="Collapsed">
+            <Grid Style="{StaticResource Grid_backgroundFade}"/>
+            <el:v_addEditGif Grid.RowSpan="2"
+                             Margin="50"
+                             DataContext="{Binding DataContext.addEditDataContext, ElementName=gifs}"
+                             closeCommand="{Binding DataContext.closeAddEditGifCommand, ElementName=gifs}"/>
+        </Grid>
 
     </Grid>
 </UserControl>

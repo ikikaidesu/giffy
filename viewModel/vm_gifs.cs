@@ -37,19 +37,50 @@ namespace giffy.viewModel
             }
         }
 
+        private bool _addEditGifVisibility;
+        public bool addEditGifVisibility
+        {
+            get { return _addEditGifVisibility; }
+            set
+            {
+                _addEditGifVisibility = value;
+                OnPropertyChanged(nameof(addEditGifVisibility));
+            }
+        }
+
+        private vm_addEditGif _addEditDataContext;
+        public vm_addEditGif addEditDataContext
+        {
+            get { return _addEditDataContext; }
+            set
+            {
+                _addEditDataContext = value;
+                OnPropertyChanged(nameof(addEditDataContext));
+            }
+        }
+
 
         public ICommand openDeleteGifCommand { get; set; }
         public ICommand closeDeleteGidCommand { get; set; }
+        public ICommand openAddEditGifCommand { get; set; }
+        public ICommand closeAddEditGifCommand { get; set; }
 
         public vm_gifs(vm_navigation navigation)
         {
             this.navigation = navigation;
+
+            deleteGifVisibility = false;
+            addEditGifVisibility = false;
+            addEditDataContext = new vm_addEditGif();
 
             model = new m_gifs();
             gifs = model.getGifs();
 
             openDeleteGifCommand = new relayCommand(openDeleteGif);
             closeDeleteGidCommand = new relayCommand(closeDeleteGif);
+
+            openAddEditGifCommand = new relayCommand(openAddEditGif);
+            closeAddEditGifCommand = new relayCommand(closeAddEditGif);
         }
 
 
@@ -61,6 +92,16 @@ namespace giffy.viewModel
         private void closeDeleteGif(object obj)
         {
             deleteGifVisibility = false;
+        }
+
+        private void openAddEditGif(object obj)
+        {
+            addEditGifVisibility = true;
+        }
+
+        private void closeAddEditGif(object obj)
+        {
+            addEditGifVisibility = false;
         }
     }
 }
