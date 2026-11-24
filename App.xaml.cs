@@ -1,4 +1,7 @@
-﻿using giffy.viewModel;
+﻿using giffy.utilities.Services.directoryService;
+using giffy.utilities.Services.fileService;
+using giffy.utilities.Services.localDbService;
+using giffy.viewModel;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -19,6 +22,18 @@ namespace giffy
         {
             // при запуске
             base.OnStartup(e);
+
+            // запуск сервисов
+            // сервис папок
+            directoryService dirService = new directoryService();
+            dirService.createIfNotExist();
+            // сервис файлов
+            IFileService fileService = new fileService();
+            // сервис бд
+            ILocalDbService dbSerice = new localDbService(dirService, fileService);
+            dbSerice.createDbIfNotExist();
+
+
             new MainWindow() { DataContext = mainVM }.Show();
         }
     }

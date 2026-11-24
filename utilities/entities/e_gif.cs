@@ -7,7 +7,7 @@ using System.Windows;
 
 namespace giffy.utilities.entities
 {
-    public class e_gif : mainViewModel
+    public class e_gif : mainViewModel, e_IDbEntity
     {
         private int _id;
         public int id
@@ -31,17 +31,6 @@ namespace giffy.utilities.entities
             }
         }
 
-        private string _bind;
-        public string bind
-        { 
-            get { return _bind; }
-            set
-            {
-                _bind = value;
-                OnPropertyChanged(nameof(bind));
-            }
-        }
-
         private string _name;
         public string name
         {
@@ -50,6 +39,17 @@ namespace giffy.utilities.entities
             {
                 _name = value;
                 OnPropertyChanged(nameof(name));
+            }
+        }
+
+        private string _bind;
+        public string bind
+        {
+            get { return _bind; }
+            set
+            {
+                _bind = value;
+                OnPropertyChanged(nameof(bind));
             }
         }
 

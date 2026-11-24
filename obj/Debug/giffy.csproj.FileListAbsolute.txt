@@ -46,3 +46,17 @@ E:\бебра 2\giffy\obj\Debug\view\elements\v_addEditGifCanvasGif.g.cs
 E:\бебра 2\giffy\obj\Debug\view\elements\v_addEditGifCanvasGif.baml
 E:\бебра 2\giffy\obj\Debug\view\elements\v_addEditGifCanvasSizeButton.g.cs
 E:\бебра 2\giffy\obj\Debug\view\elements\v_addEditGifCanvasSizeButton.baml
+E:\бебра 2\giffy\bin\Debug\Microsoft.Data.Sqlite.dll
+E:\бебра 2\giffy\bin\Debug\SQLitePCLRaw.batteries_v2.dll
+E:\бебра 2\giffy\bin\Debug\SQLitePCLRaw.core.dll
+E:\бебра 2\giffy\bin\Debug\SQLitePCLRaw.provider.dynamic_cdecl.dll
+E:\бебра 2\giffy\bin\Debug\System.Buffers.dll
+E:\бебра 2\giffy\bin\Debug\System.Memory.dll
+E:\бебра 2\giffy\bin\Debug\System.Numerics.Vectors.dll
+E:\бебра 2\giffy\bin\Debug\System.Runtime.CompilerServices.Unsafe.dll
+E:\бебра 2\giffy\bin\Debug\Microsoft.Data.Sqlite.xml
+E:\бебра 2\giffy\bin\Debug\System.Buffers.xml
+E:\бебра 2\giffy\bin\Debug\System.Memory.xml
+E:\бебра 2\giffy\bin\Debug\System.Numerics.Vectors.xml
+E:\бебра 2\giffy\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
+E:\бебра 2\giffy\obj\Debug\giffy.csproj.Up2Date
