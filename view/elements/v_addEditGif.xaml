@@ -20,7 +20,7 @@
                 </Grid.RowDefinitions>
                 
                 <!-- элементы для взаимодействия с гифкой -->
-                <ScrollViewer Style="{StaticResource scrollViewer_default}"
+                <ScrollViewer Style="{StaticResource scrollViewer_addEditGif}"
                               Grid.Row="0">
                     <Grid Margin="0,0,15,0">
                         <Grid.RowDefinitions>
@@ -81,22 +81,34 @@
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="*"/>
                             </Grid.RowDefinitions>
-                            <TextBlock Text="Выберите расположение и размер" 
+                            <TextBlock Text="Выберите расположение и размер(Для отображения выбран формат 16х9)" 
                                        HorizontalAlignment="Center"
                                        Style="{StaticResource TextBlock_gifAddEditPopupButton}"
                                        Grid.Row="0"/>
-                            <Canvas Margin="0,15,0,0"
+                            <Canvas Margin="0,15,0,15"
                                     Background="#2A2A3E"
-                                    MinHeight="300"
-                                    MinWidth="550"
-                                    MaxHeight="720"
-                                    MaxWidth="1280"
+                                    Height="1080"
+                                    Width="1920"
                                     Grid.Row="1">
                                 <el:v_addEditGifCanvasGif gifPath="{Binding currentGif.path}"
                                                           moveCommand="{Binding moveGifCommand}"
                                                           Canvas.Top="{Binding currentGif.pos.Y}"
-                                                          Canvas.Left="{Binding currentGif.pos.X}"/>
-                                
+                                                          Canvas.Left="{Binding currentGif.pos.X}"
+                                                          Width="{Binding currentGif.size.X}"
+                                                          Height="{Binding currentGif.size.Y}"/>
+                                <el:v_addEditGifCanvasSizeButton Canvas.Left="{Binding widthButton.pos.X}"
+                                                                 Canvas.Top="{Binding widthButton.pos.Y}"
+                                                                 Width="{Binding widthButton.size.X}"
+                                                                 Height="{Binding widthButton.size.Y}"
+                                                                 sizeCommand="{Binding sizeGifCommand}"
+                                                                 direction="{Binding widthDirection}"/>
+                                <el:v_addEditGifCanvasSizeButton Canvas.Left="{Binding heightButton.pos.X}"
+                                                                 Canvas.Top="{Binding heightButton.pos.Y}"
+                                                                 Width="{Binding heightButton.size.X}"
+                                                                 Height="{Binding heightButton.size.Y}"
+                                                                 sizeCommand="{Binding sizeGifCommand}"
+                                                                 direction="{Binding heightDirection}"/>
+
                             </Canvas>
 
                         </Grid>

@@ -85,5 +85,15 @@ namespace giffy.utilities.entities
                 OnPropertyChanged(nameof(size));
             }
         }
+        private Vector _minSize;
+        public Vector minSize
+        {
+            get { return _minSize; }
+            set
+            {
+                _minSize = value;
+                OnPropertyChanged(nameof(minSize));
+            }
+        }
     }
 }

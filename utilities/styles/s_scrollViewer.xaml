@@ -3,7 +3,7 @@
     <Style TargetType="ScrollViewer" x:Key="scrollViewer_default">
         
         <Style.Resources>
-            <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource scrollBar_default}"/>
+            <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource scrollBar_defaultVertical}"/>
         </Style.Resources>
         
         <Setter Property="Background" Value="Transparent"/>
@@ -35,6 +35,64 @@
                             Value="{TemplateBinding VerticalOffset}"
                             Width="6"
                             Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="ScrollViewer" x:Key="scrollViewer_addEditGif">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+        <Setter Property="HorizontalScrollBarVisibility" Value="Auto"/>
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ScrollViewer}">
+                    <Grid Background="{TemplateBinding Background}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <ScrollContentPresenter
+                            Grid.Column="0"
+                            Grid.Row="0"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            CanContentScroll="{TemplateBinding CanContentScroll}"
+                            Margin="{TemplateBinding Padding}"/>
+
+                        <ScrollBar
+                            x:Name="PART_VerticalScrollBar"
+                            Style="{StaticResource scrollBar_defaultVertical}"
+                            Grid.Column="1"
+                            Grid.RowSpan="2"
+                            Orientation="Vertical"
+                            Margin="0,0,0,20"
+                            Maximum="{TemplateBinding ScrollableHeight}"
+                            ViewportSize="{TemplateBinding ViewportHeight}"
+                            Value="{TemplateBinding VerticalOffset}"
+                            Width="6"
+                            Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"/>
+
+
+                        <ScrollBar
+                            x:Name="PART_HorizontalScrollBar"
+                            Style="{StaticResource scrollBar_defaultHorizontal}"
+                            Grid.ColumnSpan="2"
+                            Grid.Row="1"
+                            Orientation="Horizontal"
+                            Margin="0,0,20,0"
+                            Maximum="{TemplateBinding ScrollableWidth}"
+                            ViewportSize="{TemplateBinding ViewportWidth}"
+                            Value="{TemplateBinding HorizontalOffset}"
+                            Height="6"
+                            Visibility="{TemplateBinding ComputedHorizontalScrollBarVisibility}"/>
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>

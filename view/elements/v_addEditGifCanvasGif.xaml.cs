@@ -1,4 +1,5 @@
-﻿using giffy.utilities.entities;
+﻿using giffy.utilities;
+using giffy.utilities.entities;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -52,26 +53,10 @@ namespace giffy.view.elements
         // позиция мышки
         private Vector relativeMousePos;
 
-
-
-        // метод нахождения родителя у элемента по его типу данных
-        private T FindParent<T>() where T : FrameworkElement
-        {
-            DependencyObject current = this;
-            T t;
-            do
-            {
-                t = current as T;
-                current = VisualTreeHelper.GetParent(current);
-            }
-            while (t == null && current != null);
-            return t;
-        }
-
         // по нажатию мышки начинаем следить за мышью
         void OnMouseDown(object sender, MouseButtonEventArgs e)
         {
-            container = FindParent<Canvas>();
+            container = u_ViewElelementHelper.FindParent<Canvas>(this);
             relativeMousePos = (Vector)e.GetPosition(this);
             // подписываем движение мыши к методу и проверку не потерялась ли она
             // (дабы если чел убрал прогу завершить движение)
@@ -114,44 +99,21 @@ namespace giffy.view.elements
         {
             var point = e.GetPosition(container);
 
-            // размеры гифки
-            double gifWidth = this.ActualWidth;
-            double gifHeight = this.ActualHeight;
-
-            // размеры канваса
-            double canvasWidth = container.ActualWidth;
-            double canvasHeight = container.ActualHeight;
-
-            // координаты гифки
-            // середина
+            // новая позиция гифки
             Vector pos = (Vector)(point - relativeMousePos);
-            // координаты сторон
-            double leftX = pos.X;
-            double rightX = pos.X + gifWidth;
-            double topY = pos.Y;
-            double bottomY = pos.Y + gifHeight;
 
-            // если пользователь хочет выйти за какой-то из пределов, то просто придаем координате показатель предела
-            // дабы если он коснулся предела он мог двигать объект в противоположные стороны
-            if (leftX < 0)
+            e_canvasMoveGifButton result = new e_canvasMoveGifButton()
             {
-                pos.X = 0;
-            }
-            if (rightX > canvasWidth)
-            {
-                pos.X = canvasWidth - gifWidth;
-            }
-            if (topY < 0)
-            {
-                pos.Y = 0;
-            }
-            if (bottomY > canvasHeight)
-            {
-                pos.Y = canvasHeight - gifHeight;
-            }
+                canvasSize = new Vector()
+                {
+                    X = container.ActualWidth,
+                    Y = container.ActualHeight
+                },
+                mousePos = pos
+            };
 
             // обновляем позицию
-            moveCommand.Execute(pos);
+            moveCommand.Execute(result);
         }
     }
 }

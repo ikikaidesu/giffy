@@ -58,10 +58,15 @@
     <Compile Include="models\m_gifs.cs" />
     <Compile Include="utilities\converters\cnvtr_boolVisibilityConverter.cs" />
     <Compile Include="utilities\converters\cnvtr_enumPagesToBoolConverter.cs" />
+    <Compile Include="utilities\data\enums\enum_sizeDirection.cs" />
+    <Compile Include="utilities\entities\e_canvasGifSizeButton.cs" />
+    <Compile Include="utilities\entities\e_canvasMoveGifButton.cs" />
     <Compile Include="utilities\entities\e_gif.cs" />
+    <Compile Include="utilities\entities\e_sizeButton.cs" />
     <Compile Include="utilities\enums\e_pages.cs" />
     <Compile Include="utilities\mainViewModel.cs" />
     <Compile Include="utilities\relayCommand.cs" />
+    <Compile Include="utilities\u_ViewElelementHelper.cs" />
     <Compile Include="viewModel\vm_addEditGif.cs" />
     <Compile Include="viewModel\vm_discover.cs" />
     <Compile Include="viewModel\vm_gifs.cs" />
@@ -73,6 +78,9 @@
     </Compile>
     <Compile Include="view\elements\v_addEditGif.xaml.cs">
       <DependentUpon>v_addEditGif.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="view\elements\v_addEditGifCanvasSizeButton.xaml.cs">
+      <DependentUpon>v_addEditGifCanvasSizeButton.xaml</DependentUpon>
     </Compile>
     <Compile Include="view\elements\v_gifAddEditBind.xaml.cs">
       <DependentUpon>v_gifAddEditBind.xaml</DependentUpon>
@@ -161,6 +169,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="view\elements\v_addEditGif.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="view\elements\v_addEditGifCanvasSizeButton.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

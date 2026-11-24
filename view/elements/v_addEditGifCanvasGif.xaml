@@ -14,15 +14,18 @@
                d:Source="E:\бебра 2\giffy\utilities\data\images\cat-yes-sir.gif"
                Source="{Binding gifPath, ElementName=canvasGif}"/>
         <Grid HorizontalAlignment="Center"
-              VerticalAlignment="Center">
+              VerticalAlignment="Center"
+              MinHeight="16"
+              MinWidth="16"
+              MaxWidth="64"
+              MaxHeight="64"
+              Margin="30">
             <Border Padding="10"
                     CornerRadius="50"
                     Background="#BF000000">
                 <Path Data="{StaticResource iconMove}"
-                                  Stroke="White"
+                                  Stroke="#D9D9D9"
                                   StrokeThickness="2"
-                                  Height="52"
-                                  Width="52"
                                   Stretch="Uniform"/>
             </Border>
         </Grid>

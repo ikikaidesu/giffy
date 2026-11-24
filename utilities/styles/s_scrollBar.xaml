@@ -1,6 +1,6 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Style TargetType="ScrollBar" x:Key="scrollBar_default">
+    <Style TargetType="ScrollBar" x:Key="scrollBar_defaultVertical">
         <Setter Property="Background" Value="#5B5B5B"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -10,6 +10,45 @@
                                 CornerRadius="4">
                             <Track x:Name="PART_Track"
                             IsDirectionReversed="True">
+
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton IsHitTestVisible="False"
+                                          Opacity="0"/>
+                                </Track.DecreaseRepeatButton>
+
+                                <Track.Thumb>
+                                    <Thumb Background="#D9D9D9">
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Border Background="{TemplateBinding Background}"
+                                                CornerRadius="4"/>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton IsHitTestVisible="False"
+                                          Opacity="0"/>
+                                </Track.IncreaseRepeatButton>
+
+                            </Track>
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="ScrollBar" x:Key="scrollBar_defaultHorizontal">
+        <Setter Property="Background" Value="#5B5B5B"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ScrollBar">
+                    <Grid Height="8">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="4">
+                            <Track x:Name="PART_Track">
 
                                 <Track.DecreaseRepeatButton>
                                     <RepeatButton IsHitTestVisible="False"
