@@ -18,7 +18,10 @@
                                      Foreground="White"
                                      CaretBrush="White"
                                      FontSize="20"
-                                     Text="{TemplateBinding Tag}"
+                                     Text="{Binding Tag,
+                                            RelativeSource={RelativeSource TemplatedParent},
+                                            Mode=TwoWay,
+                                            UpdateSourceTrigger=PropertyChanged}"
                                      VerticalAlignment="Center"
                                      MaxLength="100"
                                      x:Name="NameBox"
@@ -45,6 +48,5 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
-
     </Style>
 </ResourceDictionary>

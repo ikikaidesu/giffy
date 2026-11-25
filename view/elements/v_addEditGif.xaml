@@ -34,8 +34,8 @@
                         <StackPanel Orientation="Vertical" Grid.Row="0">
                             <TextBlock Text="Выберите файл видео(только .gif и .webm) " 
                                Style="{StaticResource TextBlock_gifAddEditPopupButton}"/>
-                            <ContentControl Style="{StaticResource ContentControl_gifAddEditFile}"
-                                            Tag="{Binding currentGif.path}"/>
+                            <el:v_selectGifFile path="{Binding currentGif.path}"
+                                                openFolderDialogCommand="{Binding openFolderDialogCommand}"/>
                             <Image Style="{StaticResource image_gifAddEditFile}"
                                Margin="0,10,0,0"
                                HorizontalAlignment="Left"
@@ -70,7 +70,7 @@
                             <TextBlock Text="Введите название" 
                                    Style="{StaticResource TextBlock_gifAddEditPopupButton}"/>
                             <TextBox Margin="0,10,0,0"
-                                     Tag="{Binding currentGif.name}"
+                                     Tag="{Binding currentGif.name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                      Style="{StaticResource TextBox_gifAddEditPopupButton}"/>
                         </StackPanel>
 
@@ -90,19 +90,25 @@
                                     Height="1080"
                                     Width="1920"
                                     Grid.Row="1">
-                                <el:v_addEditGifCanvasGif gifPath="{Binding currentGif.path}"
+                                <el:v_addEditGifCanvasGif gifPath="{Binding currentGif.path, Mode=OneWay}"
+                                                          d:Visibility="Visible"
+                                                          Visibility="{Binding isGifToMoveVisible, Converter={StaticResource boolVisibilityConverter}}"
                                                           moveCommand="{Binding moveGifCommand}"
                                                           Canvas.Top="{Binding currentGif.pos.Y}"
                                                           Canvas.Left="{Binding currentGif.pos.X}"
                                                           Width="{Binding currentGif.size.X}"
                                                           Height="{Binding currentGif.size.Y}"/>
-                                <el:v_addEditGifCanvasSizeButton Canvas.Left="{Binding widthButton.pos.X}"
+                                <el:v_addEditGifCanvasSizeButton d:Visibility="Visible"
+                                                                 Visibility="{Binding isGifToMoveVisible, Converter={StaticResource boolVisibilityConverter}}"
+                                                                 Canvas.Left="{Binding widthButton.pos.X}"
                                                                  Canvas.Top="{Binding widthButton.pos.Y}"
                                                                  Width="{Binding widthButton.size.X}"
                                                                  Height="{Binding widthButton.size.Y}"
                                                                  sizeCommand="{Binding sizeGifCommand}"
                                                                  direction="{Binding widthDirection}"/>
-                                <el:v_addEditGifCanvasSizeButton Canvas.Left="{Binding heightButton.pos.X}"
+                                <el:v_addEditGifCanvasSizeButton d:Visibility="Visible"
+                                                                 Visibility="{Binding isGifToMoveVisible, Converter={StaticResource boolVisibilityConverter}}"
+                                                                 Canvas.Left="{Binding heightButton.pos.X}"
                                                                  Canvas.Top="{Binding heightButton.pos.Y}"
                                                                  Width="{Binding heightButton.size.X}"
                                                                  Height="{Binding heightButton.size.Y}"
@@ -126,6 +132,8 @@
 
                     <Button Grid.Column="0"
                                     Style="{StaticResource button_transparent}"
+                                    Command="{Binding saveCommand, ElementName=addEditGif}"
+                                    CommandParameter="{Binding currentGif}"
                                     HorizontalAlignment="Left">
 
                         <Border Background="#CBA6F7"

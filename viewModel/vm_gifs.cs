@@ -3,6 +3,7 @@ using giffy.utilities;
 using giffy.utilities.entities;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -15,8 +16,8 @@ namespace giffy.viewModel
         private vm_navigation navigation;
         private m_gifs model;
 
-        private List<e_gif> _gifs;
-        public List<e_gif> gifs
+        private ObservableCollection<e_gif> _gifs;
+        public ObservableCollection<e_gif> gifs
         {
             get { return _gifs; }
             set
@@ -59,33 +60,70 @@ namespace giffy.viewModel
             }
         }
 
+        private e_gif _gifInteractWith;
+        public e_gif gifInteractWith
+        {
+            get { return _gifInteractWith; }
+            set
+            {
+                _gifInteractWith = value;
+                OnPropertyChanged(nameof(gifInteractWith));
+            }
+        }
 
         public ICommand openDeleteGifCommand { get; set; }
-        public ICommand closeDeleteGidCommand { get; set; }
+        public ICommand closeDeleteGifCommand { get; set; }
+        public ICommand deleteGifCommand { get; set; }
         public ICommand openAddEditGifCommand { get; set; }
         public ICommand closeAddEditGifCommand { get; set; }
+        public ICommand saveAddEditGifCommand { get; set; }
 
         public vm_gifs(vm_navigation navigation)
         {
             this.navigation = navigation;
 
-            deleteGifVisibility = false;
-            addEditGifVisibility = false;
-            addEditDataContext = new vm_addEditGif();
-
-            model = new m_gifs();
-            gifs = model.getGifs();
-
             openDeleteGifCommand = new relayCommand(openDeleteGif);
-            closeDeleteGidCommand = new relayCommand(closeDeleteGif);
+            closeDeleteGifCommand = new relayCommand(closeDeleteGif);
+            deleteGifCommand = new relayCommand(deleteGif);
 
             openAddEditGifCommand = new relayCommand(openAddEditGif);
             closeAddEditGifCommand = new relayCommand(closeAddEditGif);
+            saveAddEditGifCommand = new relayCommand(saveAddEditGif);
+
+
+            initializeData();
+        }
+
+        private void initializeData()
+        {
+            deleteGifVisibility = false;
+            addEditGifVisibility = false;
+
+            model = new m_gifs();
+
+            fillGifs();
+
+            addEditDataContext = new vm_addEditGif();
+
+            _gifInteractWith = null;
+        }
+
+        private void fillGifs()
+        {
+            gifs = new ObservableCollection<e_gif>();
+            foreach (var i in model.getGifs())
+            {
+                gifs.Add(i);
+            }
         }
 
 
         private void openDeleteGif(object obj)
         {
+            if (obj.GetType() == typeof(e_gif))
+            {
+                gifInteractWith = (e_gif)obj;
+            }
             deleteGifVisibility = true;
         }
 
@@ -96,12 +134,56 @@ namespace giffy.viewModel
 
         private void openAddEditGif(object obj)
         {
+            if (obj != null && obj.GetType() == typeof(e_gif))
+            {
+                gifInteractWith = (e_gif)obj;
+            }
+            else
+            {
+                gifInteractWith = new e_gif();
+            }
+
+            addEditDataContext.currentGif = gifInteractWith;
+
             addEditGifVisibility = true;
         }
 
         private void closeAddEditGif(object obj)
         {
             addEditGifVisibility = false;
+            gifInteractWith = null;
+        }
+
+        private void saveAddEditGif(object obj)
+        {
+            if (obj.GetType() == typeof(e_gif))
+            {
+                e_gif gif = (e_gif)obj;
+                if (gif.id == -1)
+                {
+                    e_gif newGif = model.addGif(gif);
+                    gifs.Add(newGif);
+                }
+                else
+                {
+                    model.editGif(gif);
+                }
+            }
+
+            closeAddEditGif(null);
+        }
+
+        private void deleteGif(object obj)
+        {
+            if (gifInteractWith != null)
+            {
+                model.deleteGif(gifInteractWith.id);
+
+                gifs.Remove(gifInteractWith);
+                gifInteractWith = null;
+            }
+
+            closeDeleteGif(null);
         }
     }
 }

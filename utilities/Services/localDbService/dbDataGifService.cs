@@ -14,10 +14,11 @@ namespace giffy.utilities.Services.localDbService
 {
     public class dbDataGifService : localDbAbstractService, IDbDataService
     {
+        public static dbDataGifService instance { get; private set; }
 
         public dbDataGifService(IDirectoryService dirService, IFileService fileService) : base(dirService, fileService)
         {
-
+            instance = this;
         }
 
         public List<e_IDbEntity> GetAllData() 
@@ -102,8 +103,9 @@ namespace giffy.utilities.Services.localDbService
         }
 
 
-        public void AddData(e_IDbEntity data)
+        public int AddData(e_IDbEntity data)
         {
+            int result = -1;
             e_gif gifData = data as e_gif;
             string sqlGif = $@"INSERT INTO gifs (path,name,bind,createDate,posX,posY,sizeX,sizeY)
                                 VALUES 
@@ -116,7 +118,8 @@ namespace giffy.utilities.Services.localDbService
                                 @posY,
                                 @sizeX,
                                 @sizeY
-                                )";
+                                )
+                                RETURNING id";
 
             using (SqliteConnection connection = new SqliteConnection(_connectionString))
             {
@@ -133,10 +136,14 @@ namespace giffy.utilities.Services.localDbService
                     command.Parameters.AddWithValue("@sizeX", gifData.size.X);
                     command.Parameters.AddWithValue("@sizeY", gifData.size.Y);
 
-                    command.ExecuteNonQuery();
+                    result = Convert.ToInt32(command.ExecuteScalar());
                 }
             }
+
+            return result;
         }
+
+
         public void DeleteDataById(int id)
         {
             string sqlGif = $@"DELETE FROM gifs WHERE id = @id";

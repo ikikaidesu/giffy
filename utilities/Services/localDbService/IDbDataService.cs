@@ -11,7 +11,7 @@ namespace giffy.utilities.Services.localDbService
     {
         List<e_IDbEntity> GetAllData();
         e_IDbEntity getDataById(int id);
-        void AddData(e_IDbEntity data);
+        int AddData(e_IDbEntity data);
         void DeleteDataById(int id);
         void UpdateData(e_IDbEntity newData);
     }

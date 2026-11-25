@@ -1,4 +1,5 @@
-﻿using giffy.utilities;
+﻿using giffy.models;
+using giffy.utilities;
 using giffy.utilities.data.enums;
 using giffy.utilities.entities;
 using System;
@@ -15,6 +16,7 @@ namespace giffy.viewModel
 {
     public class vm_addEditGif : mainViewModel
     {
+        private m_addEditGif model;
         private bool _bindGifVisibility;
         public bool bindGifVisibility
         {
@@ -61,66 +63,57 @@ namespace giffy.viewModel
         public enum_sizeDirection widthDirection { get; set; } = enum_sizeDirection.width;
         public enum_sizeDirection heightDirection { get; set; } = enum_sizeDirection.height;
 
-
+        private bool _isGifToMoveVisible;
+        public bool isGifToMoveVisible
+        {
+            get { return _isGifToMoveVisible; }
+            set
+            {
+                _isGifToMoveVisible = value;
+                OnPropertyChanged(nameof(isGifToMoveVisible));
+            }
+        }
 
         public ICommand openBindGifCommand { get; set; }
         public ICommand closeBindGifCommand { get; set; }
         public ICommand moveGifCommand { get; set; }
         public ICommand sizeGifCommand { get; set; }
+        public ICommand openFolderDialogCommand { get; set; }
 
         public vm_addEditGif(e_gif gifToEdit = null)
         {
-            if (gifToEdit == null)
-            {
-                currentGif = new e_gif();
-            }
-            bindGifVisibility = false;
-            currentGif.name = "agasgasg";
-            currentGif.bind = "F10";
-            currentGif.path = "E:\\бебра 2\\giffy\\utilities\\data\\images\\c632c49a-c474-4e11-99c2-84c1260c60f8.png";
-            Vector pos = new Vector()
-            {
-                X = 100,
-                Y = 100
-            };
-            currentGif.pos = pos;
-            Vector size = new Vector()
-            {
-                X = 250,
-                Y = 350
-            };
-            currentGif.size = size;
-            Vector minSize = new Vector()
-            {
-                X = 100,
-                Y = 100
-            };
-            currentGif.minSize = minSize;
+            model = new m_addEditGif();
 
-            widthButton = new e_sizeButton()
-            {
-                size = new Vector()
-                {
-                    X = 24,
-                    Y = 24,
-                }
-            };
-
-            heightButton = new e_sizeButton()
-            {
-                size = new Vector()
-                {
-                    X = 24,
-                    Y = 24,
-                }
-            };
-
+            initializeData(gifToEdit);
             moveSizeButtons(currentGif);
 
             openBindGifCommand = new relayCommand(openBindGif);
             closeBindGifCommand = new relayCommand(closeBindGif);
             moveGifCommand = new relayCommand(moveGif);
             sizeGifCommand = new relayCommand(sizeGif);
+            openFolderDialogCommand = new relayCommand(openFolderDialog);
+        }
+
+        private void initializeData(e_gif gif)
+        {
+            if (gif == null)
+            {
+                currentGif = new e_gif()
+                {
+                    id = -1,
+                    size = model.getMinGifSize(),
+                    pos = model.getStartGifPos(),
+                    createDate = DateTime.Now
+                };
+                isGifToMoveVisible = false;
+            }
+            else
+            {
+                isGifToMoveVisible = true;
+            }
+            bindGifVisibility = false;
+            widthButton = model.getWidthButton();
+            heightButton = model.getHeightButton();
         }
 
         private void openBindGif(object obj)
@@ -241,5 +234,13 @@ namespace giffy.viewModel
             moveSizeButtons(currentGif);
         }
 
+        private void openFolderDialog(object obj)
+        {
+            string result = model.openFolderDialog();
+
+            currentGif.path = result;
+
+            isGifToMoveVisible = true;
+        }
     }
 }

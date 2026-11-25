@@ -32,7 +32,8 @@
 
                     <Button Grid.Column="0"
                             Style="{StaticResource button_transparent}"
-                            HorizontalAlignment="Left">
+                            HorizontalAlignment="Left"
+                            Command="{Binding deleteCommand, ElementName=gifDelete}">
 
                         <Border Background="#EE8C8C"
                             Style="{StaticResource border_gifDeletePopupButton}">

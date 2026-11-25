@@ -38,7 +38,8 @@
                 <Button HorizontalAlignment="Right"
                         Grid.Column="1"
                         Style="{StaticResource button_transparent}"
-                        VerticalAlignment="Top">
+                        VerticalAlignment="Top"
+                        Command="{Binding openAddEditGifCommand}">
 
                     <Border CornerRadius="5"
                             Background="#CBA6F7"
@@ -72,7 +73,7 @@
                   Style="{StaticResource listView_default}"
                   ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                   ScrollViewer.VerticalScrollBarVisibility="Visible"
-                  ItemsSource="{Binding gifs}"
+                  ItemsSource="{Binding gifs, UpdateSourceTrigger=PropertyChanged}"
                   d:ItemsSource="{d:SampleData ItemCount=3}">
 
             <ListView.Template>
@@ -131,7 +132,8 @@
                                                 HorizontalAlignment="Right"
                                                 Margin="0,5,5,0">
                                         <Button Style="{StaticResource button_transparent}"
-                                                Command="{Binding DataContext.openDeleteGifCommand,RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}">
+                                                Command="{Binding DataContext.openDeleteGifCommand,RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                                                CommandParameter="{Binding}">
                                             <Border Background="#BF7C0000" 
                                                     Style="{StaticResource border_gifsButtons}"
                                                     Margin="0,0,5,0">
@@ -143,7 +145,8 @@
                                             </Border>
                                         </Button>
                                         <Button Style="{StaticResource button_transparent}"
-                                                Command="{Binding DataContext.openAddEditGifCommand,RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}">
+                                                Command="{Binding DataContext.openAddEditGifCommand,RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                                                CommandParameter="{Binding}">
                                             <Border Background="#BF806C00" 
                                                     Style="{StaticResource border_gifsButtons}">
                                                 <Path Data="{StaticResource iconEdit}"
@@ -190,7 +193,8 @@
               d:Visibility="Collapsed">
             <Grid Style="{StaticResource Grid_backgroundFade}"/>
             <el:v_gifDelete Grid.RowSpan="2" 
-                            closeCommand="{Binding closeDeleteGidCommand}"/>
+                            closeCommand="{Binding closeDeleteGifCommand}"
+                            deleteCommand="{Binding deleteGifCommand}"/>
         </Grid>
 
         <!-- добавить/изменить гифку-->
@@ -201,8 +205,8 @@
             <el:v_addEditGif Grid.RowSpan="2"
                              Margin="50"
                              DataContext="{Binding DataContext.addEditDataContext, ElementName=gifs}"
-                             closeCommand="{Binding DataContext.closeAddEditGifCommand, ElementName=gifs}"/>
+                             closeCommand="{Binding DataContext.closeAddEditGifCommand, ElementName=gifs}"
+                             saveCommand="{Binding DataContext.saveAddEditGifCommand, ElementName=gifs}"/>
         </Grid>
-
     </Grid>
 </UserControl>

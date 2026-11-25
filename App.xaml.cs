@@ -17,7 +17,7 @@ namespace giffy
     /// </summary>
     public partial class App : Application
     {
-        vm_navigation mainVM = new vm_navigation();
+        vm_navigation mainVM;
         protected override void OnStartup(StartupEventArgs e)
         {
             // при запуске
@@ -33,7 +33,7 @@ namespace giffy
             ILocalDbService dbSerice = new localDbService(dirService, fileService);
             dbSerice.createDbIfNotExist();
 
-
+            mainVM = new vm_navigation();
             new MainWindow() { DataContext = mainVM }.Show();
         }
     }

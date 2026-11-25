@@ -80,6 +80,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="models\m_addEditGif.cs" />
     <Compile Include="models\m_gifs.cs" />
     <Compile Include="utilities\converters\cnvtr_boolVisibilityConverter.cs" />
     <Compile Include="utilities\converters\cnvtr_enumPagesToBoolConverter.cs" />
@@ -99,6 +100,7 @@
     <Compile Include="utilities\Services\fileService\fileServiceAbsctract.cs" />
     <Compile Include="utilities\Services\fileService\IFileService.cs" />
     <Compile Include="utilities\Services\localDbService\dbDataGifService.cs" />
+    <Compile Include="utilities\Services\localDbService\DbDataService.cs" />
     <Compile Include="utilities\Services\localDbService\IDbDataService.cs" />
     <Compile Include="utilities\Services\localDbService\ILocalDbService.cs" />
     <Compile Include="utilities\Services\localDbService\localDbAbstractService.cs" />
@@ -124,6 +126,9 @@
     </Compile>
     <Compile Include="view\elements\v_gifDelete.xaml.cs">
       <DependentUpon>v_gifDelete.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="view\elements\v_selectGifFile.xaml.cs">
+      <DependentUpon>v_selectGifFile.xaml</DependentUpon>
     </Compile>
     <Compile Include="view\elements\v_sideBarNav.xaml.cs">
       <DependentUpon>v_sideBarNav.xaml</DependentUpon>
@@ -221,6 +226,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="view\elements\v_selectGifFile.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="view\elements\v_sideBarNav.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -271,6 +280,8 @@
   <ItemGroup>
     <Resource Include="utilities\data\images\c632c49a-c474-4e11-99c2-84c1260c60f8.png" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="utilities\Services\NewFolder1\" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
