@@ -103,7 +103,7 @@ namespace giffy.viewModel
 
             fillGifs();
 
-            addEditDataContext = new vm_addEditGif();
+            addEditDataContext = new vm_addEditGif(navigation, saveAddEditGifCommand);
 
             _gifInteractWith = null;
         }

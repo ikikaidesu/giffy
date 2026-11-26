@@ -25,6 +25,31 @@ namespace giffy.viewModel
             }
         }
 
+        private bool _isErrorWindowVisible;
+        public bool isErrorWindowVisible
+        { 
+            get { return _isErrorWindowVisible; }
+            set
+            {
+                _isErrorWindowVisible = value;
+                OnPropertyChanged(nameof(isErrorWindowVisible));
+            }
+        }
+
+        private string _errorText;
+        public string errorText
+        {
+            get { return _errorText; }
+            set
+            {
+                _errorText = value;
+                OnPropertyChanged(nameof(errorText));
+            }
+        }
+
+        private int _timerTimeMax;
+        private int _currentTimerTime;
+
         public ICommand goToGifPageCommand { get; set; }
         public ICommand goToDiscoverPageCommand { get; set; }
         public ICommand goToSettingsCommand { get; set; }
@@ -33,6 +58,9 @@ namespace giffy.viewModel
         {
             currentView = new vm_gifs(this);
 
+            isErrorWindowVisible = false;
+            _timerTimeMax = 5;
+            _currentTimerTime = 0;
 
             goToGifPageCommand = new relayCommand(goToGifPage);
             goToDiscoverPageCommand = new relayCommand(goToDiscoverPage);
@@ -70,6 +98,39 @@ namespace giffy.viewModel
         private void goToSettingsPage(object obj)
         {
             navigateTo(e_pages.settings);
+        }
+
+
+        public void showError(string errorText)
+        {
+            if (isErrorWindowVisible == false)
+            {
+                this.errorText = errorText;
+
+                errorTimer();
+            }
+            else
+            {
+                if (this.errorText.Contains(errorText) == false)
+                {
+                    this.errorText += "\n" + errorText;
+                    _currentTimerTime = 0;
+                }
+            }
+        }
+
+        private async void errorTimer()
+        {
+            isErrorWindowVisible = true;
+
+            while (_currentTimerTime <= _timerTimeMax)
+            {
+                _currentTimerTime++;
+                await Task.Delay(1000);
+            }
+
+            _currentTimerTime = 0;
+            isErrorWindowVisible = false;
         }
     }
 }

@@ -1,0 +1,38 @@
+﻿<UserControl x:Class="giffy.view.elements.v_error"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:giffy.view.elements"
+             mc:Ignorable="d" 
+             Name="error"
+             MaxWidth="450">
+    <Grid>
+        <Border CornerRadius="10"
+            Background="#22201ECC">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Боковая полоска -->
+                <Border Background="Red"
+                        Grid.Column="0"
+                        CornerRadius="10,0,0,10"/>
+
+                <!-- Основной контент -->
+                <TextBlock Text="{Binding errorText, ElementName=error}"
+                           TextWrapping="Wrap"
+                           Grid.Column="1"
+                           Foreground="White"
+                           FontSize="20"
+                           Margin="10,10,15,10"/>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

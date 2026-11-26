@@ -19,5 +19,14 @@
                         goToSettingsCommand="{Binding goToSettingsCommand}"/>
 
         <ContentControl Grid.Column="1"  Content="{Binding currentView}"/>
+
+        <e:v_error Grid.ColumnSpan="2" 
+                   d:Visibility="Visible"
+                   errorText="{Binding errorText}"
+                   Visibility="{Binding isErrorWindowVisible, Converter={StaticResource boolVisibilityConverter}}"
+                   HorizontalAlignment="Right" 
+                   VerticalAlignment="Top"
+                   Margin="0,25,25,0"/>
+
     </Grid>
 </Window>

@@ -132,7 +132,7 @@
 
                     <Button Grid.Column="0"
                                     Style="{StaticResource button_transparent}"
-                                    Command="{Binding saveCommand, ElementName=addEditGif}"
+                                    Command="{Binding clickSaveComamnd}"
                                     CommandParameter="{Binding currentGif}"
                                     HorizontalAlignment="Left">
 

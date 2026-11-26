@@ -62,3 +62,5 @@ E:\бебра 2\giffy\bin\Debug\System.Runtime.CompilerServices.Unsafe.xml
 E:\бебра 2\giffy\obj\Debug\giffy.csproj.Up2Date
 E:\бебра 2\giffy\obj\Debug\view\elements\v_selectGifFile.g.cs
 E:\бебра 2\giffy\obj\Debug\view\elements\v_selectGifFile.baml
+E:\бебра 2\giffy\obj\Debug\view\elements\v_error.g.cs
+E:\бебра 2\giffy\obj\Debug\view\elements\v_error.baml

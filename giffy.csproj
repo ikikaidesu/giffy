@@ -122,6 +122,9 @@
     <Compile Include="view\elements\v_addEditGifCanvasSizeButton.xaml.cs">
       <DependentUpon>v_addEditGifCanvasSizeButton.xaml</DependentUpon>
     </Compile>
+    <Compile Include="view\elements\v_error.xaml.cs">
+      <DependentUpon>v_error.xaml</DependentUpon>
+    </Compile>
     <Compile Include="view\elements\v_gifAddEditBind.xaml.cs">
       <DependentUpon>v_gifAddEditBind.xaml</DependentUpon>
     </Compile>
@@ -216,6 +219,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="view\elements\v_addEditGifCanvasSizeButton.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="view\elements\v_error.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

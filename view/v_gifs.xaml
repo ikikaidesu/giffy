@@ -205,8 +205,7 @@
             <el:v_addEditGif Grid.RowSpan="2"
                              Margin="50"
                              DataContext="{Binding DataContext.addEditDataContext, ElementName=gifs}"
-                             closeCommand="{Binding DataContext.closeAddEditGifCommand, ElementName=gifs}"
-                             saveCommand="{Binding DataContext.saveAddEditGifCommand, ElementName=gifs}"/>
+                             closeCommand="{Binding DataContext.closeAddEditGifCommand, ElementName=gifs}"/>
         </Grid>
     </Grid>
 </UserControl>

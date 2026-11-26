@@ -2,9 +2,11 @@
 using giffy.utilities;
 using giffy.utilities.data.enums;
 using giffy.utilities.entities;
+using giffy.utilities.Services.serviceLocator;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -17,6 +19,7 @@ namespace giffy.viewModel
     public class vm_addEditGif : mainViewModel
     {
         private m_addEditGif model;
+        private vm_navigation navigation;
         private bool _bindGifVisibility;
         public bool bindGifVisibility
         {
@@ -75,15 +78,24 @@ namespace giffy.viewModel
             }
         }
 
+        private string errorTextPath = "Выберите файл для отображения!";
+        private string errorTextBind = "Выберите кнопку-бинд для запуска отображения!";
+        private string errorTextName = "Выберите название для вашего файла!";
+        private string errorTextFileName = "У вас уже существует такой файл, пожалуйста измените название если хотите его добавить!";
+
         public ICommand openBindGifCommand { get; set; }
         public ICommand closeBindGifCommand { get; set; }
         public ICommand moveGifCommand { get; set; }
         public ICommand sizeGifCommand { get; set; }
         public ICommand openFolderDialogCommand { get; set; }
+        public ICommand saveCommand { get; set; }
+        public ICommand clickSaveComamnd { get; set; }
 
-        public vm_addEditGif()
+        public vm_addEditGif(vm_navigation navigation, ICommand saveCommand)
         {
             model = new m_addEditGif();
+            this.navigation = navigation;
+            this.saveCommand = saveCommand;
 
             e_gif gif = getDefaultGif();
             initializeData(gif);
@@ -94,6 +106,7 @@ namespace giffy.viewModel
             moveGifCommand = new relayCommand(moveGif);
             sizeGifCommand = new relayCommand(sizeGif);
             openFolderDialogCommand = new relayCommand(openFolderDialog);
+            clickSaveComamnd = new relayCommand(clickSave);
         }
 
         private void initializeData(e_gif gif)
@@ -254,6 +267,40 @@ namespace giffy.viewModel
             currentGif.path = result;
 
             isGifToMoveVisible = true;
+        }
+
+        private void clickSave(object obj)
+        {
+            bool showError = false;
+            if (string.IsNullOrEmpty(currentGif.path))
+            {
+                navigation.showError(errorTextPath);
+                showError = true;
+            }
+            else
+            {
+                string fileName = Path.GetFileName(currentGif.path);
+                if (serviceLocator.instance.fileService.isFileExistInGifDir(fileName))
+                {
+                    navigation.showError(errorTextFileName);
+                    showError = true;
+                }
+            }
+            if (string.IsNullOrEmpty(currentGif.bind))
+            {
+                navigation.showError(errorTextBind);
+                showError = true;
+            }
+            if (string.IsNullOrEmpty(currentGif.name))
+            {
+                navigation.showError(errorTextName);
+                showError = true;
+            }
+
+
+            if (showError == true) return;
+
+            saveCommand.Execute(currentGif);
         }
     }
 }

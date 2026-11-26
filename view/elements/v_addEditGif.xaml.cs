@@ -39,12 +39,5 @@ namespace giffy.view.elements
             set => SetValue(closeCommandProperty, value);
         }
         public static readonly DependencyProperty closeCommandProperty = DependencyProperty.Register("closeCommand", typeof(ICommand), typeof(v_addEditGif), new PropertyMetadata(default));
-
-        public ICommand saveCommand
-        {
-            get => (ICommand)GetValue(saveCommandProperty);
-            set => SetValue(saveCommandProperty, value);
-        }
-        public static readonly DependencyProperty saveCommandProperty = DependencyProperty.Register("saveCommand", typeof(ICommand), typeof(v_addEditGif), new PropertyMetadata(default));
     }
 }

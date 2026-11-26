@@ -20,6 +20,15 @@ namespace giffy.utilities.Services.fileService
         {
             return File.Exists(path);
         }
+
+        public bool isFileExistInGifDir(string name)
+        {
+            string gifDir = serviceLocator.serviceLocator.instance.directoryService.getGifsDirectory();
+            string fullGifPath = Path.Combine(gifDir, name);
+            return isFileExist(fullGifPath);
+        }
+
+
         public void createFile(string path)
         {
             FileStream fs = File.Create(path);
@@ -32,7 +41,10 @@ namespace giffy.utilities.Services.fileService
             {
                 string fileName = Path.GetFileName(filePath);
                 string fullPath = Path.Combine(newDirectoryPath, fileName);
-                File.Copy(filePath, fullPath);
+                if (isFileExist(fullPath) == false)
+                {
+                    File.Copy(filePath, fullPath);
+                }
                 result = fullPath;
             }
 
