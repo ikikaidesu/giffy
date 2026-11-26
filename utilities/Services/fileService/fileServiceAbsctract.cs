@@ -24,5 +24,19 @@ namespace giffy.utilities.Services.fileService
         {
             FileStream fs = File.Create(path);
         }
+
+        public string moveFile(string filePath, string newDirectoryPath)
+        {
+            string result = null;
+            if (isFileExist(filePath) == true)
+            {
+                string fileName = Path.GetFileName(filePath);
+                string fullPath = Path.Combine(newDirectoryPath, fileName);
+                File.Copy(filePath, fullPath);
+                result = fullPath;
+            }
+
+            return result;
+        }
     }
 }

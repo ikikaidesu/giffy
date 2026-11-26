@@ -1,5 +1,6 @@
 ﻿using giffy.utilities.entities;
 using giffy.utilities.Services.localDbService;
+using giffy.utilities.Services.serviceLocator;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,7 +23,7 @@ namespace giffy.models
         {
             gifs = new List<e_gif>();
 
-            foreach (var i in localDbService.instance.dataService.gifService.GetAllData())
+            foreach (var i in serviceLocator.instance.dbService.dataService.gifService.GetAllData())
             {
                 var gif = i as e_gif;
                 gifs.Add(gif);
@@ -33,21 +34,35 @@ namespace giffy.models
 
         public e_gif addGif(e_gif newGif)
         {
-            int id = localDbService.instance.dataService.gifService.AddData(newGif);
+            createGifInGifDir(newGif);
+
+            int id = serviceLocator.instance.dbService.dataService.gifService.AddData(newGif);
             newGif.id = id;
             gifs.Add(newGif);
 
             return newGif;
         }
 
+        private void createGifInGifDir(e_gif gif)
+        {
+            string gifsDirPath = serviceLocator.instance.directoryService.getGifsDirectory();
+            string currentGifDir = serviceLocator.instance.directoryService.getDirPathByPath(gif.path);
+            if (currentGifDir == gifsDirPath) return;
+
+            string newGifPath = serviceLocator.instance.fileService.moveFile(gif.path, gifsDirPath);
+            gif.path = newGifPath;
+        }
+
         public void editGif(e_gif gif)
         {
+            createGifInGifDir(gif);
 
+            serviceLocator.instance.dbService.dataService.gifService.UpdateData(gif);
         }
 
         public void deleteGif(int id)
         {
-            localDbService.instance.dataService.gifService.DeleteDataById(id);
+            serviceLocator.instance.dbService.dataService.gifService.DeleteDataById(id);
         }
     }
 }

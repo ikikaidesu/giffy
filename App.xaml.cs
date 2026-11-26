@@ -1,6 +1,7 @@
 ﻿using giffy.utilities.Services.directoryService;
 using giffy.utilities.Services.fileService;
 using giffy.utilities.Services.localDbService;
+using giffy.utilities.Services.serviceLocator;
 using giffy.viewModel;
 using System;
 using System.Collections.Generic;
@@ -28,10 +29,14 @@ namespace giffy
             directoryService dirService = new directoryService();
             dirService.createIfNotExist();
             // сервис файлов
-            IFileService fileService = new fileService();
+            fileService fileService = new fileService();
             // сервис бд
-            ILocalDbService dbSerice = new localDbService(dirService, fileService);
-            dbSerice.createDbIfNotExist();
+            localDbService dbService = new localDbService(dirService, fileService);
+            dbService.createDbIfNotExist();
+
+
+            // сервис локатор
+            serviceLocator serviceLocator = new serviceLocator(dirService, fileService, dbService);
 
             mainVM = new vm_navigation();
             new MainWindow() { DataContext = mainVM }.Show();

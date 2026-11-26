@@ -10,5 +10,6 @@ namespace giffy.utilities.Services.fileService
     {
         bool isFileExist(string path);
         void createFile(string path);
+        string moveFile(string filePath, string newPath);
     }
 }

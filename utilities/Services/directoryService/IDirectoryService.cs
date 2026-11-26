@@ -10,7 +10,10 @@ namespace giffy.utilities.Services.directoryService
     {
         bool isDirectoryExist(string path);
         void createProjectDirectory();
+        void createGifsDirectory();
         string getProjectDirectory();
+        string getGifsDirectory();
         void createIfNotExist();
+        string getDirPathByPath(string path);
     }
 }

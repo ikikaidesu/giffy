@@ -105,6 +105,7 @@
     <Compile Include="utilities\Services\localDbService\ILocalDbService.cs" />
     <Compile Include="utilities\Services\localDbService\localDbAbstractService.cs" />
     <Compile Include="utilities\Services\localDbService\localDbService.cs" />
+    <Compile Include="utilities\Services\serviceLocator\serviceLocator.cs" />
     <Compile Include="utilities\u_ViewElelementHelper.cs" />
     <Compile Include="viewModel\vm_addEditGif.cs" />
     <Compile Include="viewModel\vm_discover.cs" />
@@ -280,8 +281,6 @@
   <ItemGroup>
     <Resource Include="utilities\data\images\c632c49a-c474-4e11-99c2-84c1260c60f8.png" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="utilities\Services\NewFolder1\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

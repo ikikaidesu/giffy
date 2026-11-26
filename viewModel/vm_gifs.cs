@@ -140,10 +140,10 @@ namespace giffy.viewModel
             }
             else
             {
-                gifInteractWith = new e_gif();
+                gifInteractWith = null;
             }
 
-            addEditDataContext.currentGif = gifInteractWith;
+            addEditDataContext.updateData(gifInteractWith);
 
             addEditGifVisibility = true;
         }
@@ -166,6 +166,9 @@ namespace giffy.viewModel
                 }
                 else
                 {
+                    e_gif gifFromList = gifs.First(ch => ch.id == gif.id);
+                    gifFromList = gif;
+
                     model.editGif(gif);
                 }
             }

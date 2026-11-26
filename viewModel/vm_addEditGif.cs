@@ -36,6 +36,7 @@ namespace giffy.viewModel
             {
                 _currentGif = value;
                 OnPropertyChanged(nameof(currentGif));
+                isGifToMoveVisible = _currentGif.path != null;
             }
         }
 
@@ -80,12 +81,13 @@ namespace giffy.viewModel
         public ICommand sizeGifCommand { get; set; }
         public ICommand openFolderDialogCommand { get; set; }
 
-        public vm_addEditGif(e_gif gifToEdit = null)
+        public vm_addEditGif()
         {
             model = new m_addEditGif();
 
-            initializeData(gifToEdit);
-            moveSizeButtons(currentGif);
+            e_gif gif = getDefaultGif();
+            initializeData(gif);
+            moveSizeButtons(gif);
 
             openBindGifCommand = new relayCommand(openBindGif);
             closeBindGifCommand = new relayCommand(closeBindGif);
@@ -96,24 +98,35 @@ namespace giffy.viewModel
 
         private void initializeData(e_gif gif)
         {
+            widthButton = model.getWidthButton();
+            heightButton = model.getHeightButton();
+        }
+
+        private e_gif getDefaultGif()
+        {
+            e_gif gif = new e_gif()
+            {
+                id = -1,
+                size = model.getMinGifSize(),
+                pos = model.getStartGifPos(),
+                createDate = DateTime.Now
+            };
+
+            return gif;
+        }
+
+        public void updateData(e_gif gif)
+        {
             if (gif == null)
             {
-                currentGif = new e_gif()
-                {
-                    id = -1,
-                    size = model.getMinGifSize(),
-                    pos = model.getStartGifPos(),
-                    createDate = DateTime.Now
-                };
-                isGifToMoveVisible = false;
+                currentGif = getDefaultGif();
+
             }
             else
             {
-                isGifToMoveVisible = true;
+                currentGif = gif;
             }
-            bindGifVisibility = false;
-            widthButton = model.getWidthButton();
-            heightButton = model.getHeightButton();
+            moveSizeButtons(currentGif);
         }
 
         private void openBindGif(object obj)
@@ -123,7 +136,7 @@ namespace giffy.viewModel
 
         private void closeBindGif(object obj)
         {
-            if (obj.GetType() == typeof(string))
+            if (obj != null && obj.GetType() == typeof(string))
             {
                 currentGif.bind = obj.ToString();
             }
