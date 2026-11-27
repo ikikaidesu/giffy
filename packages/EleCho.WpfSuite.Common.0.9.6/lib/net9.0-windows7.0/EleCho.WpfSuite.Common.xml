@@ -1,0 +1,104 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>EleCho.WpfSuite.Common</name>
+    </assembly>
+    <members>
+        <member name="T:EleCho.WpfSuite.Properties.StringResources">
+            <summary>
+              A strongly-typed resource class, for looking up localized strings, etc.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Properties.StringResources.ResourceManager">
+            <summary>
+              Returns the cached ResourceManager instance used by this class.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Properties.StringResources.Culture">
+            <summary>
+              Overrides the current thread's CurrentUICulture property for all
+              resource lookups using this strongly typed resource class.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Properties.StringResources.BackdropAndAccentCannotBothBeSet">
+            <summary>
+              Looks up a localized string similar to Backdrop and accent cannot both be set..
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Properties.StringResources.CanNotFindTemplateChildTempDialogs">
+            <summary>
+              Looks up a localized string similar to Can not find template child &apos;TempDialogs&apos;.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Properties.StringResources.CanNotGetHwndSourceOfVisual">
+            <summary>
+              Looks up a localized string similar to Can not get HwndSource of Visual.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Properties.StringResources.CaptionIsAlreadySetToAnotherVisual">
+            <summary>
+              Looks up a localized string similar to Caption is already set to another Visual..
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Properties.StringResources.CloseButtonIsAlreadySetToAnotherVisual">
+            <summary>
+              Looks up a localized string similar to Close button is already set to another Visual..
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Properties.StringResources.DialogLayerCouldNotBeFoundConsiderPlacingADialogLayerAsTheAncestorNodeOfThisDialog">
+            <summary>
+              Looks up a localized string similar to DialogLayer could not be found. Consider placing a DialogLayer as the ancestor node of this Dialog..
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Properties.StringResources.IfYouSetTheAccentWhileUsingWindowChromeYouCanOnlySeeTheEffectWhenTheGlassFrameThicknessIsSetToZero">
+            <summary>
+              Looks up a localized string similar to If you set the Accent while using WindowChrome, you can only see the effect when the GlassFrameThickness is set to 0..
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Properties.StringResources.IfYouSetTheBackdropInTheCaseOfUsingWindowChromeYouWillOnlySeeTheEffectWhenGlassFrameThicknessIsANonZeroValueGenerallyItShouldBeSetToNegativeOne">
+            <summary>
+              Looks up a localized string similar to If you set the Backdrop in the case of using WindowChrome, you will only see the effect when GlassFrameThickness is a non-zero value. Generally, it should be set to negative one..
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Properties.StringResources.MaximumButtonIsAlreadySetToAnotherVisual">
+            <summary>
+              Looks up a localized string similar to Maximum button is already set to another Visual..
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Properties.StringResources.MinimumButtonIsAlreadySetToAnotherVisual">
+            <summary>
+              Looks up a localized string similar to Minimum button is already set to another Visual..
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Properties.StringResources.ThisExceptionIsOnlyThrownWhenTheProgramIsRunningInDebugMode">
+            <summary>
+              Looks up a localized string similar to This exception is only thrown when the program is running in Debug mode..
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Properties.StringResources.ThisVisualIsAlreadyAWindowCaption">
+            <summary>
+              Looks up a localized string similar to This Visual is already a window caption.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Properties.StringResources.ThisVisualIsAlreadyAWindowCloseButton">
+            <summary>
+              Looks up a localized string similar to This Visual is already a window close button.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Properties.StringResources.ThisVisualIsAlreadyAWindowMaximumButton">
+            <summary>
+              Looks up a localized string similar to This Visual is already a window maximum button.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Properties.StringResources.ThisVisualIsAlreadyAWindowMinimumButton">
+            <summary>
+              Looks up a localized string similar to This Visual is already a window minimum button.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Properties.StringResources.YouCanOnlySeeTheEffectOfTheBackdropSettingWhenTheBackgroundIsSetToATransparentBrush">
+            <summary>
+              Looks up a localized string similar to You can only see the effect of the Backdrop setting when the Background is set to a transparent brush..
+            </summary>
+        </member>
+    </members>
+</doc>

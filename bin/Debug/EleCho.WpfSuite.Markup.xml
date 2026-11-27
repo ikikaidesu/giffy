@@ -1,0 +1,335 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>EleCho.WpfSuite.Markup</name>
+    </assembly>
+    <members>
+        <member name="T:EleCho.WpfSuite.Markup.BooleanExtension">
+            <summary>
+            Provide a value of <see cref="T:System.Boolean"/>
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.BooleanExtension.#ctor">
+            <summary>
+            Create an instance of this markup extension
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.BooleanExtension.#ctor(System.Boolean)">
+            <summary>
+            Create an instance of this markup extension with specified value
+            </summary>
+            <param name="value">Value</param>
+        </member>
+        <member name="P:EleCho.WpfSuite.Markup.BooleanExtension.Value">
+            <summary>
+            Value
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.BooleanExtension.ProvideValue(System.IServiceProvider)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Markup.ByteExtension">
+            <summary>
+            Provide a value of <see cref="T:System.Byte"/>
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.ByteExtension.#ctor">
+            <summary>
+            Create an instance of this markup extension
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.ByteExtension.#ctor(System.Byte)">
+            <summary>
+            Create an instance of this markup extension with specified value
+            </summary>
+            <param name="value">Value</param>
+        </member>
+        <member name="P:EleCho.WpfSuite.Markup.ByteExtension.Value">
+            <summary>
+            Value
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.ByteExtension.ProvideValue(System.IServiceProvider)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Markup.CharExtension">
+            <summary>
+            Provide a value of <see cref="T:System.Char"/>
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.CharExtension.#ctor">
+            <summary>
+            Create an instance of this markup extension
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.CharExtension.#ctor(System.Char)">
+            <summary>
+            Create an instance of this markup extension with specified value
+            </summary>
+            <param name="value">Value</param>
+        </member>
+        <member name="P:EleCho.WpfSuite.Markup.CharExtension.Value">
+            <summary>
+            Value
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.CharExtension.ProvideValue(System.IServiceProvider)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Markup.DecimalExtension">
+            <summary>
+            Provide a value of <see cref="T:System.Decimal"/>
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.DecimalExtension.#ctor">
+            <summary>
+            Create an instance of this markup extension
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.DecimalExtension.#ctor(System.Decimal)">
+            <summary>
+            Create an instance of this markup extension with specified value
+            </summary>
+            <param name="value">Value</param>
+        </member>
+        <member name="P:EleCho.WpfSuite.Markup.DecimalExtension.Value">
+            <summary>
+            Value
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.DecimalExtension.ProvideValue(System.IServiceProvider)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Markup.DoubleExtension">
+            <summary>
+            Provide a value of <see cref="T:System.Double"/>
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.DoubleExtension.#ctor">
+            <summary>
+            Create an instance of this markup extension
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.DoubleExtension.#ctor(System.Double)">
+            <summary>
+            Create an instance of this markup extension with specified value
+            </summary>
+            <param name="value">Value</param>
+        </member>
+        <member name="P:EleCho.WpfSuite.Markup.DoubleExtension.Value">
+            <summary>
+            Value
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.DoubleExtension.ProvideValue(System.IServiceProvider)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Markup.EnumValuesExtension">
+            <summary>
+            Provide an array that contains all values of enum type
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Markup.EnumValuesExtension.Type">
+            <summary>
+            Target enum type
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.EnumValuesExtension.#ctor">
+            <summary>
+            Create an empty instance of this markup extension
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.EnumValuesExtension.#ctor(System.Type)">
+            <summary>
+            Create an instance of this markup extension with specified type
+            </summary>
+            <param name="type"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.EnumValuesExtension.ProvideValue(System.IServiceProvider)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Markup.HsvColorExtension">
+            <summary>
+            Provide a value of <see cref="T:System.Windows.Media.Color"/>
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Markup.HsvColorExtension.H">
+            <summary>
+            Hue
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Markup.HsvColorExtension.S">
+            <summary>
+            Situation
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Markup.HsvColorExtension.V">
+            <summary>
+            Value
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Markup.HsvColorExtension.Opacity">
+            <summary>
+            Opacity
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.HsvColorExtension.HSV2RGB(System.Single,System.Single,System.Single,System.Single@,System.Single@,System.Single@)">
+            <summary>
+            Convert HSV color to RGB color
+            </summary>
+            <param name="h">hue</param>
+            <param name="s">situation</param>
+            <param name="v">value</param>
+            <param name="r">red</param>
+            <param name="g">green</param>
+            <param name="b">blue</param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.HsvColorExtension.ProvideValue(System.IServiceProvider)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Markup.Int16Extension">
+            <summary>
+            Provide a value of <see cref="T:System.Int16"/>
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.Int16Extension.#ctor">
+            <summary>
+            Create an instance of this markup extension
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.Int16Extension.#ctor(System.UInt32)">
+            <summary>
+            Create an instance of this markup extension with specified value
+            </summary>
+            <param name="value">Value</param>
+        </member>
+        <member name="P:EleCho.WpfSuite.Markup.Int16Extension.Value">
+            <summary>
+            Value
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.Int16Extension.ProvideValue(System.IServiceProvider)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Markup.Int32Extension">
+            <summary>
+            Provide a value of <see cref="T:System.Int32"/>
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.Int32Extension.#ctor">
+            <summary>
+            Create an instance of this markup extension
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.Int32Extension.#ctor(System.Int32)">
+            <summary>
+            Create an instance of this markup extension with specified value
+            </summary>
+            <param name="value">Value</param>
+        </member>
+        <member name="P:EleCho.WpfSuite.Markup.Int32Extension.Value">
+            <summary>
+            Value
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.Int32Extension.ProvideValue(System.IServiceProvider)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Markup.Int64Extension">
+            <summary>
+            Provide a value of <see cref="T:System.Int64"/>
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.Int64Extension.#ctor">
+            <summary>
+            Create an instance of this markup extension
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.Int64Extension.#ctor(System.Int64)">
+            <summary>
+            Create an instance of this markup extension with specified value
+            </summary>
+            <param name="value">Value</param>
+        </member>
+        <member name="P:EleCho.WpfSuite.Markup.Int64Extension.Value">
+            <summary>
+            Value
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.Int64Extension.ProvideValue(System.IServiceProvider)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Markup.SingleExtension">
+            <summary>
+            Provide a value of <see cref="T:System.Single"/>
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.SingleExtension.#ctor">
+            <summary>
+            Create an instance of this markup extension
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.SingleExtension.#ctor(System.Single)">
+            <summary>
+            Create an instance of this markup extension with specified value
+            </summary>
+            <param name="value">Value</param>
+        </member>
+        <member name="P:EleCho.WpfSuite.Markup.SingleExtension.Value">
+            <summary>
+            Value
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.SingleExtension.ProvideValue(System.IServiceProvider)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Markup.StringExtension">
+            <summary>
+            Provide a value of <see cref="T:System.String"/>
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.StringExtension.#ctor">
+            <summary>
+            Create an instance of this markup extension
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.StringExtension.#ctor(System.String)">
+            <summary>
+            Create an instance of this markup extension with specified value
+            </summary>
+            <param name="value">Value</param>
+        </member>
+        <member name="P:EleCho.WpfSuite.Markup.StringExtension.Value">
+            <summary>
+            Value
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.StringExtension.ProvideValue(System.IServiceProvider)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Markup.TimeSpanExtension">
+            <summary>
+            Provide a value of <see cref="T:System.TimeSpan"/>
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.TimeSpanExtension.#ctor">
+            <summary>
+            Create an instance of this markup extension
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.TimeSpanExtension.#ctor(System.TimeSpan)">
+            <summary>
+            Create an instance of this markup extension with specified value
+            </summary>
+            <param name="value">Value</param>
+        </member>
+        <member name="P:EleCho.WpfSuite.Markup.TimeSpanExtension.Value">
+            <summary>
+            Value
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Markup.TimeSpanExtension.ProvideValue(System.IServiceProvider)">
+            <inheritdoc/>
+        </member>
+    </members>
+</doc>

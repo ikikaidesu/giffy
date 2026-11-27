@@ -20,7 +20,7 @@
                 </Grid.RowDefinitions>
                 
                 <!-- элементы для взаимодействия с гифкой -->
-                <ScrollViewer Style="{StaticResource scrollViewer_addEditGif}"
+                <ScrollViewer Style="{StaticResource scrollViewer_verticalHorizontal}"
                               Grid.Row="0">
                     <Grid Margin="0,0,15,0">
                         <Grid.RowDefinitions>

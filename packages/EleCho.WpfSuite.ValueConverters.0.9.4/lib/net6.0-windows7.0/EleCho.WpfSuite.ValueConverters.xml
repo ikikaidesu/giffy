@@ -1,0 +1,563 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>EleCho.WpfSuite.ValueConverters</name>
+    </assembly>
+    <members>
+        <member name="T:EleCho.WpfSuite.ValueConverters.AddNumberConverter">
+            <summary>
+            Add the specified other value and the parameter value
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.ValueConverters.AddNumberConverter.Other">
+            <summary>
+            Number to be added
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.AddNumberConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.AddNumberConverter.ConvertBack(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="F:EleCho.WpfSuite.ValueConverters.AddNumberConverter.OtherProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.ValueConverters.AddNumberConverter.Other"/> property
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.BooleanToValueConverter`2">
+            <summary>
+            Convert boolean to any other type
+            </summary>
+            <typeparam name="TSelf"></typeparam>
+            <typeparam name="TValue"></typeparam>
+        </member>
+        <member name="P:EleCho.WpfSuite.ValueConverters.BooleanToValueConverter`2.ValueWhenTrue">
+            <summary>
+            Result value when the boolean value is true
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.ValueConverters.BooleanToValueConverter`2.ValueWhenFalse">
+            <summary>
+            Result value when the boolean value is false
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.BooleanToValueConverter`2.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="F:EleCho.WpfSuite.ValueConverters.BooleanToValueConverter`2.ValueWhenTrueProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.ValueConverters.BooleanToValueConverter`2.ValueWhenTrue"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.ValueConverters.BooleanToValueConverter`2.ValueWhenFalseProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.ValueConverters.BooleanToValueConverter`2.ValueWhenFalse"/> property
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.BooleanToVisibilityConverter">
+            <summary>
+            Convert boolean to visibility
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.ClampNumberConverter">
+            <summary>
+            Clamp number between specified minimum value and maximum value
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.ValueConverters.ClampNumberConverter.Minimum">
+            <summary>
+            Minimum value
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.ValueConverters.ClampNumberConverter.Maximum">
+            <summary>
+            Maximum value
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.ValueConverters.ClampNumberConverter.MinimumProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.ValueConverters.ClampNumberConverter.Minimum"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.ValueConverters.ClampNumberConverter.MaximumProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.ValueConverters.ClampNumberConverter.Maximum"/> property
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.ClampNumberConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.CollectionIsNotNullOrEmptyConverter">
+            <summary>
+            Value converter that returns a boolean value that indicates that the collection is not null or empty
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.CollectionIsNotNullOrEmptyConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.CollectionIsNullOrEmptyConverter">
+            <summary>
+            Value converter that returns a boolean value that indicates that the collection is null or empty
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.CollectionIsNullOrEmptyConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.ColorBrightnessConverter">
+            <summary>
+            Convert color to it's brightness (float number 0~1)
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.ColorBrightnessConverter.GetBrightness(System.Single,System.Single,System.Single)">
+            <summary>
+            Get brightness of a color
+            </summary>
+            <param name="r"></param>
+            <param name="g"></param>
+            <param name="b"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.ColorBrightnessConverter.Convert(System.Windows.Media.Color,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.DivideNumberConverter">
+            <summary>
+            Divide by the specified value and the parameter value
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.ValueConverters.DivideNumberConverter.By">
+            <summary>
+            The number to be divided by
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.DivideNumberConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.DivideNumberConverter.ConvertBack(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="F:EleCho.WpfSuite.ValueConverters.DivideNumberConverter.ByProperty">
+            <summary>
+            DependencyProperty of <see cref="P:EleCho.WpfSuite.ValueConverters.DivideNumberConverter.By"/> property
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.EqualConverter">
+            <summary>
+            Value converter that returns a boolean value that indicates that the value equals parameter
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.ValueConverters.EqualConverter.TargetValue">
+            <summary>
+            The target value to compare
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.ValueConverters.EqualConverter.TargetValueProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.ValueConverters.EqualConverter.TargetValue"/>
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.EqualConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.FallbackConverter">
+            <summary>
+            Fallback between multiple values, return the first non-null value
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.FallbackConverter.Convert(System.Object[],System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.InvertBooleanConverter">
+            <summary>
+            Invert a boolean value
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.InvertBooleanConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.InvertBooleanConverter.ConvertBack(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.InvertNumberConverter">
+            <summary>
+            Value converter that returns the reciprocal of number
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.InvertNumberConverter.Convert(System.Double,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.InvertNumberConverter.ConvertBack(System.Double,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.InvertThicknessConverter">
+            <summary>
+            Invert a thickness value
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.InvertThicknessConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.InvertThicknessConverter.ConvertBack(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.MultiplyNumberConverter">
+            <summary>
+            Multiply the specified value with the parameter value
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.ValueConverters.MultiplyNumberConverter.By">
+            <summary>
+            Value to be multiplied
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.MultiplyNumberConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.MultiplyNumberConverter.ConvertBack(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="F:EleCho.WpfSuite.ValueConverters.MultiplyNumberConverter.ByProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.ValueConverters.MultiplyNumberConverter.By"/> property
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.MultiValueConverterBase`1">
+            <summary>
+            Base class of multi value converter
+            </summary>
+            <typeparam name="TSelf"></typeparam>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.MultiValueConverterBase`1.Convert(System.Object[],System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.MultiValueConverterBase`1.ConvertBack(System.Object,System.Type[],System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.NotEqualConverter">
+            <summary>
+            Value converter that returns a boolean value that indicates that the value not equals parameter
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.ValueConverters.NotEqualConverter.TargetValue">
+            <summary>
+            The target value to compare
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.ValueConverters.NotEqualConverter.TargetValueProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.ValueConverters.NotEqualConverter.TargetValue"/>
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.NotEqualConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.NumberCompareConverter">
+            <summary>
+            Compare numbers and return the boolean result <br/>
+            Compare the value and specified target value. But if the parameter can be converted to a number, compare the value with the parameter number.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.ValueConverters.NumberCompareConverter.TargetValue">
+            <summary>
+            Value to compare with
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.ValueConverters.NumberCompareConverter.Comparison">
+            <summary>
+            Comparison rule
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.NumberCompareConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="F:EleCho.WpfSuite.ValueConverters.NumberCompareConverter.TargetValueProperty">
+            <summary>
+            DependencyProperty of <see cref="P:EleCho.WpfSuite.ValueConverters.NumberCompareConverter.TargetValue"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.ValueConverters.NumberCompareConverter.ComparisonProperty">
+            <summary>
+            DependencyProperty of <see cref="P:EleCho.WpfSuite.ValueConverters.NumberCompareConverter.Comparison"/> property
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.NumberComparison">
+            <summary>
+            Number comparison rule
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.ValueConverters.NumberComparison.Equal">
+            <summary>
+            Check if A equals B
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.ValueConverters.NumberComparison.NotEqual">
+            <summary>
+            Check if A not equals B
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.ValueConverters.NumberComparison.GreaterThan">
+            <summary>
+            Check if A is greater than B
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.ValueConverters.NumberComparison.LessThan">
+            <summary>
+            Check if A is less than B
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.ValueConverters.NumberComparison.GreaterOrEqual">
+            <summary>
+            Check if A is greater than B or equals B
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.ValueConverters.NumberComparison.LessOrEqual">
+            <summary>
+            Check if A is less than B or equals B
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.NumberConverter">
+            <summary>
+            Convert number to another type
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.ValueConverters.NumberConverter.TargetType">
+            <summary>
+            Target number type
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.ValueConverters.NumberConverter.TargetTypeProperty">
+            <summary>
+            DependencyProperty of <see cref="P:EleCho.WpfSuite.ValueConverters.NumberConverter.TargetType"/> property.
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.NumberConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.NumberConverter.ConvertBack(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.NumberToCornerRadiusConverter">
+            <summary>
+            Convert number to <see cref="T:System.Windows.CornerRadius"/>
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.NumberToCornerRadiusConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.NumberToThicknessConverter">
+            <summary>
+            Convert number to <see cref="T:System.Windows.Thickness"/>
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.NumberToThicknessConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.PrimitiveTypeConverter">
+            <summary>
+            Convert value between primitive types.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.ValueConverters.PrimitiveTypeConverter.TargetType">
+            <summary>
+            Target type
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.ValueConverters.PrimitiveTypeConverter.TargetTypeProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.ValueConverters.PrimitiveTypeConverter.TargetType"/> property
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.PrimitiveTypeConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.PrimitiveTypeConverter.ConvertBack(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.SingletonMultiValueConverterBase`1">
+            <summary>
+            Base class of singleton multi value converter
+            </summary>
+            <typeparam name="TSelf"></typeparam>
+        </member>
+        <member name="P:EleCho.WpfSuite.ValueConverters.SingletonMultiValueConverterBase`1.Instance">
+            <summary>
+            Get an instance of <typeparamref name="TSelf"/>
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.SingletonValueConverterBase`1">
+            <summary>
+            Base class of singleton value converter
+            </summary>
+            <typeparam name="TSelf"></typeparam>
+        </member>
+        <member name="P:EleCho.WpfSuite.ValueConverters.SingletonValueConverterBase`1.Instance">
+            <summary>
+            Get an instance of <typeparamref name="TSelf"/>
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.SingletonValueConverterBase`3">
+            <summary>
+            Base class of singleton value converter
+            </summary>
+            <typeparam name="TSelf"></typeparam>
+            <typeparam name="TSourceValue"></typeparam>
+            <typeparam name="TTargetValue"></typeparam>
+        </member>
+        <member name="P:EleCho.WpfSuite.ValueConverters.SingletonValueConverterBase`3.Instance">
+            <summary>
+            Get an instance of <typeparamref name="TSelf"/>
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.StringIsNotNullOrEmptyConverter">
+            <summary>
+            Value converter that returns a Boolean value that indicates that the string is not null or empty
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.StringIsNotNullOrEmptyConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.StringIsNotNullOrWhiteSpaceConverter">
+            <summary>
+            Value converter that returns a Boolean value that indicates that the string is not null or whitespace
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.StringIsNotNullOrWhiteSpaceConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.StringIsNullOrEmptyConverter">
+            <summary>
+            Value converter that returns a Boolean value that indicates that the string is null or empty
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.StringIsNullOrEmptyConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.StringIsNullOrWhiteSpaceConverter">
+            <summary>
+            Value converter that returns a Boolean value that indicates that the string is null or whitespace
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.StringIsNullOrWhiteSpaceConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.StringToImageSourceConverter">
+            <summary>
+            Convert a string uri to ImageSource
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.StringToImageSourceConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.SubtractNumberConverter">
+            <summary>
+            Subtract the specified other value and the parameter value
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.ValueConverters.SubtractNumberConverter.Other">
+            <summary>
+            The value to be subtracted
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.SubtractNumberConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.SubtractNumberConverter.ConvertBack(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="F:EleCho.WpfSuite.ValueConverters.SubtractNumberConverter.OtherProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.ValueConverters.SubtractNumberConverter.Other"/> Property
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.ValueConverterBase`1">
+            <summary>
+            Base class of ValueConverter
+            </summary>
+            <typeparam name="TSelf"></typeparam>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.ValueConverterBase`1.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.ValueConverterBase`1.ConvertBack(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.ValueConverterBase`3">
+            <summary>
+            Base class of ValueConverter
+            </summary>
+            <typeparam name="TSelf"></typeparam>
+            <typeparam name="TSourceValue"></typeparam>
+            <typeparam name="TTargetValue"></typeparam>
+        </member>
+        <member name="P:EleCho.WpfSuite.ValueConverters.ValueConverterBase`3.DefaultTargetValue">
+            <summary>
+            Return value while trying to convert null value
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.ValueConverters.ValueConverterBase`3.DefaultSourceValue">
+            <summary>
+            Return value while trying to convert null value back
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.ValueConverterBase`3.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.ValueConverterBase`3.ConvertBack(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.ValueConverterBase`3.Convert(`1,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <summary>
+            Convert from source value to target value
+            </summary>
+            <param name="value">Value</param>
+            <param name="targetType">Target value type</param>
+            <param name="parameter">Parameter</param>
+            <param name="culture">Culture info</param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.ValueConverterBase`3.ConvertBack(`2,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <summary>
+            Convert target value back to source value
+            </summary>
+            <param name="value">Value</param>
+            <param name="targetType">Target value type</param>
+            <param name="parameter">Parameter</param>
+            <param name="culture">Culture info</param>
+            <returns></returns>
+            <exception cref="T:System.NotSupportedException">Conversion is not supported</exception>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.ValueConverterGroup">
+            <summary>
+            Convert value with specified value converters
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.ValueConverters.ValueConverterGroup.Converters">
+            <summary>
+            Value converters to use
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.ValueConverterGroup.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.ValueConverterGroup.ConvertBack(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.ValueIsNotNullConverter">
+            <summary>
+            Returns a Boolean value that indicates that the value is not null
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.ValueIsNotNullConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.ValueConverters.ValueIsNullConverter">
+            <summary>
+            Returns a Boolean value that indicates that the value is null
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValueConverters.ValueIsNullConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <inheritdoc/>
+        </member>
+    </members>
+</doc>

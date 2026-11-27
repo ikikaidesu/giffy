@@ -1,0 +1,1536 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>EleCho.WpfSuite.Media</name>
+    </assembly>
+    <members>
+        <member name="P:EleCho.WpfSuite.Internal.SecondOrderDynamics.F">
+            <summary>
+            频率
+            - 即速度, 单位是赫兹(Hz)
+            - 不会影响输出结果的形状, 会影响 '震荡频率'
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Internal.SecondOrderDynamics.Z">
+            <summary>
+            阻尼 <br />
+            - 当为 0 时, 输出将永远震荡不衰减 <br />
+            - 当大于 0 小于 1 时, 输出会超出结果, 并逐渐趋于目标 <br />
+            - 当为 1 时, 输出的曲线是趋向结果, 并正好在指定频率对应时间内抵达结果 <br />
+            - 当大于 1 时, 输出值同样时取向结果, 但速度会更慢, 无法在指定频率对应时间内抵达结果 <br />
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Internal.SecondOrderDynamics.R">
+            <summary>
+            初始响应
+            - 当为 0 时, 数据需要进行 '加速' 来开始运动 <br />
+            - 当为 1 时, 数据会立即开始响应 <br />
+            - 当大于 1 时, 输出会因为 '速度过快' 而超出目标结果  <br />
+            - 当小于 0 时, 输出会 '预测运动', 即 '抬手动作'. 例如目标是 '加' 时, 输出会先进行 '减', 再进行 '加', 
+            - 当运动目标为机械时, 通常取值为 2
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.BezierEaseBase">
+            <summary>
+            Base class of bezier curve easing function
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.BezierEaseBase.GetSampleRate(System.Double)">
+            <summary>
+            Calculate the progress rate of bezier curve from normalized time
+            </summary>
+            <param name="time"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.BezierEaseBase.GetSampleValue(System.Double)">
+            <summary>
+            Calculate the bezier curve value from progress rate
+            </summary>
+            <param name="rate"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.BezierEaseBase.Ease(System.Double)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.BrushAnimation">
+            <summary>
+            Brush to Brush animation
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.BrushAnimation.TargetPropertyType">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.BrushAnimation.GetCurrentValue(System.Object,System.Object,System.Windows.Media.Animation.AnimationClock)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.BrushAnimation.GetCurrentValue(System.Windows.Media.Brush,System.Windows.Media.Brush,System.Windows.Media.Animation.AnimationClock)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.BrushAnimation.CreateInstanceCore">
+            <inheritdoc/>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.BrushAnimation.From">
+            <summary>
+            From Brush
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.BrushAnimation.To">
+            <summary>
+            To Brush
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.BrushAnimation.EasingFunction">
+            <summary>
+            EasingFunction
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Animation.BrushAnimation.FromProperty">
+            <summary>
+            DependencyProperty of From property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Animation.BrushAnimation.ToProperty">
+            <summary>
+            DependencyProperty of To property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Animation.BrushAnimation.EasingFunctionProperty">
+            <summary>
+            DependencyProperty of EasingFunction property
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.ComponentSplitter`1">
+            <summary>
+            Splitter to split a value into multiply number of components
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="value"></param>
+            <param name="components"></param>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.ComponentMerger`1">
+            <summary>
+            Merger to merge multiple components into a single value
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="components"></param>
+            <returns></returns>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.CornerRadiusAnimation">
+            <summary>
+            Animates the value of a CornerRadius property between two target values using linear interpolation over a specified Duration.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Animation.CornerRadiusAnimation.keyValues">
+            <summary>
+                This is used if the user has specified From, To, and/or By values.
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.CornerRadiusAnimation.CreateInstanceCore">
+            <summary>
+                Implementation of <see cref="M:System.Windows.Freezable.CreateInstanceCore">Freezable.CreateInstanceCore</see>.
+            </summary>
+            <returns>The new Freezable.</returns>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.CornerRadiusAnimation.IsAdditive">
+            <summary>
+                If this property is set to true the animation will add its value to
+                the base value instead of replacing it entirely.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.CornerRadiusAnimation.IsCumulative">
+            <summary>
+                It this property is set to true, the animation will accumulate its
+                value over repeats.  For instance if you have a From value of 0.0 and
+                a To value of 1.0, the animation return values from 1.0 to 2.0 over
+                the second reteat cycle, and 2.0 to 3.0 over the third, etc.
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.CornerRadiusAnimationBase">
+            <summary>
+            Base class of CornerRadiusAnimation
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.CornerRadiusAnimationBase.#ctor">
+            <Summary>
+            Creates a new CornerRadiusAnimationBase.
+            </Summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.CornerRadiusAnimationBase.Clone">
+            <summary>
+            Creates a copy of this CornerRadiusAnimationBase
+            </summary>
+            <returns>The copy</returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.CornerRadiusAnimationBase.GetCurrentValue(System.Object,System.Object,System.Windows.Media.Animation.AnimationClock)">
+            <summary>
+            Calculates the value this animation believes should be the current value for the property.
+            </summary>
+            <param name="defaultOriginValue">
+            This value is the suggested origin value provided to the animation
+            to be used if the animation does not have its own concept of a
+            start value. If this animation is the first in a composition chain
+            this value will be the snapshot value if one is available or the
+            base property value if it is not; otherwise this value will be the 
+            value returned by the previous animation in the chain with an 
+            animationClock that is not Stopped.
+            </param>
+            <param name="defaultDestinationValue">
+            This value is the suggested destination value provided to the animation
+            to be used if the animation does not have its own concept of an
+            end value. This value will be the base value if the animation is
+            in the first composition layer of animations on a property; 
+            otherwise this value will be the output value from the previous 
+            composition layer of animations for the property.
+            </param>
+            <param name="animationClock">
+            This is the animationClock which can generate the CurrentTime or
+            CurrentProgress value to be used by the animation to generate its
+            output value.
+            </param>
+            <returns>
+            The value this animation believes should be the current value for the property.
+            </returns>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.CornerRadiusAnimationBase.TargetPropertyType">
+            <summary>
+            Returns the type of the target property
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.CornerRadiusAnimationBase.GetCurrentValue(System.Windows.CornerRadius,System.Windows.CornerRadius,System.Windows.Media.Animation.AnimationClock)">
+            <summary>
+            Calculates the value this animation believes should be the current value for the property.
+            </summary>
+            <param name="defaultOriginValue">
+            This value is the suggested origin value provided to the animation
+            to be used if the animation does not have its own concept of a
+            start value. If this animation is the first in a composition chain
+            this value will be the snapshot value if one is available or the
+            base property value if it is not; otherwise this value will be the 
+            value returned by the previous animation in the chain with an 
+            animationClock that is not Stopped.
+            </param>
+            <param name="defaultDestinationValue">
+            This value is the suggested destination value provided to the animation
+            to be used if the animation does not have its own concept of an
+            end value. This value will be the base value if the animation is
+            in the first composition layer of animations on a property; 
+            otherwise this value will be the output value from the previous 
+            composition layer of animations for the property.
+            </param>
+            <param name="animationClock">
+            This is the animationClock which can generate the CurrentTime or
+            CurrentProgress value to be used by the animation to generate its
+            output value.
+            </param>
+            <returns>
+            The value this animation believes should be the current value for the property.
+            </returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.CornerRadiusAnimationBase.GetCurrentValueCore(System.Windows.CornerRadius,System.Windows.CornerRadius,System.Windows.Media.Animation.AnimationClock)">
+            <summary>
+            Calculates the value this animation believes should be the current value for the property.
+            </summary>
+            <param name="defaultOriginValue">
+            This value is the suggested origin value provided to the animation
+            to be used if the animation does not have its own concept of a
+            start value. If this animation is the first in a composition chain
+            this value will be the snapshot value if one is available or the
+            base property value if it is not; otherwise this value will be the 
+            value returned by the previous animation in the chain with an 
+            animationClock that is not Stopped.
+            </param>
+            <param name="defaultDestinationValue">
+            This value is the suggested destination value provided to the animation
+            to be used if the animation does not have its own concept of an
+            end value. This value will be the base value if the animation is
+            in the first composition layer of animations on a property; 
+            otherwise this value will be the output value from the previous 
+            composition layer of animations for the property.
+            </param>
+            <param name="animationClock">
+            This is the animationClock which can generate the CurrentTime or
+            CurrentProgress value to be used by the animation to generate its
+            output value.
+            </param>
+            <returns>
+            The value this animation believes should be the current value for the property.
+            </returns>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.CubicBezierEase">
+            <summary>
+            Cubic bezier curve easing function
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.CubicBezierEase.X1">
+            <summary>
+            X value of the first control point
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.CubicBezierEase.Y1">
+            <summary>
+            Y value of the first control point
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.CubicBezierEase.X2">
+            <summary>
+            X value of the second control point
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.CubicBezierEase.Y2">
+            <summary>
+            Y value of the second control point
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.CubicBezierEase.GetSampleRate(System.Double)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.CubicBezierEase.GetSampleValue(System.Double)">
+            <inheritdoc/>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.IValueAnimator.Value">
+            <summary>
+            Target value
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.IValueAnimator.AnimatedValue">
+            <summary>
+            Animated current value
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.IValueAnimator`1.Value">
+            <summary>
+            Target value
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.IValueAnimator`1.AnimatedValue">
+            <summary>
+            Animated current value
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.QuadraticBezierEase">
+            <summary>
+            Quadratic bezier curve easing function
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.QuadraticBezierEase.X">
+            <summary>
+            X value of control point
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.QuadraticBezierEase.Y">
+            <summary>
+            Y value of control point
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.QuadraticBezierEase.GetSampleRate(System.Double)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.QuadraticBezierEase.GetSampleValue(System.Double)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.ValueAnimator`1">
+            <summary>
+            Animated value helper
+            </summary>
+            <typeparam name="T">Type of value to animate.</typeparam>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.DefaultComponentSplitter">
+            <summary>
+            Default component splitter for <see cref="T:EleCho.WpfSuite.Media.Animation.ValueAnimator`1"/> type
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.DefaultComponentMerger">
+            <summary>
+            Default component merger for <see cref="T:EleCho.WpfSuite.Media.Animation.ValueAnimator`1"/> type
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.ComponentSplitter">
+            <summary>
+            Component splitter of current instance of <see cref="T:EleCho.WpfSuite.Media.Animation.ValueAnimator`1"/>
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.ComponentMerger">
+            <summary>
+            Component merger of current instance of <see cref="T:EleCho.WpfSuite.Media.Animation.ValueAnimator`1"/>
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.#ctor">
+            <summary>
+            Create a new instance of <see cref="T:EleCho.WpfSuite.Media.Animation.ValueAnimator`1"/> with default component splitter and merger
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.#ctor(`0)">
+            <summary>
+            Create a new instance of <see cref="T:EleCho.WpfSuite.Media.Animation.ValueAnimator`1"/> with specified initial value
+            </summary>
+            <param name="value">Initial target value and animated value.</param>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.Value">
+            <summary>
+            Target value
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.AnimatedValue">
+            <summary>
+            Animated current value
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.EleCho#WpfSuite#Media#Animation#IValueAnimator#Value">
+            <inheritdoc/>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.EleCho#WpfSuite#Media#Animation#IValueAnimator#AnimatedValue">
+            <inheritdoc/>
+        </member>
+        <member name="E:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.ValueChanged">
+            <summary>
+            Event raised when <see cref="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.Value"/> is changed
+            </summary>
+        </member>
+        <member name="E:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.AnimatedValueChanged">
+            <summary>
+            Event raised when <see cref="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.AnimatedValue"/> is changed
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.ValueProperty">
+            <summary>
+            <see cref="T:System.Windows.DependencyProperty"/> definition of <see cref="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.Value"/>
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.AnimatedValueProperty">
+            <summary>
+            <see cref="T:System.Windows.DependencyProperty"/> definition of <see cref="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.AnimatedValue"/>
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.Frequency">
+            <summary>
+            Frequency of the animation (Hz). Higher values make the animation faster.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.Damping">
+            <summary>
+            Damping coefficient of the animation. Values less than 1 cause oscillation, equal to 1 is critically damped, greater than 1 is over-damped.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.InitialResponse">
+            <summary>
+            Initial response of the animation. Controls how quickly the animation starts moving towards the target.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.FrequencyProperty">
+            <summary>
+            <see cref="T:System.Windows.DependencyProperty"/> definition of <see cref="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.Frequency"/>
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.DampingProperty">
+            <summary>
+            <see cref="T:System.Windows.DependencyProperty"/> definition of <see cref="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.Damping"/>
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.InitialResponseProperty">
+            <summary>
+            <see cref="T:System.Windows.DependencyProperty"/> definition of <see cref="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.InitialResponse"/>
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.UpdateValueDirectly(`0)">
+            <summary>
+            Set the value of <see cref="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.Value"/> directly without animation
+            </summary>
+            <param name="value">Value to assign to both <see cref="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.Value"/> and <see cref="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.AnimatedValue"/>.</param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.StopImmediately(`0)">
+            <summary>
+            Stop the animation immediately and set the animated value to specified value
+            </summary>
+            <param name="value">Value to apply immediately after stopping animation.</param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.StopImmediately">
+            <summary>
+            Stop the animation immediately and set the animated value to current value
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.IsRunning">
+            <summary>
+            Indicate whether the animation is currently running
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.CreateInstanceCore">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.ByteValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Byte"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.Int16ValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Int16"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.Int32ValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Int32"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.Int64ValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Int64"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.SingleValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Single"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.DoubleValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Double"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.DecimalValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Decimal"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.ColorValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Windows.Media.Color"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.PointValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Windows.Point"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.SizeValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Windows.Size"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.RectValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Windows.Rect"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.VectorValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Windows.Vector"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.Vector3DValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Windows.Media.Media3D.Vector3D"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.Point3DValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Windows.Media.Media3D.Point3D"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.QuaternionValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Windows.Media.Media3D.Quaternion"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.Rotation3DValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Windows.Media.Media3D.Rotation3D"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.ThicknessValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Windows.Thickness"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.CornerRadiusValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Windows.CornerRadius"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.BrushValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Windows.Media.Brush"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Transition.FadeTransition">
+            <summary>
+            Fade transition
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.FadeTransition.CreateInstanceCore">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.FadeTransition.CreateNewContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.FadeTransition.CreateOldContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Transition.IContentTransition">
+            <summary>
+            Content transition
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.IContentTransition.Run(System.Windows.FrameworkElement,System.Windows.FrameworkElement,System.Windows.FrameworkElement,System.Boolean,System.Threading.CancellationToken)">
+            <summary>
+            Run the content transition
+            </summary>
+            <param name="container">Container UIElement</param>
+            <param name="oldContent">Old content UIElement</param>
+            <param name="newContent">New content UIElement</param>
+            <param name="forward">This transition is forward</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns></returns>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Transition.RotateFadeTransition">
+            <summary>
+            Rotate and fade transition
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.RotateFadeTransition.Angle">
+            <summary>
+            Angle of rotation
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.RotateFadeTransition.Reverse">
+            <summary>
+            Reverse this transition
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.RotateFadeTransition.TransformOrigin">
+            <summary>
+            Transform origin of content
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.RotateFadeTransition.CreateInstanceCore">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.RotateFadeTransition.CreateNewContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.RotateFadeTransition.CreateOldContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.RotateFadeTransition.AngleProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.RotateFadeTransition.Angle"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.RotateFadeTransition.ReverseProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.RotateFadeTransition.Reverse"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.RotateFadeTransition.TransformOriginProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.RotateFadeTransition.TransformOrigin"/> property
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Transition.RotateTransition">
+            <summary>
+            Rotate transition
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.RotateTransition.Angle">
+            <summary>
+            Angle of rotation
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.RotateTransition.Reverse">
+            <summary>
+            Reverse this transition
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.RotateTransition.TransformOrigin">
+            <summary>
+            Transform origin of content
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.RotateTransition.CreateInstanceCore">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.RotateTransition.CreateNewContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.RotateTransition.CreateOldContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.RotateTransition.AngleProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.RotateTransition.Angle"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.RotateTransition.ReverseProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.RotateTransition.Reverse"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.RotateTransition.TransformOriginProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.RotateTransition.TransformOrigin"/> property
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition">
+            <summary>
+            Scale and fade transition
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition.LargeScale">
+            <summary>
+            Large scale
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition.SmallScale">
+            <summary>
+            Small scale
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition.Reverse">
+            <summary>
+            Reverse this transition
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition.TransformOrigin">
+            <summary>
+            Transform origin of content
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition.CreateInstanceCore">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition.CreateNewContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition.CreateOldContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition.ReverseProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition.Reverse"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition.LargeScaleProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition.LargeScale"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition.SmallScaleProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition.SmallScale"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition.TransformOriginProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition.TransformOrigin"/> property
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Transition.ScaleTransition">
+            <summary>
+            Scale transition
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.ScaleTransition.LargeScale">
+            <summary>
+            Large scale
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.ScaleTransition.SmallScale">
+            <summary>
+            Small scale
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.ScaleTransition.Reverse">
+            <summary>
+            Reverse this transition
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.ScaleTransition.TransformOrigin">
+            <summary>
+            Transform origin of content
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.ScaleTransition.CreateInstanceCore">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.ScaleTransition.CreateNewContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.ScaleTransition.CreateOldContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.ScaleTransition.ReverseProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.ScaleTransition.Reverse"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.ScaleTransition.LargeScaleProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.ScaleTransition.LargeScale"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.ScaleTransition.SmallScaleProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.ScaleTransition.SmallScale"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.ScaleTransition.TransformOriginProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.ScaleTransition.TransformOrigin"/> property
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Transition.SlideFadeTransition">
+            <summary>
+            Slide and fade transition
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.SlideFadeTransition.Orientation">
+            <summary>
+            Slide orientation
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.SlideFadeTransition.Distance">
+            <summary>
+            Slide distance
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.SlideFadeTransition.Reverse">
+            <summary>
+            Reverse this transition
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.SlideFadeTransition.CreateInstanceCore">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.SlideFadeTransition.CreateNewContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.SlideFadeTransition.CreateOldContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.SlideFadeTransition.OrientationProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.SlideFadeTransition.Orientation"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.SlideFadeTransition.DistanceProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.SlideFadeTransition.Distance"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.SlideFadeTransition.ReverseProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.SlideFadeTransition.Reverse"/> property
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Transition.SlideTransition">
+            <summary>
+            Slide transition
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.SlideTransition.Orientation">
+            <summary>
+            Slide orientation
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.SlideTransition.Distance">
+            <summary>
+            Slide distance
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.SlideTransition.Reverse">
+            <summary>
+            Reverse this transition
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.SlideTransition.CreateInstanceCore">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.SlideTransition.CreateNewContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.SlideTransition.CreateOldContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.SlideTransition.OrientationProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.SlideTransition.Orientation"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.SlideTransition.DistanceProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.SlideTransition.Distance"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.SlideTransition.ReverseProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.SlideTransition.Reverse"/> property
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Transition.StoryboardContentTransition">
+            <summary>
+            ContentTransition
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.StoryboardContentTransition.#ctor">
+            <summary>
+            Create an instance of this Transition
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.StoryboardContentTransition.Duration">
+            <summary>
+            Transition duration
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.StoryboardContentTransition.EasingFunction">
+            <summary>
+            Easing function of this transition
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.StoryboardContentTransition.CreateOldContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <summary>
+            Create a storyboard for old content
+            </summary>
+            <param name="container">Container UIElement</param>
+            <param name="oldContent">Old content UIElement</param>
+            <param name="forward">Transition is forward</param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.StoryboardContentTransition.CreateNewContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <summary>
+            Create a storyboard for new content
+            </summary>
+            <param name="container">Container UIElement</param>
+            <param name="newContent">New content UIElement</param>
+            <param name="forward">Transition is forward</param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.StoryboardContentTransition.Run(System.Windows.FrameworkElement,System.Windows.FrameworkElement,System.Windows.FrameworkElement,System.Boolean,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.StoryboardContentTransition.CoerceDuration(System.Windows.DependencyObject,System.Object)">
+            <summary>
+            Coerce value of Duration property
+            </summary>
+            <param name="d"></param>
+            <param name="value"></param>
+            <returns></returns>
+            <exception cref="T:System.NotImplementedException"></exception>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.StoryboardContentTransition.DurationProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.StoryboardContentTransition.Duration"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.StoryboardContentTransition.EasingFunctionProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.StoryboardContentTransition.EasingFunction"/> property
+            </summary>
+        </member>
+        <member name="T:System.Diagnostics.CodeAnalysis.AllowNullAttribute">
+            <summary>
+            Specifies that null is allowed as an input even if the corresponding type disallows it.
+            </summary>
+        </member>
+        <member name="T:System.Diagnostics.CodeAnalysis.ConstantExpectedAttribute">
+            <summary>
+            Indicates that the specified method parameter expects a constant.
+            </summary>
+            <remarks>
+            This can be used to inform tooling that a constant should be used as an argument for the annotated parameter.
+            </remarks>
+        </member>
+        <member name="P:System.Diagnostics.CodeAnalysis.ConstantExpectedAttribute.Min">
+            <summary>
+            Indicates the minimum bound of the expected constant, inclusive.
+            </summary>
+        </member>
+        <member name="P:System.Diagnostics.CodeAnalysis.ConstantExpectedAttribute.Max">
+            <summary>
+            Indicates the maximum bound of the expected constant, inclusive.
+            </summary>
+        </member>
+        <member name="T:System.Diagnostics.CodeAnalysis.DisallowNullAttribute">
+            <summary>
+            Specifies that null is disallowed as an input even if the corresponding type allows it.
+            </summary>
+        </member>
+        <member name="T:System.Diagnostics.CodeAnalysis.DoesNotReturnAttribute">
+            <summary>
+            Applied to a method that will never return under any circumstance.
+            </summary>
+        </member>
+        <member name="T:System.Diagnostics.CodeAnalysis.DoesNotReturnIfAttribute">
+            <summary>
+            Specifies that the method will not return if the associated Boolean parameter is passed the specified value.
+            </summary>
+        </member>
+        <member name="M:System.Diagnostics.CodeAnalysis.DoesNotReturnIfAttribute.#ctor(System.Boolean)">
+            <summary>
+            Initializes the attribute with the specified parameter value.
+            </summary>
+            <param name="parameterValue">
+            The condition parameter value. Code after the method will be considered unreachable
+            by diagnostics if the argument to the associated parameter matches this value.
+            </param>
+        </member>
+        <member name="P:System.Diagnostics.CodeAnalysis.DoesNotReturnIfAttribute.ParameterValue">
+            <summary>
+            Gets the condition parameter value.
+            </summary>
+        </member>
+        <member name="T:System.Diagnostics.CodeAnalysis.ExperimentalAttribute">
+            <summary>
+            Indicates that an API is experimental and it may change in the future.
+            </summary>
+            <remarks>
+            This attribute allows call sites to be flagged with a diagnostic that indicates that an experimental
+            feature is used. Authors can use this attribute to ship preview features in their assemblies.
+            </remarks>
+        </member>
+        <member name="M:System.Diagnostics.CodeAnalysis.ExperimentalAttribute.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:System.Diagnostics.CodeAnalysis.ExperimentalAttribute"/> class,
+            specifying the ID that the compiler will use when reporting a use of the API the attribute applies to.
+            </summary>
+            <param name="diagnosticId">The ID that the compiler will use when reporting a use of the API the attribute applies to.</param>
+        </member>
+        <member name="P:System.Diagnostics.CodeAnalysis.ExperimentalAttribute.DiagnosticId">
+            <summary>
+            Gets the ID that the compiler will use when reporting a use of the API the attribute applies to.
+            </summary>
+            <value>The unique diagnostic ID.</value>
+            <remarks>
+            The diagnostic ID is shown in build output for warnings and errors.
+            <para>This property represents the unique ID that can be used to suppress the warnings or errors, if needed.</para>
+            </remarks>
+        </member>
+        <member name="P:System.Diagnostics.CodeAnalysis.ExperimentalAttribute.UrlFormat">
+            <summary>
+            Gets or sets the URL for corresponding documentation.
+            The API accepts a format string instead of an actual URL, creating a generic URL that includes the diagnostic ID.
+            </summary>
+            <value>The format string that represents a URL to corresponding documentation.</value>
+            <remarks>An example format string is <c>https://contoso.com/obsoletion-warnings/{0}</c>.</remarks>
+        </member>
+        <member name="T:System.Diagnostics.CodeAnalysis.MaybeNullAttribute">
+            <summary>
+            Specifies that an output may be null even if the corresponding type disallows it.
+            </summary>
+        </member>
+        <member name="T:System.Diagnostics.CodeAnalysis.MaybeNullWhenAttribute">
+            <summary>
+            Specifies that when a method returns <see cref="P:System.Diagnostics.CodeAnalysis.MaybeNullWhenAttribute.ReturnValue"/>, the parameter may be null even if the corresponding type disallows it.
+            </summary>
+        </member>
+        <member name="M:System.Diagnostics.CodeAnalysis.MaybeNullWhenAttribute.#ctor(System.Boolean)">
+            <summary>
+            Initializes the attribute with the specified return value condition.
+            </summary>
+            <param name="returnValue">The return value condition. If the method returns this value, the associated parameter may be null.</param>
+        </member>
+        <member name="P:System.Diagnostics.CodeAnalysis.MaybeNullWhenAttribute.ReturnValue">
+            <summary>
+            Gets the return value condition.
+            </summary>
+        </member>
+        <member name="T:System.Diagnostics.CodeAnalysis.MemberNotNullAttribute">
+            <summary>
+            Specifies that the method or property will ensure that the listed field and property members have not-null values.
+            </summary>
+        </member>
+        <member name="M:System.Diagnostics.CodeAnalysis.MemberNotNullAttribute.#ctor(System.String)">
+            <summary>
+            Initializes the attribute with a field or property member.
+            </summary>
+            <param name="member">The field or property member that is promised to be not-null.</param>
+        </member>
+        <member name="M:System.Diagnostics.CodeAnalysis.MemberNotNullAttribute.#ctor(System.String[])">
+            <summary>
+            Initializes the attribute with the list of field and property members.
+            </summary>
+            <param name="members">The list of field and property members that are promised to be not-null.</param>
+        </member>
+        <member name="P:System.Diagnostics.CodeAnalysis.MemberNotNullAttribute.Members">
+            <summary>
+            Gets field or property member names.
+            </summary>
+        </member>
+        <member name="T:System.Diagnostics.CodeAnalysis.MemberNotNullWhenAttribute">
+            <summary>
+            Specifies that the method or property will ensure that the listed field and property
+            members have not-null values when returning with the specified return value condition.
+            </summary>
+        </member>
+        <member name="M:System.Diagnostics.CodeAnalysis.MemberNotNullWhenAttribute.#ctor(System.Boolean,System.String)">
+            <summary>
+            Initializes the attribute with the specified return value condition and a field or property member.
+            </summary>
+            <param name="returnValue">The return value condition. If the method returns this value, the associated parameter will not be null.</param>
+            <param name="member">The field or property member that is promised to be not-null.</param>
+        </member>
+        <member name="M:System.Diagnostics.CodeAnalysis.MemberNotNullWhenAttribute.#ctor(System.Boolean,System.String[])">
+            <summary>
+            Initializes the attribute with the specified return value condition and list of field and property members.
+            </summary>
+            <param name="returnValue">The return value condition. If the method returns this value, the associated parameter will not be null.</param>
+            <param name="members">The list of field and property members that are promised to be not-null.</param>
+        </member>
+        <member name="P:System.Diagnostics.CodeAnalysis.MemberNotNullWhenAttribute.ReturnValue">
+            <summary>
+            Gets the return value condition.
+            </summary>
+        </member>
+        <member name="P:System.Diagnostics.CodeAnalysis.MemberNotNullWhenAttribute.Members">
+            <summary>
+            Gets field or property member names.
+            </summary>
+        </member>
+        <member name="T:System.Diagnostics.CodeAnalysis.NotNullAttribute">
+            <summary>
+            Specifies that an output will not be null even if the corresponding type allows it.
+            Specifies that an input argument was not null when the call returns.
+            </summary>
+        </member>
+        <member name="T:System.Diagnostics.CodeAnalysis.NotNullIfNotNullAttribute">
+            <summary>
+            Specifies that the output will be non-null if the named parameter is non-null.
+            </summary>
+        </member>
+        <member name="M:System.Diagnostics.CodeAnalysis.NotNullIfNotNullAttribute.#ctor(System.String)">
+            <summary>
+            Initializes the attribute with the associated parameter name.
+            </summary>
+            <param name="parameterName">The associated parameter name. The output will be non-null if the argument to the parameter specified is non-null.</param>
+        </member>
+        <member name="P:System.Diagnostics.CodeAnalysis.NotNullIfNotNullAttribute.ParameterName">
+            <summary>
+            Gets the associated parameter name.
+            </summary>
+        </member>
+        <member name="T:System.Diagnostics.CodeAnalysis.NotNullWhenAttribute">
+            <summary>
+            Specifies that when a method returns <see cref="P:System.Diagnostics.CodeAnalysis.NotNullWhenAttribute.ReturnValue"/>, the parameter will not be null even if the corresponding type allows it.
+            </summary>
+        </member>
+        <member name="M:System.Diagnostics.CodeAnalysis.NotNullWhenAttribute.#ctor(System.Boolean)">
+            <summary>
+            Initializes the attribute with the specified return value condition.
+            </summary>
+            <param name="returnValue">The return value condition. If the method returns this value, the associated parameter will not be null.</param>
+        </member>
+        <member name="P:System.Diagnostics.CodeAnalysis.NotNullWhenAttribute.ReturnValue">
+            <summary>Gets the return value condition.</summary>
+        </member>
+        <member name="T:System.Diagnostics.CodeAnalysis.SetsRequiredMembersAttribute">
+            <summary>
+            Specifies that this constructor sets all required members for the current type,
+            and callers do not need to set any required members themselves.
+            </summary>
+        </member>
+        <member name="T:System.Diagnostics.CodeAnalysis.StringSyntaxAttribute">
+            <summary>
+            Specifies the syntax used in a string.
+            </summary>
+        </member>
+        <member name="M:System.Diagnostics.CodeAnalysis.StringSyntaxAttribute.#ctor(System.String)">
+            <summary>
+            Initializes the <see cref="T:System.Diagnostics.CodeAnalysis.StringSyntaxAttribute"/> with the identifier of the syntax used.
+            </summary>
+            <param name="syntax">The syntax identifier.</param>
+        </member>
+        <member name="M:System.Diagnostics.CodeAnalysis.StringSyntaxAttribute.#ctor(System.String,System.Object[])">
+            <summary>Initializes the <see cref="T:System.Diagnostics.CodeAnalysis.StringSyntaxAttribute"/> with the identifier of the syntax used.</summary>
+            <param name="syntax">The syntax identifier.</param>
+            <param name="arguments">Optional arguments associated with the specific syntax employed.</param>
+        </member>
+        <member name="P:System.Diagnostics.CodeAnalysis.StringSyntaxAttribute.Syntax">
+            <summary>Gets the identifier of the syntax used.</summary>
+        </member>
+        <member name="P:System.Diagnostics.CodeAnalysis.StringSyntaxAttribute.Arguments">
+            <summary>Optional arguments associated with the specific syntax employed.</summary>
+        </member>
+        <member name="F:System.Diagnostics.CodeAnalysis.StringSyntaxAttribute.CompositeFormat">
+            <summary>The syntax identifier for strings containing composite formats for string formatting.</summary>
+        </member>
+        <member name="F:System.Diagnostics.CodeAnalysis.StringSyntaxAttribute.DateOnlyFormat">
+            <summary>The syntax identifier for strings containing date format specifiers.</summary>
+        </member>
+        <member name="F:System.Diagnostics.CodeAnalysis.StringSyntaxAttribute.DateTimeFormat">
+            <summary>The syntax identifier for strings containing date and time format specifiers.</summary>
+        </member>
+        <member name="F:System.Diagnostics.CodeAnalysis.StringSyntaxAttribute.EnumFormat">
+            <summary>The syntax identifier for strings containing <see cref="T:System.Enum"/> format specifiers.</summary>
+        </member>
+        <member name="F:System.Diagnostics.CodeAnalysis.StringSyntaxAttribute.GuidFormat">
+            <summary>The syntax identifier for strings containing <see cref="T:System.Guid"/> format specifiers.</summary>
+        </member>
+        <member name="F:System.Diagnostics.CodeAnalysis.StringSyntaxAttribute.Json">
+            <summary>The syntax identifier for strings containing JavaScript Object Notation (JSON).</summary>
+        </member>
+        <member name="F:System.Diagnostics.CodeAnalysis.StringSyntaxAttribute.NumericFormat">
+            <summary>The syntax identifier for strings containing numeric format specifiers.</summary>
+        </member>
+        <member name="F:System.Diagnostics.CodeAnalysis.StringSyntaxAttribute.Regex">
+            <summary>The syntax identifier for strings containing regular expressions.</summary>
+        </member>
+        <member name="F:System.Diagnostics.CodeAnalysis.StringSyntaxAttribute.TimeOnlyFormat">
+            <summary>The syntax identifier for strings containing time format specifiers.</summary>
+        </member>
+        <member name="F:System.Diagnostics.CodeAnalysis.StringSyntaxAttribute.TimeSpanFormat">
+            <summary>The syntax identifier for strings containing <see cref="T:System.TimeSpan"/> format specifiers.</summary>
+        </member>
+        <member name="F:System.Diagnostics.CodeAnalysis.StringSyntaxAttribute.Uri">
+            <summary>The syntax identifier for strings containing URIs.</summary>
+        </member>
+        <member name="F:System.Diagnostics.CodeAnalysis.StringSyntaxAttribute.Xml">
+            <summary>The syntax identifier for strings containing XML.</summary>
+        </member>
+        <member name="T:System.Diagnostics.CodeAnalysis.UnscopedRefAttribute">
+            <summary>
+            Used to indicate a byref escapes and is not scoped.
+            </summary>
+            <remarks>
+            <para>
+            There are several cases where the C# compiler treats a <see langword="ref"/> as implicitly
+            <see langword="scoped"/> - where the compiler does not allow the <see langword="ref"/> to escape the method.
+            </para>
+            <para>
+            For example:
+            <list type="number">
+                <item><see langword="this"/> for <see langword="struct"/> instance methods.</item>
+                <item><see langword="ref"/> parameters that refer to <see langword="ref"/> <see langword="struct"/> types.</item>
+                <item><see langword="out"/> parameters.</item>
+            </list>
+            </para>
+            <para>
+            This attribute is used in those instances where the <see langword="ref"/> should be allowed to escape.
+            </para>
+            <para>
+            Applying this attribute, in any form, has impact on consumers of the applicable API. It is necessary for
+            API authors to understand the lifetime implications of applying this attribute and how it may impact their users.
+            </para>
+            </remarks>
+        </member>
+        <member name="T:System.Index">
+            <summary>Represent a type can be used to index a collection either from the start or the end.</summary>
+            <remarks>
+            Index is used by the C# compiler to support the new index syntax
+            <code>
+            int[] someArray = new int[5] { 1, 2, 3, 4, 5 } ;
+            int lastElement = someArray[^1]; // lastElement = 5
+            </code>
+            </remarks>
+        </member>
+        <member name="M:System.Index.#ctor(System.Int32,System.Boolean)">
+            <summary>Construct an Index using a value and indicating if the index is from the start or from the end.</summary>
+            <param name="value">The index value. it has to be zero or positive number.</param>
+            <param name="fromEnd">Indicating if the index is from the start or from the end.</param>
+            <remarks>
+            If the Index constructed from the end, index value 1 means pointing at the last element and index value 0 means pointing at beyond last element.
+            </remarks>
+        </member>
+        <member name="P:System.Index.Start">
+            <summary>Create an Index pointing at first element.</summary>
+        </member>
+        <member name="P:System.Index.End">
+            <summary>Create an Index pointing at beyond last element.</summary>
+        </member>
+        <member name="M:System.Index.FromStart(System.Int32)">
+            <summary>Create an Index from the start at the position indicated by the value.</summary>
+            <param name="value">The index value from the start.</param>
+        </member>
+        <member name="M:System.Index.FromEnd(System.Int32)">
+            <summary>Create an Index from the end at the position indicated by the value.</summary>
+            <param name="value">The index value from the end.</param>
+        </member>
+        <member name="P:System.Index.Value">
+            <summary>Returns the index value.</summary>
+        </member>
+        <member name="P:System.Index.IsFromEnd">
+            <summary>Indicates whether the index is from the start or the end.</summary>
+        </member>
+        <member name="M:System.Index.GetOffset(System.Int32)">
+            <summary>Calculate the offset from the start using the giving collection length.</summary>
+            <param name="length">The length of the collection that the Index will be used with. length has to be a positive value</param>
+            <remarks>
+            For performance reason, we don't validate the input length parameter and the returned offset value against negative values.
+            we don't validate either the returned offset is greater than the input length.
+            It is expected Index will be used with collections which always have non negative length/count. If the returned offset is negative and
+            then used to index a collection will get out of range exception which will be same affect as the validation.
+            </remarks>
+        </member>
+        <member name="M:System.Index.Equals(System.Object)">
+            <summary>Indicates whether the current Index object is equal to another object of the same type.</summary>
+            <param name="value">An object to compare with this object</param>
+        </member>
+        <member name="M:System.Index.Equals(System.Index)">
+            <summary>Indicates whether the current Index object is equal to another Index object.</summary>
+            <param name="other">An object to compare with this object</param>
+        </member>
+        <member name="M:System.Index.GetHashCode">
+            <summary>Returns the hash code for this instance.</summary>
+        </member>
+        <member name="M:System.Index.op_Implicit(System.Int32)~System.Index">
+            <summary>Converts integer number to an Index.</summary>
+        </member>
+        <member name="M:System.Index.ToString">
+            <summary>Converts the value of the current Index object to its equivalent string representation.</summary>
+        </member>
+        <member name="T:System.Range">
+            <summary>Represent a range has start and end indexes.</summary>
+            <remarks>
+            Range is used by the C# compiler to support the range syntax.
+            <code>
+            int[] someArray = new int[5] { 1, 2, 3, 4, 5 };
+            int[] subArray1 = someArray[0..2]; // { 1, 2 }
+            int[] subArray2 = someArray[1..^0]; // { 2, 3, 4, 5 }
+            </code>
+            </remarks>
+        </member>
+        <member name="P:System.Range.Start">
+            <summary>Represent the inclusive start index of the Range.</summary>
+        </member>
+        <member name="P:System.Range.End">
+            <summary>Represent the exclusive end index of the Range.</summary>
+        </member>
+        <member name="M:System.Range.#ctor(System.Index,System.Index)">
+            <summary>Construct a Range object using the start and end indexes.</summary>
+            <param name="start">Represent the inclusive start index of the range.</param>
+            <param name="end">Represent the exclusive end index of the range.</param>
+        </member>
+        <member name="M:System.Range.Equals(System.Object)">
+            <summary>Indicates whether the current Range object is equal to another object of the same type.</summary>
+            <param name="value">An object to compare with this object</param>
+        </member>
+        <member name="M:System.Range.Equals(System.Range)">
+            <summary>Indicates whether the current Range object is equal to another Range object.</summary>
+            <param name="other">An object to compare with this object</param>
+        </member>
+        <member name="M:System.Range.GetHashCode">
+            <summary>Returns the hash code for this instance.</summary>
+        </member>
+        <member name="M:System.Range.ToString">
+            <summary>Converts the value of the current Range object to its equivalent string representation.</summary>
+        </member>
+        <member name="M:System.Range.StartAt(System.Index)">
+            <summary>Create a Range object starting from start index to the end of the collection.</summary>
+        </member>
+        <member name="M:System.Range.EndAt(System.Index)">
+            <summary>Create a Range object starting from first element in the collection to the end Index.</summary>
+        </member>
+        <member name="P:System.Range.All">
+            <summary>Create a Range object starting from first element to the end.</summary>
+        </member>
+        <member name="M:System.Range.GetOffsetAndLength(System.Int32)">
+            <summary>Calculate the start offset and length of range object using a collection length.</summary>
+            <param name="length">The length of the collection that the range will be used with. length has to be a positive value.</param>
+            <remarks>
+            For performance reason, we don't validate the input length parameter against negative values.
+            It is expected Range will be used with collections which always have non negative length/count.
+            We validate the range is inside the length scope though.
+            </remarks>
+        </member>
+        <member name="T:System.Runtime.CompilerServices.AsyncMethodBuilderAttribute">
+            <summary>
+            Indicates the type of the async method builder that should be used by a language compiler to
+            build the attributed async method or to build the attributed type when used as the return type
+            of an async method.
+            </summary>
+        </member>
+        <member name="M:System.Runtime.CompilerServices.AsyncMethodBuilderAttribute.#ctor(System.Type)">
+            <summary>Initializes the <see cref="T:System.Runtime.CompilerServices.AsyncMethodBuilderAttribute"/>.</summary>
+            <param name="builderType">The <see cref="T:System.Type"/> of the associated builder.</param>
+        </member>
+        <member name="P:System.Runtime.CompilerServices.AsyncMethodBuilderAttribute.BuilderType">
+            <summary>Gets the <see cref="T:System.Type"/> of the associated builder.</summary>
+        </member>
+        <member name="T:System.Runtime.CompilerServices.CallerArgumentExpressionAttribute">
+            <summary>
+            An attribute that allows parameters to receive the expression of other parameters.
+            </summary>
+        </member>
+        <member name="M:System.Runtime.CompilerServices.CallerArgumentExpressionAttribute.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:System.Runtime.CompilerServices.CallerArgumentExpressionAttribute"/> class.
+            </summary>
+            <param name="parameterName">The condition parameter value.</param>
+        </member>
+        <member name="P:System.Runtime.CompilerServices.CallerArgumentExpressionAttribute.ParameterName">
+            <summary>
+            Gets the parameter name the expression is retrieved from.
+            </summary>
+        </member>
+        <member name="M:System.Runtime.CompilerServices.CollectionBuilderAttribute.#ctor(System.Type,System.String)">
+            <summary>
+            Initialize the attribute to refer to the <paramref name="methodName"/> method on the <paramref name="builderType"/> type.
+            </summary>
+            <param name="builderType">The type of the builder to use to construct the collection.</param>
+            <param name="methodName">The name of the method on the builder to use to construct the collection.</param>
+            <remarks>
+            <paramref name="methodName"/> must refer to a static method that accepts a single parameter of
+            type <see cref="!:ReadOnlySpan&lt;T&gt;"/> and returns an instance of the collection being built containing
+            a copy of the data from that span.  In future releases of .NET, additional patterns may be supported.
+            </remarks>
+        </member>
+        <member name="P:System.Runtime.CompilerServices.CollectionBuilderAttribute.BuilderType">
+            <summary>
+            Gets the type of the builder to use to construct the collection.
+            </summary>
+        </member>
+        <member name="P:System.Runtime.CompilerServices.CollectionBuilderAttribute.MethodName">
+            <summary>
+            Gets the name of the method on the builder to use to construct the collection.
+            </summary>
+            <remarks>
+            This should match the metadata name of the target method.
+            For example, this might be ".ctor" if targeting the type's constructor.
+            </remarks>
+        </member>
+        <member name="T:System.Runtime.CompilerServices.CompilerFeatureRequiredAttribute">
+            <summary>
+            Indicates that compiler support for a particular feature is required for the location where this attribute is applied.
+            </summary>
+        </member>
+        <member name="M:System.Runtime.CompilerServices.CompilerFeatureRequiredAttribute.#ctor(System.String)">
+            <summary>
+            Creates a new instance of the <see cref="T:System.Runtime.CompilerServices.CompilerFeatureRequiredAttribute"/> type.
+            </summary>
+            <param name="featureName">The name of the feature to indicate.</param>
+        </member>
+        <member name="P:System.Runtime.CompilerServices.CompilerFeatureRequiredAttribute.FeatureName">
+            <summary>
+            The name of the compiler feature.
+            </summary>
+        </member>
+        <member name="P:System.Runtime.CompilerServices.CompilerFeatureRequiredAttribute.IsOptional">
+            <summary>
+            If true, the compiler can choose to allow access to the location where this attribute is applied if it does not understand <see cref="P:System.Runtime.CompilerServices.CompilerFeatureRequiredAttribute.FeatureName"/>.
+            </summary>
+        </member>
+        <member name="F:System.Runtime.CompilerServices.CompilerFeatureRequiredAttribute.RefStructs">
+            <summary>
+            The <see cref="P:System.Runtime.CompilerServices.CompilerFeatureRequiredAttribute.FeatureName"/> used for the ref structs C# feature.
+            </summary>
+        </member>
+        <member name="F:System.Runtime.CompilerServices.CompilerFeatureRequiredAttribute.RequiredMembers">
+            <summary>
+            The <see cref="P:System.Runtime.CompilerServices.CompilerFeatureRequiredAttribute.FeatureName"/> used for the required members C# feature.
+            </summary>
+        </member>
+        <member name="T:System.Runtime.CompilerServices.InterpolatedStringHandlerArgumentAttribute">
+            <summary>
+            Indicates which arguments to a method involving an interpolated string handler should be passed to that handler.
+            </summary>
+        </member>
+        <member name="M:System.Runtime.CompilerServices.InterpolatedStringHandlerArgumentAttribute.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:System.Runtime.CompilerServices.InterpolatedStringHandlerArgumentAttribute"/> class.
+            </summary>
+            <param name="argument">The name of the argument that should be passed to the handler.</param>
+            <remarks><see langword="null"/> may be used as the name of the receiver in an instance method.</remarks>
+        </member>
+        <member name="M:System.Runtime.CompilerServices.InterpolatedStringHandlerArgumentAttribute.#ctor(System.String[])">
+            <summary>
+            Initializes a new instance of the <see cref="T:System.Runtime.CompilerServices.InterpolatedStringHandlerArgumentAttribute"/> class.
+            </summary>
+            <param name="arguments">The names of the arguments that should be passed to the handler.</param>
+            <remarks><see langword="null"/> may be used as the name of the receiver in an instance method.</remarks>
+        </member>
+        <member name="P:System.Runtime.CompilerServices.InterpolatedStringHandlerArgumentAttribute.Arguments">
+            <summary>
+            Gets the names of the arguments that should be passed to the handler.
+            </summary>
+            <remarks><see langword="null"/> may be used as the name of the receiver in an instance method.</remarks>
+        </member>
+        <member name="T:System.Runtime.CompilerServices.InterpolatedStringHandlerAttribute">
+            <summary>
+            Indicates the attributed type is to be used as an interpolated string handler.
+            </summary>
+        </member>
+        <member name="T:System.Runtime.CompilerServices.IsExternalInit">
+            <summary>
+            Reserved to be used by the compiler for tracking metadata.
+            This class should not be used by developers in source code.
+            </summary>
+        </member>
+        <member name="T:System.Runtime.CompilerServices.ModuleInitializerAttribute">
+             <summary>
+             Used to indicate to the compiler that a method should be called
+             in its containing module's initializer.
+             </summary>
+             <remarks>
+             When one or more valid methods
+             with this attribute are found in a compilation, the compiler will
+             emit a module initializer which calls each of the attributed methods.
+            
+             Certain requirements are imposed on any method targeted with this attribute:
+             - The method must be `static`.
+             - The method must be an ordinary member method, as opposed to a property accessor, constructor, local function, etc.
+             - The method must be parameterless.
+             - The method must return `void`.
+             - The method must not be generic or be contained in a generic type.
+             - The method's effective accessibility must be `internal` or `public`.
+            
+             The specification for module initializers in the .NET runtime can be found here:
+             https://github.com/dotnet/runtime/blob/main/docs/design/specs/Ecma-335-Augments.md#module-initializer
+             </remarks>
+        </member>
+        <member name="T:System.Runtime.CompilerServices.OverloadResolutionPriorityAttribute">
+            <summary>
+            Specifies the priority of a member in overload resolution. When unspecified, the default priority is 0.
+            </summary>
+        </member>
+        <member name="M:System.Runtime.CompilerServices.OverloadResolutionPriorityAttribute.#ctor(System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:System.Runtime.CompilerServices.OverloadResolutionPriorityAttribute"/> class.
+            </summary>
+            <param name="priority">The priority of the attributed member. Higher numbers are prioritized, lower numbers are deprioritized. 0 is the default if no attribute is present.</param>
+        </member>
+        <member name="P:System.Runtime.CompilerServices.OverloadResolutionPriorityAttribute.Priority">
+            <summary>
+            The priority of the member.
+            </summary>
+        </member>
+        <member name="T:System.Runtime.CompilerServices.ParamCollectionAttribute">
+            <summary>
+            Indicates that a method will allow a variable number of arguments in its invocation.
+            </summary>
+        </member>
+        <member name="T:System.Runtime.CompilerServices.RequiredMemberAttribute">
+            <summary>
+            Specifies that a type has required members or that a member is required.
+            </summary>
+        </member>
+        <member name="T:System.Runtime.CompilerServices.RequiresLocationAttribute">
+            <summary>
+            Reserved for use by a compiler for tracking metadata.
+            This attribute should not be used by developers in source code.
+            </summary>
+        </member>
+        <member name="T:System.Runtime.CompilerServices.SkipLocalsInitAttribute">
+            <summary>
+            Used to indicate to the compiler that the <c>.locals init</c> flag should not be set in method headers.
+            </summary>
+        </member>
+        <member name="M:System.Runtime.Versioning.RequiresPreviewFeaturesAttribute.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:System.Runtime.Versioning.RequiresPreviewFeaturesAttribute"/> class.
+            </summary>
+        </member>
+        <member name="M:System.Runtime.Versioning.RequiresPreviewFeaturesAttribute.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:System.Runtime.Versioning.RequiresPreviewFeaturesAttribute"/> class with the specified message.
+            </summary>
+            <param name="message">An optional message associated with this attribute instance.</param>
+        </member>
+        <member name="P:System.Runtime.Versioning.RequiresPreviewFeaturesAttribute.Message">
+            <summary>
+            Returns the optional message associated with this attribute instance.
+            </summary>
+        </member>
+        <member name="P:System.Runtime.Versioning.RequiresPreviewFeaturesAttribute.Url">
+            <summary>
+            Returns the optional URL associated with this attribute instance.
+            </summary>
+        </member>
+    </members>
+</doc>

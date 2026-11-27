@@ -6,6 +6,7 @@ using giffy.utilities.Services.serviceLocator;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -81,6 +82,7 @@ namespace giffy.viewModel
         private string errorTextPath = "Выберите файл для отображения!";
         private string errorTextBind = "Выберите кнопку-бинд для запуска отображения!";
         private string errorTextName = "Выберите название для вашего файла!";
+        private string errorTextNameSymbols = "Используйте в названии файла только русские или английские языки!";
         private string errorTextFileName = "У вас уже существует такой файл, пожалуйста измените название если хотите его добавить!";
 
         public ICommand openBindGifCommand { get; set; }
@@ -137,7 +139,17 @@ namespace giffy.viewModel
             }
             else
             {
-                currentGif = gif;
+                currentGif = new e_gif() 
+                {
+                    id=gif.id,
+                    path=gif.path,
+                    name=gif.name,
+                    bind=gif.bind,
+                    createDate=gif.createDate,
+                    pos=gif.pos,
+                    size=gif.size,
+                    minSize=gif.minSize
+                };
             }
             moveSizeButtons(currentGif);
         }
@@ -264,7 +276,10 @@ namespace giffy.viewModel
         {
             string result = model.openFolderDialog();
 
-            currentGif.path = result;
+            if (string.IsNullOrEmpty(result) == false)
+            {
+                currentGif.path = result;
+            }
 
             isGifToMoveVisible = true;
         }
@@ -291,9 +306,16 @@ namespace giffy.viewModel
                 navigation.showError(errorTextBind);
                 showError = true;
             }
+            var ruComparer = StringComparer.Create(new CultureInfo("ru-RU"), ignoreCase: false);
+            string filterName = new string(currentGif.name.Where(ch => (ch >= 'a' && ch <= 'z') || (ch >= 'a' && ch <= 'Z') || (ch >= 'а' && ch <= 'я') || (ch >= 'А' && ch <= 'Я')).OrderBy(ch => ch.ToString(), ruComparer).ToArray());
             if (string.IsNullOrEmpty(currentGif.name))
             {
                 navigation.showError(errorTextName);
+                showError = true;
+            }
+            else if(filterName.Length != currentGif.name.Replace(" ", "").Length)
+            {
+                navigation.showError(errorTextNameSymbols);
                 showError = true;
             }
 

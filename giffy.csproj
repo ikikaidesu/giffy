@@ -14,6 +14,8 @@
     <WarningLevel>4</WarningLevel>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -35,6 +37,36 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="EleCho.WpfSuite, Version=0.10.22.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>packages\EleCho.WpfSuite.0.10.22\lib\net48\EleCho.WpfSuite.dll</HintPath>
+    </Reference>
+    <Reference Include="EleCho.WpfSuite.Common, Version=0.9.6.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>packages\EleCho.WpfSuite.Common.0.9.6\lib\net48\EleCho.WpfSuite.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="EleCho.WpfSuite.Controls, Version=0.10.22.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>packages\EleCho.WpfSuite.Controls.0.10.22\lib\net48\EleCho.WpfSuite.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="EleCho.WpfSuite.Helpers, Version=0.9.5.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>packages\EleCho.WpfSuite.Helpers.0.9.5\lib\net48\EleCho.WpfSuite.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="EleCho.WpfSuite.Input, Version=0.9.1.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>packages\EleCho.WpfSuite.Input.0.9.1\lib\net48\EleCho.WpfSuite.Input.dll</HintPath>
+    </Reference>
+    <Reference Include="EleCho.WpfSuite.Layouts, Version=0.9.3.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>packages\EleCho.WpfSuite.Layouts.0.9.3\lib\net48\EleCho.WpfSuite.Layouts.dll</HintPath>
+    </Reference>
+    <Reference Include="EleCho.WpfSuite.Markup, Version=0.9.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>packages\EleCho.WpfSuite.Markup.0.9.0\lib\net48\EleCho.WpfSuite.Markup.dll</HintPath>
+    </Reference>
+    <Reference Include="EleCho.WpfSuite.Media, Version=0.9.7.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>packages\EleCho.WpfSuite.Media.0.9.7\lib\net48\EleCho.WpfSuite.Media.dll</HintPath>
+    </Reference>
+    <Reference Include="EleCho.WpfSuite.ValueConverters, Version=0.9.4.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>packages\EleCho.WpfSuite.ValueConverters.0.9.4\lib\net48\EleCho.WpfSuite.ValueConverters.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=10.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Bcl.AsyncInterfaces.10.0.0\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.Data.Sqlite, Version=10.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
       <HintPath>packages\Microsoft.Data.Sqlite.Core.10.0.0\lib\netstandard2.0\Microsoft.Data.Sqlite.dll</HintPath>
     </Reference>
@@ -48,19 +80,31 @@
       <HintPath>packages\SQLitePCLRaw.provider.dynamic_cdecl.2.1.11\lib\netstandard2.0\SQLitePCLRaw.provider.dynamic_cdecl.dll</HintPath>
     </Reference>
     <Reference Include="System" />
-    <Reference Include="System.Buffers, Version=4.0.2.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>packages\System.Buffers.4.4.0\lib\netstandard2.0\System.Buffers.dll</HintPath>
+    <Reference Include="System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
     </Reference>
     <Reference Include="System.Data" />
-    <Reference Include="System.Memory, Version=4.0.1.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>packages\System.Memory.4.5.3\lib\netstandard2.0\System.Memory.dll</HintPath>
+    <Reference Include="System.IO.Pipelines, Version=10.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.IO.Pipelines.10.0.0\lib\net462\System.IO.Pipelines.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Memory.4.6.3\lib\net462\System.Memory.dll</HintPath>
     </Reference>
     <Reference Include="System.Numerics" />
-    <Reference Include="System.Numerics.Vectors, Version=4.1.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <HintPath>packages\System.Numerics.Vectors.4.4.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    <Reference Include="System.Numerics.Vectors, Version=4.1.6.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.Numerics.Vectors.4.6.1\lib\net462\System.Numerics.Vectors.dll</HintPath>
     </Reference>
-    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <HintPath>packages\System.Runtime.CompilerServices.Unsafe.4.5.2\lib\netstandard2.0\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Encodings.Web, Version=10.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Text.Encodings.Web.10.0.0\lib\net462\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=10.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Text.Json.10.0.0\lib\net462\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.4.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Threading.Tasks.Extensions.4.6.3\lib\net462\System.Threading.Tasks.Extensions.dll</HintPath>
     </Reference>
     <Reference Include="System.Xml" />
     <Reference Include="Microsoft.CSharp" />
@@ -74,6 +118,9 @@
     <Reference Include="WindowsBase" />
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
+    <Reference Include="WpfAnimatedGif, Version=2.0.0.0, Culture=neutral, PublicKeyToken=9e7cd3b544a090dc, processorArchitecture=MSIL">
+      <HintPath>packages\WpfAnimatedGif.2.0.2\lib\net40\WpfAnimatedGif.dll</HintPath>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml">
@@ -81,18 +128,23 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="models\m_addEditGif.cs" />
+    <Compile Include="models\m_discover.cs" />
     <Compile Include="models\m_gifs.cs" />
     <Compile Include="utilities\converters\cnvtr_boolVisibilityConverter.cs" />
     <Compile Include="utilities\converters\cnvtr_enumPagesToBoolConverter.cs" />
     <Compile Include="utilities\data\enums\enum_sizeDirection.cs" />
     <Compile Include="utilities\entities\e_canvasGifSizeButton.cs" />
     <Compile Include="utilities\entities\e_canvasMoveGifButton.cs" />
+    <Compile Include="utilities\entities\e_downloadedFile.cs" />
     <Compile Include="utilities\entities\e_gif.cs" />
     <Compile Include="utilities\entities\e_IDbEntity.cs" />
     <Compile Include="utilities\entities\e_sizeButton.cs" />
     <Compile Include="utilities\enums\e_pages.cs" />
     <Compile Include="utilities\mainViewModel.cs" />
     <Compile Include="utilities\relayCommand.cs" />
+    <Compile Include="utilities\Services\apiService\apiService.cs" />
+    <Compile Include="utilities\Services\apiService\apiServiceAbstract.cs" />
+    <Compile Include="utilities\Services\apiService\IApiService.cs" />
     <Compile Include="utilities\Services\directoryService\directoryService.cs" />
     <Compile Include="utilities\Services\directoryService\directoryServiceAbstract.cs" />
     <Compile Include="utilities\Services\directoryService\IDirectoryService.cs" />
@@ -106,6 +158,9 @@
     <Compile Include="utilities\Services\localDbService\localDbAbstractService.cs" />
     <Compile Include="utilities\Services\localDbService\localDbService.cs" />
     <Compile Include="utilities\Services\serviceLocator\serviceLocator.cs" />
+    <Compile Include="utilities\Services\txtService\ITxtService.cs" />
+    <Compile Include="utilities\Services\txtService\txtService.cs" />
+    <Compile Include="utilities\Services\txtService\txtServiceAbstract.cs" />
     <Compile Include="utilities\u_ViewElelementHelper.cs" />
     <Compile Include="viewModel\vm_addEditGif.cs" />
     <Compile Include="viewModel\vm_discover.cs" />
@@ -122,6 +177,9 @@
     <Compile Include="view\elements\v_addEditGifCanvasSizeButton.xaml.cs">
       <DependentUpon>v_addEditGifCanvasSizeButton.xaml</DependentUpon>
     </Compile>
+    <Compile Include="view\elements\v_discoverGif.xaml.cs">
+      <DependentUpon>v_discoverGif.xaml</DependentUpon>
+    </Compile>
     <Compile Include="view\elements\v_error.xaml.cs">
       <DependentUpon>v_error.xaml</DependentUpon>
     </Compile>
@@ -130,6 +188,9 @@
     </Compile>
     <Compile Include="view\elements\v_gifDelete.xaml.cs">
       <DependentUpon>v_gifDelete.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="view\elements\v_searchGif.xaml.cs">
+      <DependentUpon>v_searchGif.xaml</DependentUpon>
     </Compile>
     <Compile Include="view\elements\v_selectGifFile.xaml.cs">
       <DependentUpon>v_selectGifFile.xaml</DependentUpon>
@@ -222,6 +283,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="view\elements\v_discoverGif.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="view\elements\v_error.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -231,6 +296,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="view\elements\v_gifDelete.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="view\elements\v_searchGif.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -290,4 +359,11 @@
   </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="packages\System.ValueTuple.4.6.1\build\net471\System.ValueTuple.targets" Condition="Exists('packages\System.ValueTuple.4.6.1\build\net471\System.ValueTuple.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>Данный проект ссылается на пакеты NuGet, отсутствующие на этом компьютере. Используйте восстановление пакетов NuGet, чтобы скачать их.  Дополнительную информацию см. по адресу: http://go.microsoft.com/fwlink/?LinkID=322105. Отсутствует следующий файл: {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('packages\System.ValueTuple.4.6.1\build\net471\System.ValueTuple.targets')" Text="$([System.String]::Format('$(ErrorText)', 'packages\System.ValueTuple.4.6.1\build\net471\System.ValueTuple.targets'))" />
+  </Target>
 </Project>

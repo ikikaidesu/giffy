@@ -1,0 +1,929 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>EleCho.WpfSuite.Media</name>
+    </assembly>
+    <members>
+        <member name="P:EleCho.WpfSuite.Internal.SecondOrderDynamics.F">
+            <summary>
+            频率
+            - 即速度, 单位是赫兹(Hz)
+            - 不会影响输出结果的形状, 会影响 '震荡频率'
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Internal.SecondOrderDynamics.Z">
+            <summary>
+            阻尼 <br />
+            - 当为 0 时, 输出将永远震荡不衰减 <br />
+            - 当大于 0 小于 1 时, 输出会超出结果, 并逐渐趋于目标 <br />
+            - 当为 1 时, 输出的曲线是趋向结果, 并正好在指定频率对应时间内抵达结果 <br />
+            - 当大于 1 时, 输出值同样时取向结果, 但速度会更慢, 无法在指定频率对应时间内抵达结果 <br />
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Internal.SecondOrderDynamics.R">
+            <summary>
+            初始响应
+            - 当为 0 时, 数据需要进行 '加速' 来开始运动 <br />
+            - 当为 1 时, 数据会立即开始响应 <br />
+            - 当大于 1 时, 输出会因为 '速度过快' 而超出目标结果  <br />
+            - 当小于 0 时, 输出会 '预测运动', 即 '抬手动作'. 例如目标是 '加' 时, 输出会先进行 '减', 再进行 '加', 
+            - 当运动目标为机械时, 通常取值为 2
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.BezierEaseBase">
+            <summary>
+            Base class of bezier curve easing function
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.BezierEaseBase.GetSampleRate(System.Double)">
+            <summary>
+            Calculate the progress rate of bezier curve from normalized time
+            </summary>
+            <param name="time"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.BezierEaseBase.GetSampleValue(System.Double)">
+            <summary>
+            Calculate the bezier curve value from progress rate
+            </summary>
+            <param name="rate"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.BezierEaseBase.Ease(System.Double)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.BrushAnimation">
+            <summary>
+            Brush to Brush animation
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.BrushAnimation.TargetPropertyType">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.BrushAnimation.GetCurrentValue(System.Object,System.Object,System.Windows.Media.Animation.AnimationClock)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.BrushAnimation.GetCurrentValue(System.Windows.Media.Brush,System.Windows.Media.Brush,System.Windows.Media.Animation.AnimationClock)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.BrushAnimation.CreateInstanceCore">
+            <inheritdoc/>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.BrushAnimation.From">
+            <summary>
+            From Brush
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.BrushAnimation.To">
+            <summary>
+            To Brush
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.BrushAnimation.EasingFunction">
+            <summary>
+            EasingFunction
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Animation.BrushAnimation.FromProperty">
+            <summary>
+            DependencyProperty of From property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Animation.BrushAnimation.ToProperty">
+            <summary>
+            DependencyProperty of To property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Animation.BrushAnimation.EasingFunctionProperty">
+            <summary>
+            DependencyProperty of EasingFunction property
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.ComponentSplitter`1">
+            <summary>
+            Splitter to split a value into multiply number of components
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="value"></param>
+            <param name="components"></param>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.ComponentMerger`1">
+            <summary>
+            Merger to merge multiple components into a single value
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="components"></param>
+            <returns></returns>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.CornerRadiusAnimation">
+            <summary>
+            Animates the value of a CornerRadius property between two target values using linear interpolation over a specified Duration.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Animation.CornerRadiusAnimation.keyValues">
+            <summary>
+                This is used if the user has specified From, To, and/or By values.
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.CornerRadiusAnimation.CreateInstanceCore">
+            <summary>
+                Implementation of <see cref="M:System.Windows.Freezable.CreateInstanceCore">Freezable.CreateInstanceCore</see>.
+            </summary>
+            <returns>The new Freezable.</returns>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.CornerRadiusAnimation.IsAdditive">
+            <summary>
+                If this property is set to true the animation will add its value to
+                the base value instead of replacing it entirely.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.CornerRadiusAnimation.IsCumulative">
+            <summary>
+                It this property is set to true, the animation will accumulate its
+                value over repeats.  For instance if you have a From value of 0.0 and
+                a To value of 1.0, the animation return values from 1.0 to 2.0 over
+                the second reteat cycle, and 2.0 to 3.0 over the third, etc.
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.CornerRadiusAnimationBase">
+            <summary>
+            Base class of CornerRadiusAnimation
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.CornerRadiusAnimationBase.#ctor">
+            <Summary>
+            Creates a new CornerRadiusAnimationBase.
+            </Summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.CornerRadiusAnimationBase.Clone">
+            <summary>
+            Creates a copy of this CornerRadiusAnimationBase
+            </summary>
+            <returns>The copy</returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.CornerRadiusAnimationBase.GetCurrentValue(System.Object,System.Object,System.Windows.Media.Animation.AnimationClock)">
+            <summary>
+            Calculates the value this animation believes should be the current value for the property.
+            </summary>
+            <param name="defaultOriginValue">
+            This value is the suggested origin value provided to the animation
+            to be used if the animation does not have its own concept of a
+            start value. If this animation is the first in a composition chain
+            this value will be the snapshot value if one is available or the
+            base property value if it is not; otherwise this value will be the 
+            value returned by the previous animation in the chain with an 
+            animationClock that is not Stopped.
+            </param>
+            <param name="defaultDestinationValue">
+            This value is the suggested destination value provided to the animation
+            to be used if the animation does not have its own concept of an
+            end value. This value will be the base value if the animation is
+            in the first composition layer of animations on a property; 
+            otherwise this value will be the output value from the previous 
+            composition layer of animations for the property.
+            </param>
+            <param name="animationClock">
+            This is the animationClock which can generate the CurrentTime or
+            CurrentProgress value to be used by the animation to generate its
+            output value.
+            </param>
+            <returns>
+            The value this animation believes should be the current value for the property.
+            </returns>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.CornerRadiusAnimationBase.TargetPropertyType">
+            <summary>
+            Returns the type of the target property
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.CornerRadiusAnimationBase.GetCurrentValue(System.Windows.CornerRadius,System.Windows.CornerRadius,System.Windows.Media.Animation.AnimationClock)">
+            <summary>
+            Calculates the value this animation believes should be the current value for the property.
+            </summary>
+            <param name="defaultOriginValue">
+            This value is the suggested origin value provided to the animation
+            to be used if the animation does not have its own concept of a
+            start value. If this animation is the first in a composition chain
+            this value will be the snapshot value if one is available or the
+            base property value if it is not; otherwise this value will be the 
+            value returned by the previous animation in the chain with an 
+            animationClock that is not Stopped.
+            </param>
+            <param name="defaultDestinationValue">
+            This value is the suggested destination value provided to the animation
+            to be used if the animation does not have its own concept of an
+            end value. This value will be the base value if the animation is
+            in the first composition layer of animations on a property; 
+            otherwise this value will be the output value from the previous 
+            composition layer of animations for the property.
+            </param>
+            <param name="animationClock">
+            This is the animationClock which can generate the CurrentTime or
+            CurrentProgress value to be used by the animation to generate its
+            output value.
+            </param>
+            <returns>
+            The value this animation believes should be the current value for the property.
+            </returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.CornerRadiusAnimationBase.GetCurrentValueCore(System.Windows.CornerRadius,System.Windows.CornerRadius,System.Windows.Media.Animation.AnimationClock)">
+            <summary>
+            Calculates the value this animation believes should be the current value for the property.
+            </summary>
+            <param name="defaultOriginValue">
+            This value is the suggested origin value provided to the animation
+            to be used if the animation does not have its own concept of a
+            start value. If this animation is the first in a composition chain
+            this value will be the snapshot value if one is available or the
+            base property value if it is not; otherwise this value will be the 
+            value returned by the previous animation in the chain with an 
+            animationClock that is not Stopped.
+            </param>
+            <param name="defaultDestinationValue">
+            This value is the suggested destination value provided to the animation
+            to be used if the animation does not have its own concept of an
+            end value. This value will be the base value if the animation is
+            in the first composition layer of animations on a property; 
+            otherwise this value will be the output value from the previous 
+            composition layer of animations for the property.
+            </param>
+            <param name="animationClock">
+            This is the animationClock which can generate the CurrentTime or
+            CurrentProgress value to be used by the animation to generate its
+            output value.
+            </param>
+            <returns>
+            The value this animation believes should be the current value for the property.
+            </returns>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.CubicBezierEase">
+            <summary>
+            Cubic bezier curve easing function
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.CubicBezierEase.X1">
+            <summary>
+            X value of the first control point
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.CubicBezierEase.Y1">
+            <summary>
+            Y value of the first control point
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.CubicBezierEase.X2">
+            <summary>
+            X value of the second control point
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.CubicBezierEase.Y2">
+            <summary>
+            Y value of the second control point
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.CubicBezierEase.GetSampleRate(System.Double)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.CubicBezierEase.GetSampleValue(System.Double)">
+            <inheritdoc/>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.IValueAnimator.Value">
+            <summary>
+            Target value
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.IValueAnimator.AnimatedValue">
+            <summary>
+            Animated current value
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.IValueAnimator`1.Value">
+            <summary>
+            Target value
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.IValueAnimator`1.AnimatedValue">
+            <summary>
+            Animated current value
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.QuadraticBezierEase">
+            <summary>
+            Quadratic bezier curve easing function
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.QuadraticBezierEase.X">
+            <summary>
+            X value of control point
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.QuadraticBezierEase.Y">
+            <summary>
+            Y value of control point
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.QuadraticBezierEase.GetSampleRate(System.Double)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.QuadraticBezierEase.GetSampleValue(System.Double)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.ValueAnimator`1">
+            <summary>
+            Animated value helper
+            </summary>
+            <typeparam name="T">Type of value to animate.</typeparam>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.DefaultComponentSplitter">
+            <summary>
+            Default component splitter for <see cref="T:EleCho.WpfSuite.Media.Animation.ValueAnimator`1"/> type
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.DefaultComponentMerger">
+            <summary>
+            Default component merger for <see cref="T:EleCho.WpfSuite.Media.Animation.ValueAnimator`1"/> type
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.ComponentSplitter">
+            <summary>
+            Component splitter of current instance of <see cref="T:EleCho.WpfSuite.Media.Animation.ValueAnimator`1"/>
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.ComponentMerger">
+            <summary>
+            Component merger of current instance of <see cref="T:EleCho.WpfSuite.Media.Animation.ValueAnimator`1"/>
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.#ctor">
+            <summary>
+            Create a new instance of <see cref="T:EleCho.WpfSuite.Media.Animation.ValueAnimator`1"/> with default component splitter and merger
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.#ctor(`0)">
+            <summary>
+            Create a new instance of <see cref="T:EleCho.WpfSuite.Media.Animation.ValueAnimator`1"/> with specified initial value
+            </summary>
+            <param name="value">Initial target value and animated value.</param>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.Value">
+            <summary>
+            Target value
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.AnimatedValue">
+            <summary>
+            Animated current value
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.EleCho#WpfSuite#Media#Animation#IValueAnimator#Value">
+            <inheritdoc/>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.EleCho#WpfSuite#Media#Animation#IValueAnimator#AnimatedValue">
+            <inheritdoc/>
+        </member>
+        <member name="E:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.ValueChanged">
+            <summary>
+            Event raised when <see cref="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.Value"/> is changed
+            </summary>
+        </member>
+        <member name="E:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.AnimatedValueChanged">
+            <summary>
+            Event raised when <see cref="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.AnimatedValue"/> is changed
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.ValueProperty">
+            <summary>
+            <see cref="T:System.Windows.DependencyProperty"/> definition of <see cref="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.Value"/>
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.AnimatedValueProperty">
+            <summary>
+            <see cref="T:System.Windows.DependencyProperty"/> definition of <see cref="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.AnimatedValue"/>
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.Frequency">
+            <summary>
+            Frequency of the animation (Hz). Higher values make the animation faster.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.Damping">
+            <summary>
+            Damping coefficient of the animation. Values less than 1 cause oscillation, equal to 1 is critically damped, greater than 1 is over-damped.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.InitialResponse">
+            <summary>
+            Initial response of the animation. Controls how quickly the animation starts moving towards the target.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.FrequencyProperty">
+            <summary>
+            <see cref="T:System.Windows.DependencyProperty"/> definition of <see cref="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.Frequency"/>
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.DampingProperty">
+            <summary>
+            <see cref="T:System.Windows.DependencyProperty"/> definition of <see cref="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.Damping"/>
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.InitialResponseProperty">
+            <summary>
+            <see cref="T:System.Windows.DependencyProperty"/> definition of <see cref="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.InitialResponse"/>
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.UpdateValueDirectly(`0)">
+            <summary>
+            Set the value of <see cref="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.Value"/> directly without animation
+            </summary>
+            <param name="value">Value to assign to both <see cref="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.Value"/> and <see cref="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.AnimatedValue"/>.</param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.StopImmediately(`0)">
+            <summary>
+            Stop the animation immediately and set the animated value to specified value
+            </summary>
+            <param name="value">Value to apply immediately after stopping animation.</param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.StopImmediately">
+            <summary>
+            Stop the animation immediately and set the animated value to current value
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.IsRunning">
+            <summary>
+            Indicate whether the animation is currently running
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Animation.ValueAnimator`1.CreateInstanceCore">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.ByteValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Byte"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.Int16ValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Int16"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.Int32ValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Int32"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.Int64ValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Int64"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.SingleValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Single"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.DoubleValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Double"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.DecimalValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Decimal"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.ColorValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Windows.Media.Color"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.PointValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Windows.Point"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.SizeValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Windows.Size"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.RectValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Windows.Rect"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.VectorValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Windows.Vector"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.Vector3DValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Windows.Media.Media3D.Vector3D"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.Point3DValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Windows.Media.Media3D.Point3D"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.QuaternionValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Windows.Media.Media3D.Quaternion"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.Rotation3DValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Windows.Media.Media3D.Rotation3D"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.ThicknessValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Windows.Thickness"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.CornerRadiusValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Windows.CornerRadius"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Animation.BrushValueAnimator">
+            <summary>
+            Value animator for <see cref="T:System.Windows.Media.Brush"/> type
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Transition.FadeTransition">
+            <summary>
+            Fade transition
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.FadeTransition.CreateInstanceCore">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.FadeTransition.CreateNewContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.FadeTransition.CreateOldContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Transition.IContentTransition">
+            <summary>
+            Content transition
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.IContentTransition.Run(System.Windows.FrameworkElement,System.Windows.FrameworkElement,System.Windows.FrameworkElement,System.Boolean,System.Threading.CancellationToken)">
+            <summary>
+            Run the content transition
+            </summary>
+            <param name="container">Container UIElement</param>
+            <param name="oldContent">Old content UIElement</param>
+            <param name="newContent">New content UIElement</param>
+            <param name="forward">This transition is forward</param>
+            <param name="cancellationToken">Cancellation token</param>
+            <returns></returns>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Transition.RotateFadeTransition">
+            <summary>
+            Rotate and fade transition
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.RotateFadeTransition.Angle">
+            <summary>
+            Angle of rotation
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.RotateFadeTransition.Reverse">
+            <summary>
+            Reverse this transition
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.RotateFadeTransition.TransformOrigin">
+            <summary>
+            Transform origin of content
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.RotateFadeTransition.CreateInstanceCore">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.RotateFadeTransition.CreateNewContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.RotateFadeTransition.CreateOldContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.RotateFadeTransition.AngleProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.RotateFadeTransition.Angle"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.RotateFadeTransition.ReverseProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.RotateFadeTransition.Reverse"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.RotateFadeTransition.TransformOriginProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.RotateFadeTransition.TransformOrigin"/> property
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Transition.RotateTransition">
+            <summary>
+            Rotate transition
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.RotateTransition.Angle">
+            <summary>
+            Angle of rotation
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.RotateTransition.Reverse">
+            <summary>
+            Reverse this transition
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.RotateTransition.TransformOrigin">
+            <summary>
+            Transform origin of content
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.RotateTransition.CreateInstanceCore">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.RotateTransition.CreateNewContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.RotateTransition.CreateOldContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.RotateTransition.AngleProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.RotateTransition.Angle"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.RotateTransition.ReverseProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.RotateTransition.Reverse"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.RotateTransition.TransformOriginProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.RotateTransition.TransformOrigin"/> property
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition">
+            <summary>
+            Scale and fade transition
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition.LargeScale">
+            <summary>
+            Large scale
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition.SmallScale">
+            <summary>
+            Small scale
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition.Reverse">
+            <summary>
+            Reverse this transition
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition.TransformOrigin">
+            <summary>
+            Transform origin of content
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition.CreateInstanceCore">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition.CreateNewContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition.CreateOldContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition.ReverseProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition.Reverse"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition.LargeScaleProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition.LargeScale"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition.SmallScaleProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition.SmallScale"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition.TransformOriginProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.ScaleFadeTransition.TransformOrigin"/> property
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Transition.ScaleTransition">
+            <summary>
+            Scale transition
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.ScaleTransition.LargeScale">
+            <summary>
+            Large scale
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.ScaleTransition.SmallScale">
+            <summary>
+            Small scale
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.ScaleTransition.Reverse">
+            <summary>
+            Reverse this transition
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.ScaleTransition.TransformOrigin">
+            <summary>
+            Transform origin of content
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.ScaleTransition.CreateInstanceCore">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.ScaleTransition.CreateNewContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.ScaleTransition.CreateOldContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.ScaleTransition.ReverseProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.ScaleTransition.Reverse"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.ScaleTransition.LargeScaleProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.ScaleTransition.LargeScale"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.ScaleTransition.SmallScaleProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.ScaleTransition.SmallScale"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.ScaleTransition.TransformOriginProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.ScaleTransition.TransformOrigin"/> property
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Transition.SlideFadeTransition">
+            <summary>
+            Slide and fade transition
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.SlideFadeTransition.Orientation">
+            <summary>
+            Slide orientation
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.SlideFadeTransition.Distance">
+            <summary>
+            Slide distance
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.SlideFadeTransition.Reverse">
+            <summary>
+            Reverse this transition
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.SlideFadeTransition.CreateInstanceCore">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.SlideFadeTransition.CreateNewContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.SlideFadeTransition.CreateOldContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.SlideFadeTransition.OrientationProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.SlideFadeTransition.Orientation"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.SlideFadeTransition.DistanceProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.SlideFadeTransition.Distance"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.SlideFadeTransition.ReverseProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.SlideFadeTransition.Reverse"/> property
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Transition.SlideTransition">
+            <summary>
+            Slide transition
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.SlideTransition.Orientation">
+            <summary>
+            Slide orientation
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.SlideTransition.Distance">
+            <summary>
+            Slide distance
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.SlideTransition.Reverse">
+            <summary>
+            Reverse this transition
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.SlideTransition.CreateInstanceCore">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.SlideTransition.CreateNewContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.SlideTransition.CreateOldContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.SlideTransition.OrientationProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.SlideTransition.Orientation"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.SlideTransition.DistanceProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.SlideTransition.Distance"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.SlideTransition.ReverseProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.SlideTransition.Reverse"/> property
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Media.Transition.StoryboardContentTransition">
+            <summary>
+            ContentTransition
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.StoryboardContentTransition.#ctor">
+            <summary>
+            Create an instance of this Transition
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.StoryboardContentTransition.Duration">
+            <summary>
+            Transition duration
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Media.Transition.StoryboardContentTransition.EasingFunction">
+            <summary>
+            Easing function of this transition
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.StoryboardContentTransition.CreateOldContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <summary>
+            Create a storyboard for old content
+            </summary>
+            <param name="container">Container UIElement</param>
+            <param name="oldContent">Old content UIElement</param>
+            <param name="forward">Transition is forward</param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.StoryboardContentTransition.CreateNewContentStoryboard(System.Windows.UIElement,System.Windows.UIElement,System.Boolean)">
+            <summary>
+            Create a storyboard for new content
+            </summary>
+            <param name="container">Container UIElement</param>
+            <param name="newContent">New content UIElement</param>
+            <param name="forward">Transition is forward</param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.StoryboardContentTransition.Run(System.Windows.FrameworkElement,System.Windows.FrameworkElement,System.Windows.FrameworkElement,System.Boolean,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Media.Transition.StoryboardContentTransition.CoerceDuration(System.Windows.DependencyObject,System.Object)">
+            <summary>
+            Coerce value of Duration property
+            </summary>
+            <param name="d"></param>
+            <param name="value"></param>
+            <returns></returns>
+            <exception cref="T:System.NotImplementedException"></exception>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.StoryboardContentTransition.DurationProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.StoryboardContentTransition.Duration"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Media.Transition.StoryboardContentTransition.EasingFunctionProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Media.Transition.StoryboardContentTransition.EasingFunction"/> property
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,5 +1,6 @@
 ﻿using giffy.utilities.Services.directoryService;
 using giffy.utilities.Services.fileService;
+using giffy.utilities.Services.txtService;
 using giffy.utilities.Services.localDbService;
 using giffy.utilities.Services.serviceLocator;
 using giffy.viewModel;
@@ -10,6 +11,7 @@ using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
+using giffy.utilities.Services.apiService;
 
 namespace giffy
 {
@@ -30,13 +32,20 @@ namespace giffy
             dirService.createIfNotExist();
             // сервис файлов
             fileService fileService = new fileService();
+            // сервис текстовых файлов
+            txtService txtService = new txtService(dirService, fileService);
+            txtService.createIfNotExist();
             // сервис бд
             localDbService dbService = new localDbService(dirService, fileService);
             dbService.createDbIfNotExist();
+            // сервис апи
+            apiService apiService = new apiService();
 
 
             // сервис локатор
-            serviceLocator serviceLocator = new serviceLocator(dirService, fileService, dbService);
+            serviceLocator serviceLocator = new serviceLocator(dirService, fileService, txtService, dbService, apiService);
+            // апи сама себе ключ получает
+            apiService.getApiKey();
 
             mainVM = new vm_navigation();
             new MainWindow() { DataContext = mainVM }.Show();

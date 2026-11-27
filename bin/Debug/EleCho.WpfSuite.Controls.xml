@@ -1,0 +1,1559 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>EleCho.WpfSuite.Controls</name>
+    </assembly>
+    <members>
+        <member name="T:EleCho.WpfSuite.Controls.AcrylicBehindBorder">
+            <inheritdoc/>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.AcrylicBehindBorder.ContentClip">
+            <summary>
+            A geometry to clip the content of this border correctly
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.AcrylicBehindBorder.MaxDepth">
+            <summary>
+            Gets or sets the maximum depth of the visual tree to render.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.AcrylicBehindBorder.BlurRadius">
+            <summary>
+            Gets or sets the radius of the blur effect applied to the background.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.AcrylicBehindBorder.BlurKernelType">
+            <summary>
+            Gets or sets the type of kernel used for the blur effect.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.AcrylicBehindBorder.BlurRenderingBias">
+            <summary>
+            Gets or sets the rendering bias for the blur effect, which can affect performance and quality.
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.AcrylicBehindBorder.ArrangeOverride(System.Windows.Size)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.AcrylicBehindBorder.GetLayoutClip(System.Windows.Size)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.AcrylicBehindBorder.OnVisualParentChanged(System.Windows.DependencyObject)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.AcrylicBehindBorder.OnRender(System.Windows.Media.DrawingContext)">
+            <inheritdoc/>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.AcrylicBehindBorder.ContentClipPropertyKey">
+            <summary>
+            The key needed set a read-only property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.AcrylicBehindBorder.ContentClipProperty">
+            <summary>
+            The DependencyProperty for the ContentClip property. <br/>
+            Flags: None <br/>
+            Default value: null
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.AcrylicBehindBorder.MaxDepthProperty">
+            <summary>
+            The maximum depth of the visual tree to render.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.AcrylicBehindBorder.BlurRadiusProperty">
+            <summary>
+            The radius of the blur effect applied to the background.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.AcrylicBehindBorder.BlurKernelTypeProperty">
+            <summary>
+            The type of kernel used for the blur effect.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.AcrylicBehindBorder.BlurRenderingBiasProperty">
+            <summary>
+            The rendering bias for the blur effect, which can affect performance and quality.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.AcrylicBehindBorder.NoiseStrengthProperty">
+            <summary>
+            The strength of the noise effect applied to the background.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.AcrylicBehindBorder.BlendColorProperty">
+            <summary>
+            The color used to blend with the background.
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.BackgroundPresenter">
+            <summary>
+            Used for rendering the background content of a UIElement. By adding a <see cref="T:System.Windows.Media.Effects.BlurEffect"/> to this element, you can achieve a blurred background effect.
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.BackgroundPresenter.GetLayoutClip(System.Windows.Size)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.BackgroundPresenter.OnVisualParentChanged(System.Windows.DependencyObject)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.BackgroundPresenter.DrawBackground(System.Windows.Media.DrawingContext,System.Windows.UIElement)">
+            <summary>
+            Draw background of the specified UIElement.
+            </summary>
+            <param name="drawingContext"></param>
+            <param name="self"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.BackgroundPresenter.OnRender(System.Windows.Media.DrawingContext)">
+            <inheritdoc/>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.BackgroundPresenter.MaxDepth">
+            <summary>
+            Gets or sets the maximum depth of the visual tree to render.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.BackgroundPresenter.MaxDepthProperty">
+            <summary>
+            Dependency property for <see cref="P:EleCho.WpfSuite.Controls.BackgroundPresenter.MaxDepth"/>.
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.BlurBehindBorder">
+            <inheritdoc/>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.BlurBehindBorder.ContentClip">
+            <summary>
+            A geometry to clip the content of this border correctly
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.BlurBehindBorder.MaxDepth">
+            <summary>
+            Gets or sets the maximum depth of the visual tree to render.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.BlurBehindBorder.BlurRadius">
+            <summary>
+            Gets or sets the radius of the blur effect applied to the background.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.BlurBehindBorder.BlurKernelType">
+            <summary>
+            Gets or sets the type of kernel used for the blur effect.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.BlurBehindBorder.BlurRenderingBias">
+            <summary>
+            Gets or sets the rendering bias for the blur effect, which can affect performance and quality.
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.BlurBehindBorder.ArrangeOverride(System.Windows.Size)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.BlurBehindBorder.GetLayoutClip(System.Windows.Size)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.BlurBehindBorder.OnVisualParentChanged(System.Windows.DependencyObject)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.BlurBehindBorder.OnRender(System.Windows.Media.DrawingContext)">
+            <inheritdoc/>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.BlurBehindBorder.ContentClipPropertyKey">
+            <summary>
+            The key needed set a read-only property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.BlurBehindBorder.ContentClipProperty">
+            <summary>
+            The DependencyProperty for the ContentClip property. <br/>
+            Flags: None <br/>
+            Default value: null
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.BlurBehindBorder.MaxDepthProperty">
+            <summary>
+            The maximum depth of the visual tree to render.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.BlurBehindBorder.BlurRadiusProperty">
+            <summary>
+            The radius of the blur effect applied to the background.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.BlurBehindBorder.BlurKernelTypeProperty">
+            <summary>
+            The type of kernel used for the blur effect.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.BlurBehindBorder.BlurRenderingBiasProperty">
+            <summary>
+            The rendering bias for the blur effect, which can affect performance and quality.
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.Border">
+            <inheritdoc/>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.Border.ContentClip">
+            <summary>
+            A geometry to clip the content of this border correctly
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.Border.ArrangeOverride(System.Windows.Size)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.Border.GetLayoutClip(System.Windows.Size)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.Border.GenerateGeometry(System.Windows.Media.StreamGeometryContext,System.Windows.Rect,EleCho.WpfSuite.Controls.Border.Radii)">
+            <summary>
+                Generates a StreamGeometry.
+            </summary>
+            <param name="ctx">An already opened StreamGeometryContext.</param>
+            <param name="rect">Rectangle for geometry conversion.</param>
+            <param name="radii">Corner radii.</param>
+            <returns>Result geometry.</returns>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.Border.ContentClipPropertyKey">
+            <summary>
+            The key needed set a read-only property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.Border.ContentClipProperty">
+            <summary>
+            The DependencyProperty for the ContentClip property. <br/>
+            Flags: None <br/>
+            Default value: null
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.BorderContentAdapter">
+            <summary>
+            Auto clip content depends on the parent border
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.BorderContentAdapter.GetLayoutClip(System.Windows.Size)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.Button">
+            <summary>
+            Represents the enhanced button component that inherently reacts to the Click event.
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.CheckBox">
+            <summary>
+            Represents a control that a user can select and clear.
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.ComboBox">
+            <summary>
+            Represents a selection control with a drop-down list that can be shown or hidden by clicking the arrow on the control.
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.ComboBox.GetContainerForItemOverride">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.ComboBox.IsItemItsOwnContainerOverride(System.Object)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.ConditionalControl">
+            <summary>
+            Show content depends on specified condition
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.ConditionalControl.CornerRadius">
+            <summary>
+            The CornerRadius property allows users to control the roundness of the corners independently by
+            setting a radius value for each corner.  Radius values that are too large are scaled so that they
+            smoothly blend from corner to corner.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.ConditionalControl.Condition">
+            <summary>
+            Condition of the current <see cref="T:EleCho.WpfSuite.Controls.ConditionalControl"/>
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.ConditionalControl.ContentWhenTrue">
+            <summary>
+            Content will be shown when condition is true
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.ConditionalControl.ContentWhenFalse">
+            <summary>
+            Content will be shown when condition is false
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.ConditionalControl.ContentTemplateWhenTrue">
+            <summary>
+            ControlTemplate will be used when condition is true
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.ConditionalControl.ContentTemplateWhenFalse">
+            <summary>
+            ControlTemplate will be used when condition is false
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.ConditionalControl.Transition">
+            <summary>
+            Transition of content switching
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.ConditionalControl.ComputedContent">
+            <summary>
+            Shown Content
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.ConditionalControl.ComputedContentTemplate">
+            <summary>
+            Used ContentTemplate
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ConditionalControl.ComputedContentPropertyKey">
+            <summary>
+            The key needed set a read-only property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ConditionalControl.ComputedContentProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Controls.ConditionalControl.ComputedContent"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ConditionalControl.ComputedContentTemplatePropertyKey">
+            <summary>
+            The key needed set a read-only property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ConditionalControl.ComputedContentTemplateProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Controls.ConditionalControl.ComputedContentTemplate"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ConditionalControl.CornerRadiusProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Controls.ConditionalControl.CornerRadius"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ConditionalControl.ConditionProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Controls.ConditionalControl.Condition"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ConditionalControl.ContentWhenTrueProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Controls.ConditionalControl.ContentWhenTrue"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ConditionalControl.ContentWhenFalseProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Controls.ConditionalControl.ContentWhenFalse"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ConditionalControl.ContentTemplateWhenFalseProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Controls.ConditionalControl.ContentTemplateWhenFalse"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ConditionalControl.ContentTemplateWhenTrueProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Controls.ConditionalControl.ContentTemplateWhenTrue"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ConditionalControl.TransitionProperty">
+            <summary>
+            The DependencyProperty of <see cref="F:EleCho.WpfSuite.Controls.ConditionalControl.TransitionProperty"/> property
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.ConditionalControl.MeasureOverride(System.Windows.Size)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.ContentControl">
+            <summary>
+            ContentControl with transition
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.ContentControl.Content">
+            <summary>
+            Content of this <see cref="T:EleCho.WpfSuite.Controls.ContentControl"/>
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.ContentControl.ContentDelay">
+            <summary>
+            Delay of content setting
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.ContentControl.ContentTemplate">
+            <summary>
+            ContentTemplate of this <see cref="T:EleCho.WpfSuite.Controls.ContentControl"/>
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.ContentControl.ContentTemplateSelector">
+            <summary>
+            ContentTemplateSelector of this <see cref="T:EleCho.WpfSuite.Controls.ContentControl"/>
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.ContentControl.ContentStringFormat">
+            <summary>
+            String format of content
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.ContentControl.Transition">
+            <summary>
+            Transition of content
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.ContentControl.TransitionMode">
+            <summary>
+            When will the content have a transition
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.ContentControl.CornerRadius">
+            <summary>
+            Corner radius
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.ContentControl.#ctor">
+            <summary>
+            Create an instance of <see cref="T:EleCho.WpfSuite.Controls.ContentControl"/>
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.ContentControl.SetContent(System.Object)">
+            <summary>
+            Set content of the <see cref="T:EleCho.WpfSuite.Controls.ContentControl"/>
+            </summary>
+            <param name="content"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.ContentControl.SetContent(System.Object,System.Boolean)">
+            <summary>
+            Set content of the <see cref="T:EleCho.WpfSuite.Controls.ContentControl"/>
+            </summary>
+            <param name="content"></param>
+            <param name="forward"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.ContentControl.WaitForTransitionAsync">
+            <summary>
+            Wait for the running transition
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.ContentControl.OnApplyTemplate">
+            <inheritdoc/>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ContentControl.ContentProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Controls.ContentControl.Content"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ContentControl.ContentDelayProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Controls.ContentControl.ContentDelay"/>
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ContentControl.ContentTemplateProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Controls.ContentControl.ContentTemplate"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ContentControl.ContentTemplateSelectorProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Controls.ContentControl.ContentTemplateSelector"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ContentControl.ContentStringFormatProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Controls.ContentControl.ContentStringFormat"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ContentControl.TransitionModeProperty">
+            <summary>
+            The DependencyProperty of <see cref="F:EleCho.WpfSuite.Controls.ContentControl.TransitionModeProperty"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ContentControl.TransitionProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Controls.ContentControl.Transition"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ContentControl.CornerRadiusProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Controls.ContentControl.CornerRadius"/> property
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.ContentTransitionMode">
+            <summary>
+            When will the content have a transition
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ContentTransitionMode.Standard">
+            <summary>
+            Content will have a transition when changed
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ContentTransitionMode.ChangedOrLoaded">
+            <summary>
+            Content will have a transition when changed or loaded
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.ContextMenu.GetContainerForItemOverride">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.ContextMenu.IsItemItsOwnContainerOverride(System.Object)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.CornerClipper">
+            <summary>
+            A control that clips its content to a rounded rectangle shape with corners clipped.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.CornerClipper.CornerRadius">
+            <summary>
+            Gets or sets the corner radius of the clipped corners.
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.CornerClipper.GetLayoutClip(System.Windows.Size)">
+            <inheritdoc/>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.CornerClipper.CornerRadiusProperty">
+            <summary>
+            Identifies the CornerRadius dependency property.
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.Dialog">
+            <summary>
+            Dialog
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.Dialog.IsOpen">
+            <summary>
+            Dialog is open
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.Dialog.IsOpenProperty">
+            <summary>
+            DependencyProperty of <see cref="P:EleCho.WpfSuite.Controls.Dialog.IsOpen"/>
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.DialogLayer">
+            <summary>
+            提供对话框功能的层，支持多个对话框的推送和弹出。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.DialogLayer.Mask">
+            <summary>
+            获取或设置遮罩的画刷。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.DialogLayer.MaskTransition">
+            <summary>
+            获取或设置遮罩的过渡效果。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.DialogLayer.DialogTransition">
+            <summary>
+            获取或设置对话框的过渡效果。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.DialogLayer.ShowingDialog">
+            <summary>
+            获取当前显示的对话框。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.DialogLayer.IsShowingDialog">
+            <summary>
+            获取一个值，指示是否显示了对话框。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.DialogLayer.MaskProperty">
+            <summary>
+            注册了对 <see cref="P:EleCho.WpfSuite.Controls.DialogLayer.Mask"/> 的依赖于属性的字段。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.DialogLayer.MaskTransitionProperty">
+            <summary>
+            注册了对 <see cref="P:EleCho.WpfSuite.Controls.DialogLayer.MaskTransition"/> 的依赖于属性的字段。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.DialogLayer.DialogTransitionProperty">
+            <summary>
+            注册了对 <see cref="P:EleCho.WpfSuite.Controls.DialogLayer.DialogTransition"/> 的依赖于属性的字段。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.DialogLayer.ShowingDialogPropertyKey">
+            <summary>
+            注册了对 <see cref="P:EleCho.WpfSuite.Controls.DialogLayer.ShowingDialog"/> 的依赖于只读属性的字段。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.DialogLayer.IsShowingDialogPropertyKey">
+            <summary>
+            注册了对 <see cref="P:EleCho.WpfSuite.Controls.DialogLayer.IsShowingDialog"/> 的依赖于只读属性的字段。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.DialogLayer.ShowingDialogProperty">
+            <summary>
+            获取表示对话框层中当前显示的对话框的属性。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.DialogLayer.IsShowingDialogProperty">
+            <summary>
+            获取一个值，指示对话框层中是否显示了对话框的属性。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.DialogLayer.DialogCount">
+            <summary>
+            获取当前堆栈中对话框的数量。
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.DialogLayer.Push(EleCho.WpfSuite.Controls.Dialog)">
+            <summary>
+            将对话框推入堆栈并显示。
+            </summary>
+            <param name="dialog">要推入的对话框。</param>
+            <exception cref="T:System.InvalidOperationException">未能找到模板中的临时对话框容器。</exception>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.DialogLayer.Remove(EleCho.WpfSuite.Controls.Dialog)">
+            <summary>
+            从堆栈中移除对话框。
+            </summary>
+            <param name="dialog">要移除的对话框。</param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.DialogLayer.Pop">
+            <summary>
+            弹出堆栈顶部的对话框。
+            </summary>
+            <exception cref="T:System.InvalidOperationException">当前没有对话框可供弹出。</exception>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.DialogLayer.GetDialogLayer(System.Windows.DependencyObject)">
+            <summary>
+            在视觉树中查找并返回 <see cref="T:EleCho.WpfSuite.Controls.DialogLayer"/> 的实例。
+            </summary>
+            <param name="dependencyObject">起始查找的依赖对象。</param>
+            <returns> 找到的 <see cref="T:EleCho.WpfSuite.Controls.DialogLayer"/> 实例，或者如果未找到则为 null。</returns>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.Expander">
+            <inheritdoc/>
+            <summary>
+            Expander 是一个可展开和折叠的控件，包含头部和内容部分。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.Expander.HeaderSpacing">
+            <summary>
+            获取或设置头部内容与 Expander 边缘之间的间距。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.Expander.HeaderMargin">
+            <summary>
+            获取或设置头部内容的边距。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.Expander.HeaderIconPosition">
+            <summary>
+            获取或设置头部图标相对于文本的位置。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.Expander.HeaderCircleDiameter">
+            <summary>
+            获取或设置头部圆圈的直径，仅在头部样式中未设置圆角时有效。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.Expander.HeaderArrowGeometry">
+            <summary>
+            获取或设置头部箭头的形状。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.Expander.HeaderArrowExpandedGeometry">
+            <summary>
+            获取或设置头部展开时箭头的形状。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.Expander.HeaderVerticalAlignment">
+            <summary>
+            获取或设置头部内容的垂直对齐方式。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.Expander.HeaderHorizontalAlignment">
+            <summary>
+            获取或设置头部内容的水平对齐方式。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.Expander.HeaderSpacingProperty">
+            <summary>
+            标识 <see cref="P:EleCho.WpfSuite.Controls.Expander.HeaderSpacing"/> 属性。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.Expander.HeaderMarginProperty">
+            <summary>
+            标识 <see cref="P:EleCho.WpfSuite.Controls.Expander.HeaderMargin"/> 属性。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.Expander.HeaderIconPositionProperty">
+            <summary>
+            标识 <see cref="P:EleCho.WpfSuite.Controls.Expander.HeaderIconPosition"/> 属性。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.Expander.HeaderCircleDiameterProperty">
+            <summary>
+            标识 <see cref="P:EleCho.WpfSuite.Controls.Expander.HeaderCircleDiameter"/> 属性。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.Expander.HeaderArrowGeometryProperty">
+            <summary>
+            标识 <see cref="P:EleCho.WpfSuite.Controls.Expander.HeaderArrowGeometry"/> 属性。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.Expander.HeaderArrowExpandedGeometryProperty">
+            <summary>
+            标识 <see cref="P:EleCho.WpfSuite.Controls.Expander.HeaderArrowExpandedGeometry"/> 属性。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.Expander.HeaderVerticalAlignmentProperty">
+            <summary>
+            标识 <see cref="P:EleCho.WpfSuite.Controls.Expander.HeaderVerticalAlignment"/> 属性。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.Expander.HeaderHorizontalAlignmentProperty">
+            <summary>
+            标识 <see cref="P:EleCho.WpfSuite.Controls.Expander.HeaderHorizontalAlignment"/> 属性。
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.Frame">
+            <summary>
+            Frame is a content control that supports navigation.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.Frame.Transition">
+            <summary>
+            Transition of content switching
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.Frame.OnApplyTemplate">
+            <inheritdoc/>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.Frame.TransitionProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Controls.Frame.Transition"/> property
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.ListBox">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.ListBox.GetContainerForItemOverride">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.ListBox.IsItemItsOwnContainerOverride(System.Object)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.ListView">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.ListView.GetContainerForItemOverride">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.ListView.IsItemItsOwnContainerOverride(System.Object)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.MenuItem.GetContainerForItemOverride">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.MenuItem.IsItemItsOwnContainerOverride(System.Object)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.PasswordBox">
+            <summary>
+            PasswordBox
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.PasswordBox.#ctor">
+            <summary>
+            Initialize a new instance of the LifeStuffPasswordBox class.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.PasswordBox.Password">
+            <summary>
+            Password
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.PasswordBox.Mask">
+            <summary>
+            Mask text
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.PasswordBox.AlwaysMask">
+            <summary>
+            Mask text immediately after input
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.PasswordBox.PasswordProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Controls.PasswordBox.Password"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.PasswordBox.MaskProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Controls.PasswordBox.Mask"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.PasswordBox.AlwaysMaskProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Controls.PasswordBox.AlwaysMask"/> property
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.PasswordBox.PreviewExecutedHandler(System.Object,System.Windows.Input.ExecutedRoutedEventArgs)">
+            <summary>
+            Method to handle PreviewExecutedHandler events
+            </summary>
+            <param name="sender">Sender object</param>
+            <param name="executedRoutedEventArgs">Event Text Arguments</param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.PasswordBox.OnPreviewTextInput(System.Object,System.Windows.Input.TextCompositionEventArgs)">
+            <summary>
+            Method to handle PreviewTextInput events
+            </summary>
+            <param name="sender">Sender object</param>
+            <param name="textCompositionEventArgs">Event Text Arguments</param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.PasswordBox.OnPreviewKeyDown(System.Object,System.Windows.Input.KeyEventArgs)">
+            <summary>
+            Method to handle PreviewKeyDown events
+            </summary>
+            <param name="sender">Sender object</param>
+            <param name="keyEventArgs">Event Text Arguments</param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.PasswordBox.AddToSecureString(System.String)">
+            <summary>
+            Method to add new text into SecureString and process visual output
+            </summary>
+            <param name="text">Text to be added</param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.PasswordBox.RemoveFromSecureString(System.Int32,System.Int32)">
+            <summary>
+            Method to remove text from SecureString and process visual output
+            </summary>
+            <param name="startIndex">Start Position for Remove</param>
+            <param name="trimLength">Length of Text to be removed</param>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.Popup">
+            <inheritdoc/>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.Popup.AutoReposition">
+            <summary>
+            Auto reposition if the window position of placement target changed
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.Popup.NoActivate">
+            <summary>
+            WS_EX_NOACTIVATE
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.Popup.AutoRepositionProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Controls.Popup.AutoReposition"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.Popup.NoActivateProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Controls.Popup.NoActivate"/> property
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.Popup.OnOpened(System.EventArgs)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.Popup.OnClosed(System.EventArgs)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.ScrollBar">
+            <summary>
+            ScrollBar 类为自定义滚动条控件提供了可视化和样式支持。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.ScrollBar.ArrowLeftGlyph">
+            <summary>
+            获取或设置左箭头的图形轮廓。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.ScrollBar.ArrowRightGlyph">
+            <summary>
+            获取或设置右箭头的图形轮廓。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.ScrollBar.ArrowUpGlyph">
+            <summary>
+            获取或设置上箭头的图形轮廓。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.ScrollBar.ArrowDownGlyph">
+            <summary>
+            获取或设置下箭头的图形轮廓。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.ScrollBar.ButtonSize">
+            <summary>
+            获取或设置按钮的大小。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.ScrollBar.IsButtonVisible">
+            <summary>
+            获取或设置按钮是否可见。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ScrollBar.ArrowLeftGlyphProperty">
+            <summary>
+            表示左箭头图形的依赖属性。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ScrollBar.ArrowRightGlyphProperty">
+            <summary>
+            表示右箭头图形的依赖属性。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ScrollBar.ArrowUpGlyphProperty">
+            <summary>
+            表示上箭头图形的依赖属性。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ScrollBar.ArrowDownGlyphProperty">
+            <summary>
+            表示下箭头图形的依赖属性。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ScrollBar.ButtonSizeProperty">
+            <summary>
+            表示按钮大小的依赖属性。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ScrollBar.IsButtonVisibleProperty">
+            <summary>
+            表示按钮可见性的依赖属性。
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.ScrollViewer">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.ScrollViewer.#ctor">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.ScrollViewer.OnApplyTemplate">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.ScrollViewer.OnMouseWheel(System.Windows.Input.MouseWheelEventArgs)">
+            <inheritdoc/>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.ScrollViewer.ScrollWithWheelDelta">
+            <summary>
+            Scroll with wheel delta instead of scrolling fixed number of lines
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.ScrollViewer.EnableSmoothScrolling">
+            <summary>
+            Enable scrolling animation while using mouse <br/>
+            You need to set ScrollWithWheelDelta to true to use this
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.ScrollViewer.SmoothScrollingTime">
+            <summary>
+            Smooth scrolling time
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.ScrollViewer.MouseScrollDeltaFactor">
+            <summary>
+            Delta value factor while mouse scrolling
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.ScrollViewer.TouchpadScrollDeltaFactor">
+            <summary>
+            Delta value factor while touchpad scrolling
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.ScrollViewer.AlwaysHandleMouseWheelScrolling">
+            <summary>
+            Always handle mouse wheel scrolling. <br />
+            (Especially in "TextBox")
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.ScrollViewer.GetScrollWithWheelDelta(System.Windows.DependencyObject)">
+            <summary>
+            Get value of ScrollWithWheelDelta property
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.ScrollViewer.SetScrollWithWheelDelta(System.Windows.DependencyObject,System.Boolean)">
+            <summary>
+            Set value of ScrollWithWheelDelta property
+            </summary>
+            <param name="obj"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.ScrollViewer.GetEnableScrollingAnimation(System.Windows.DependencyObject)">
+            <summary>
+            Get value of EnableScrollingAnimation property
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.ScrollViewer.SetEnableScrollingAnimation(System.Windows.DependencyObject,System.Boolean)">
+            <summary>
+            Set value of EnableScrollingAnimation property
+            </summary>
+            <param name="obj"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.ScrollViewer.GetAlwaysHandleMouseWheelScrolling(System.Windows.DependencyObject)">
+            <summary>
+            Set value of AlwaysHandleMouseWheelScrolling property
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.ScrollViewer.SetAlwaysHandleMouseWheelScrolling(System.Windows.DependencyObject,System.Boolean)">
+            <summary>
+            Get value of AlwaysHandleMouseWheelScrolling property
+            </summary>
+            <param name="obj"></param>
+            <param name="value"></param>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ScrollViewer.ScrollWithWheelDeltaProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Controls.ScrollViewer.ScrollWithWheelDelta"/> property.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ScrollViewer.EnableSmoothScrollingProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Controls.ScrollViewer.EnableSmoothScrolling"/> property.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ScrollViewer.SmoothScrollingTimeProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Controls.ScrollViewer.SmoothScrollingTime"/> property.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ScrollViewer.AlwaysHandleMouseWheelScrollingProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Controls.ScrollViewer.AlwaysHandleMouseWheelScrolling"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ScrollViewer.MouseScrollDeltaFactorProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Controls.ScrollViewer.MouseScrollDeltaFactor"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ScrollViewer.TouchpadScrollDeltaFactorProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Controls.ScrollViewer.TouchpadScrollDeltaFactor"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ScrollViewer.AllowTogglePreferredScrollOrientationByShiftKeyProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Controls.ScrollViewer.AllowTogglePreferredScrollOrientationByShiftKey"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.ScrollViewer.PreferredScrollOrientationProperty">
+            <summary>
+            The DependencyProperty of <see cref="F:EleCho.WpfSuite.Controls.ScrollViewer.PreferredScrollOrientationProperty"/> property
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.SlicedImage">
+            <summary>
+            SlicedImage 控件用于显示可切片的图像。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.SlicedImage.Source">
+            <summary>
+            获取或设置图像源。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.SlicedImage.ImageMargin">
+            <summary>
+            获取或设置图像边距。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.SlicedImage.TileMode">
+            <summary>
+            获取或设置图像的平铺模式。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.SlicedImage.CornerRadius">
+            <summary>
+            The CornerRadius property allows users to control the roundness of the corners independently by
+            setting a radius value for each corner.  Radius values that are too large are scaled so that they
+            smoothly blend from corner to corner.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.SlicedImage.LeftTopTileBrush">
+            <summary>
+            获取左上角切片的画刷。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.SlicedImage.RightTopTileBrush">
+            <summary>
+            获取右上角切片的画刷。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.SlicedImage.LeftBottomTileBrush">
+            <summary>
+            获取左下角切片的画刷。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.SlicedImage.RightBottomTileBrush">
+            <summary>
+            获取右下角切片的画刷。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.SlicedImage.LeftTileBrush">
+            <summary>
+            获取左侧切片的画刷。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.SlicedImage.RightTileBrush">
+            <summary>
+            获取右侧切片的画刷。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.SlicedImage.TopTileBrush">
+            <summary>
+            获取顶部切片的画刷。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.SlicedImage.BottomTileBrush">
+            <summary>
+            获取底部切片的画刷。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.SlicedImage.CenterTileBrush">
+            <summary>
+            获取中心区域的画刷。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.SlicedImage.ImageMarginLeft">
+            <summary>
+            获取左侧图像边距。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.SlicedImage.ImageMarginRight">
+            <summary>
+            获取右侧图像边距。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.SlicedImage.ImageMarginTop">
+            <summary>
+            获取顶部图像边距。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.SlicedImage.ImageMarginBottom">
+            <summary>
+            获取底部图像边距。
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.SlicedImage.MeasureOverride(System.Windows.Size)">
+            <inheritdoc/>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.SlicedImage.SourceProperty">
+            <summary>
+            Identifies the <see cref="P:EleCho.WpfSuite.Controls.SlicedImage.Source"/> dependency property.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.SlicedImage.ImageMarginProperty">
+            <summary>
+            Identifies the <see cref="P:EleCho.WpfSuite.Controls.SlicedImage.ImageMargin"/> dependency property.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.SlicedImage.TileModeProperty">
+            <summary>
+            Identifies the <see cref="P:EleCho.WpfSuite.Controls.SlicedImage.TileMode"/> dependency property.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.SlicedImage.CornerRadiusProperty">
+            <summary>
+            Identifies the <see cref="P:EleCho.WpfSuite.Controls.SlicedImage.CornerRadius"/> dependency property.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.SlicedImage.LeftTopTileBrushPropertyKey">
+            <summary>
+            Identifies the read-only <see cref="P:EleCho.WpfSuite.Controls.SlicedImage.LeftTopTileBrush"/> dependency property.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.SlicedImage.RightTopTileBrushPropertyKey">
+            <summary>
+            Identifies the read-only <see cref="P:EleCho.WpfSuite.Controls.SlicedImage.RightTopTileBrush"/> dependency property.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.SlicedImage.LeftBottomTileBrushPropertyKey">
+            <summary>
+            Identifies the read-only <see cref="P:EleCho.WpfSuite.Controls.SlicedImage.LeftBottomTileBrush"/> dependency property.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.SlicedImage.RightBottomTileBrushPropertyKey">
+            <summary>
+            Identifies the read-only <see cref="P:EleCho.WpfSuite.Controls.SlicedImage.RightBottomTileBrush"/> dependency property.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.SlicedImage.LeftTileBrushPropertyKey">
+            <summary>
+            Identifies the read-only <see cref="P:EleCho.WpfSuite.Controls.SlicedImage.LeftTileBrush"/> dependency property.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.SlicedImage.RightTileBrushPropertyKey">
+            <summary>
+            Identifies the read-only <see cref="P:EleCho.WpfSuite.Controls.SlicedImage.RightTileBrush"/> dependency property.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.SlicedImage.TopTileBrushPropertyKey">
+            <summary>
+            Identifies the read-only <see cref="P:EleCho.WpfSuite.Controls.SlicedImage.TopTileBrush"/> dependency property.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.SlicedImage.BottomTileBrushPropertyKey">
+            <summary>
+            Identifies the read-only <see cref="P:EleCho.WpfSuite.Controls.SlicedImage.BottomTileBrush"/> dependency property.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.SlicedImage.CenterTileBrushPropertyKey">
+            <summary>
+            Identifies the read-only <see cref="P:EleCho.WpfSuite.Controls.SlicedImage.CenterTileBrush"/> dependency property.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.SlicedImage.ImageMarginLeftPropertyKey">
+            <summary>
+            Identifies the read-only <see cref="P:EleCho.WpfSuite.Controls.SlicedImage.ImageMarginLeft"/> dependency property.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.SlicedImage.ImageMarginRightPropertyKey">
+            <summary>
+            Identifies the read-only <see cref="P:EleCho.WpfSuite.Controls.SlicedImage.ImageMarginRight"/> dependency property.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.SlicedImage.ImageMarginTopPropertyKey">
+            <summary>
+            Identifies the read-only <see cref="P:EleCho.WpfSuite.Controls.SlicedImage.ImageMarginTop"/> dependency property.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.SlicedImage.ImageMarginBottomPropertyKey">
+            <summary>
+            Identifies the read-only <see cref="P:EleCho.WpfSuite.Controls.SlicedImage.ImageMarginBottom"/> dependency property.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.SlicedImage.LeftTopTileBrushProperty">
+            <summary>
+            获取左上角切片的画刷。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.SlicedImage.RightTopTileBrushProperty">
+            <summary>
+            获取右上角切片的画刷。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.SlicedImage.LeftBottomTileBrushProperty">
+            <summary>
+            获取左下角切片的画刷。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.SlicedImage.RightBottomTileBrushProperty">
+            <summary>
+            获取右下角切片的画刷。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.SlicedImage.LeftTileBrushProperty">
+            <summary>
+            获取左侧切片的画刷。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.SlicedImage.RightTileBrushProperty">
+            <summary>
+            获取右侧切片的画刷。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.SlicedImage.TopTileBrushProperty">
+            <summary>
+            获取顶部切片的画刷。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.SlicedImage.BottomTileBrushProperty">
+            <summary>
+            获取底部切片的画刷。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.SlicedImage.CenterTileBrushProperty">
+            <summary>
+            获取中心区域的画刷。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.SlicedImage.ImageMarginLeftProperty">
+            <summary>
+            获取左侧图像边距。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.SlicedImage.ImageMarginRightProperty">
+            <summary>
+            获取右侧图像边距。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.SlicedImage.ImageMarginTopProperty">
+            <summary>
+            获取顶部图像边距。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.SlicedImage.ImageMarginBottomProperty">
+            <summary>
+            获取底部图像边距。
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.SourceGeneration.GenerateComponentStatePropertyAttribute">
+            <summary>
+            Tell source generator to generate one component state property
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.SourceGeneration.GenerateComponentStatePropertyAttribute.#ctor(System.String,EleCho.WpfSuite.Controls.States.StateProperty)">
+            <summary>
+            Constructor
+            </summary>
+            <param name="componentName"></param>
+            <param name="property"></param>
+            <exception cref="T:System.ArgumentException"></exception>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.SourceGeneration.GenerateComponentStatesStateAttribute">
+            <summary>
+            Tell source generator to generate one component state
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.SourceGeneration.GenerateComponentStatesStateAttribute.#ctor(System.String,EleCho.WpfSuite.Controls.States.State)">
+            <summary>
+            Constructor
+            </summary>
+            <param name="componentName"></param>
+            <param name="state"></param>
+            <exception cref="T:System.ArgumentException"></exception>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.SourceGeneration.GenerateCornerRadiusPropertyAttribute">
+            <summary>
+            Tell source generator go generate CornerRadius property definition
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.SourceGeneration.GeneratePopupPropertiesAttribute">
+            <summary>
+            Tell source generator go generate CornerRadius property definition
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.SourceGeneration.GenerateStatesAttribute">
+            <summary>
+            Tell source generator to generate states code
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.SourceGeneration.GenerateStatesPropertyAttribute">
+            <summary>
+            Tell source generator what property to generate
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.SourceGeneration.GenerateStatesPropertyAttribute.Property">
+            <summary>
+            Property to generate
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.SourceGeneration.GenerateStatesPropertyAttribute.#ctor(EleCho.WpfSuite.Controls.States.StateProperty)">
+            <summary>
+            Constructor
+            </summary>
+            <param name="property"></param>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.SourceGeneration.GenerateStatesStateAttribute">
+            <summary>
+            Tell source generator to generate one state
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.SourceGeneration.GenerateStatesStateAttribute.State">
+            <summary>
+            State to generate
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.SourceGeneration.GenerateStatesStateAttribute.#ctor(EleCho.WpfSuite.Controls.States.State)">
+            <summary>
+            Constructor
+            </summary>
+            <param name="state"></param>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.States.Markup.ShowingPropertyExtension">
+            <summary>
+            Return the binding of Showing property. Use this in Style or ControlTemplate.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.States.Markup.ShowingPropertyExtension.Property">
+            <summary>
+            Target property
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.States.Markup.ShowingPropertyExtension.#ctor">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.States.Markup.ShowingPropertyExtension.#ctor(EleCho.WpfSuite.Controls.States.StateProperty)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.States.Markup.ShowingPropertyExtension.ProvideValue(System.IServiceProvider)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.States.StateManager">
+            <summary>
+            State transition effect manager
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.States.StateManager.TransitionDurationFactor">
+            <summary>
+            Transition duration factor
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Controls.WindowContentAdapter">
+            <summary>
+            If you're using <see cref="T:System.Windows.Shell.WindowChrome"/> to extend the interface to non-client area, then you can add this container to the content of <see cref="T:System.Windows.Window"/> in order to have the internal content automatically populate the client area section.
+            Using this container eliminates the need for the various margin adaptations done by Setter/Trigger inside the <see cref="T:System.Windows.Window"/> style when the window state changes.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.WindowContentAdapter.Padding">
+            <summary>
+            Padding of the client area.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Controls.WindowContentAdapter.PaddingProperty">
+            <summary>
+            DependencyProperty of <see cref="P:EleCho.WpfSuite.Controls.WindowContentAdapter.Padding"/>.
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.WindowContentAdapter.OnVisualParentChanged(System.Windows.DependencyObject)">
+            <inheritdoc />
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.WindowContentAdapter.MeasureOverride(System.Windows.Size)">
+            <inheritdoc />
+        </member>
+        <member name="M:EleCho.WpfSuite.Controls.WindowContentAdapter.ArrangeOverride(System.Windows.Size)">
+            <inheritdoc />
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.WindowContentAdapter.PaddedBorderThickness">
+            <summary>
+            获取系统的 <see cref="F:EleCho.WpfSuite.Controls.WindowContentAdapter.SM_CXPADDEDBORDER"/> 作为 WPF 单位的边框数值。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.WindowContentAdapter.ResizeFrameBorderThickness">
+            <summary>
+            获取系统的 <see cref="F:EleCho.WpfSuite.Controls.WindowContentAdapter.SM_CXFRAME"/> 和 <see cref="F:EleCho.WpfSuite.Controls.WindowContentAdapter.SM_CYFRAME"/> 作为 WPF 单位的边框数值。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Controls.WindowContentAdapter.WindowChromeNonClientFrameThickness">
+            <summary>
+            如果使用了 <see cref="T:System.Windows.Shell.WindowChrome"/> 来制作窗口样式以将窗口客户区覆盖到非客户区，那么就需要自己来处理窗口最大化后非客户区的边缘被裁切的问题。
+            使用此属性获取窗口最大化时窗口样式应该内缩的边距数值，这样在窗口最大化时客户区便可以在任何 DPI 下不差任何一个像素地完全覆盖屏幕工作区。
+            <see cref="M:EleCho.WpfSuite.Controls.WindowContentAdapter.GetSystemMetrics(System.Int32)"/> 方法无法直接获得这个数值。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Internal.Effects.BlendEffect.InputProperty">
+            <summary>
+            输入纹理的依赖属性。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Internal.Effects.BlendEffect.InputSizeProperty">
+            <summary>
+            输入大小的依赖属性。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Internal.Effects.BlendEffect.NoiseStrengthProperty">
+            <summary>
+            噪声强度的依赖属性。
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Internal.Effects.BlendEffect.OverlayColorProperty">
+            <summary>
+            覆盖颜色的依赖属性。
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Internal.Effects.BlendEffect.#ctor">
+            <summary>
+            初始化 BlendEffect 类的新实例。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Internal.Effects.BlendEffect.Input">
+            <summary>
+            获取或设置输入纹理。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Internal.Effects.BlendEffect.InputSize">
+            <summary>
+            获取或设置输入大小。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Internal.Effects.BlendEffect.NoiseStrength">
+            <summary>
+            获取或设置噪声强度。
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Internal.Effects.BlendEffect.OverlayColor">
+            <summary>
+            获取或设置覆盖颜色。
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.ItemsControlUtils">
+            <summary>
+            ItemsControl Utilities
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ItemsControlUtils.TransitioningRemoveRangeAsync``1(System.Windows.Controls.ItemsControl,System.Collections.Generic.IEnumerable{``0})">
+            <summary>
+            Remove items from <see cref="T:System.Windows.Controls.ItemsControl"/> that has a <see cref="T:System.Windows.Controls.ContentControl"/> container
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="container"></param>
+            <param name="items"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.ItemsControlUtils.TransitioningRemoveRangeAsync``1(System.Windows.Controls.ItemsControl,System.Collections.Generic.IEnumerable{``0},System.Boolean)">
+            <summary>
+            Remove items from <see cref="T:System.Windows.Controls.ItemsControl"/> that has a <see cref="T:System.Windows.Controls.ContentControl"/> container
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="container"></param>
+            <param name="items"></param>
+            <param name="forwardTransition"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.ItemsControlUtils.TransitioningRemoveAsync``1(System.Windows.Controls.ItemsControl,``0)">
+            <summary>
+            Remove an item from <see cref="T:System.Windows.Controls.ItemsControl"/> that has a <see cref="T:System.Windows.Controls.ContentControl"/> container
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="container"></param>
+            <param name="item"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.ItemsControlUtils.TransitioningRemoveAsync``1(System.Windows.Controls.ItemsControl,``0,System.Boolean)">
+            <summary>
+            Remove an item from <see cref="T:System.Windows.Controls.ItemsControl"/> that has a <see cref="T:System.Windows.Controls.ContentControl"/> container
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="container"></param>
+            <param name="item"></param>
+            <param name="forwardTransition"></param>
+            <returns></returns>
+            <exception cref="T:System.InvalidOperationException"></exception>
+        </member>
+        <member name="T:XamlGeneratedNamespace.GeneratedInternalTypeHelper">
+            <summary>
+            GeneratedInternalTypeHelper
+            </summary>
+        </member>
+        <member name="M:XamlGeneratedNamespace.GeneratedInternalTypeHelper.CreateInstance(System.Type,System.Globalization.CultureInfo)">
+            <summary>
+            CreateInstance
+            </summary>
+        </member>
+        <member name="M:XamlGeneratedNamespace.GeneratedInternalTypeHelper.GetPropertyValue(System.Reflection.PropertyInfo,System.Object,System.Globalization.CultureInfo)">
+            <summary>
+            GetPropertyValue
+            </summary>
+        </member>
+        <member name="M:XamlGeneratedNamespace.GeneratedInternalTypeHelper.SetPropertyValue(System.Reflection.PropertyInfo,System.Object,System.Object,System.Globalization.CultureInfo)">
+            <summary>
+            SetPropertyValue
+            </summary>
+        </member>
+        <member name="M:XamlGeneratedNamespace.GeneratedInternalTypeHelper.CreateDelegate(System.Type,System.Object,System.String)">
+            <summary>
+            CreateDelegate
+            </summary>
+        </member>
+        <member name="M:XamlGeneratedNamespace.GeneratedInternalTypeHelper.AddEventHandler(System.Reflection.EventInfo,System.Object,System.Delegate)">
+            <summary>
+            AddEventHandler
+            </summary>
+        </member>
+    </members>
+</doc>

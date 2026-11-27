@@ -5,8 +5,72 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:giffy.view"
              mc:Ignorable="d" 
-             d:DesignHeight="600" d:DesignWidth="800">
-    <Grid>
-        <TextBlock Text="{Binding Text}" Foreground="White"/>
+             xmlns:el="clr-namespace:giffy.view.elements"
+             xmlns:ws="https://schemas.elecho.dev/wpfsuite"
+             Name="discover"
+             d:DesignHeight="600" d:DesignWidth="725">
+    <Grid Margin="15,15,15,15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <StackPanel Orientation="Vertical">
+                <TextBlock Text="Поиск GIF"
+                           FontSize="32"
+                           Foreground="White"/>
+                <TextBlock Text="Если вы вдруг хотите найти вдохновение, то тут его вдоволь...&#10;(Для просмотра gif наведите на картинку)"
+                           FontSize="18"
+                           Foreground="#D9D9D9"
+                           Margin="0,25,0,0"/>
+                <el:v_searchGif Margin="0,15,0,0" searchText="{Binding searchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                <Border Height="1"
+                    Background="#D9D9D9"
+                    Margin="0,15,0,0"
+                    CornerRadius="1"/>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1"
+              Margin="0,30,0,0">
+            <ScrollViewer Style="{StaticResource scrollViewer_verticalHorizontal}">
+                <ItemsControl ItemsSource="{Binding gifs}"
+                              d:ItemsSource="{d:SampleData ItemCount=10}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <ws:MasonryPanel Flows="4"
+                                             FlowSpacing="10"
+                                             ItemSpacing="10"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Style="{StaticResource button_transparent}" 
+                                    Cursor="Hand"
+                                    Command="{Binding DataContext.openAddEditGifCommand,RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                                    CommandParameter="{Binding}">
+                                <el:v_discoverGif path="{Binding path}"
+                                              gifHeight="{Binding size.Y}"/>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Grid>
+        
+        <!-- добавить/изменить гифку-->
+        <Grid Grid.RowSpan="2"
+              Visibility="{Binding DataContext.addEditGifVisibility, ElementName=discover, Converter={StaticResource boolVisibilityConverter}}" 
+              d:Visibility="Collapsed">
+            <Grid Style="{StaticResource Grid_backgroundFade}"/>
+            <el:v_addEditGif Grid.RowSpan="2"
+                             Margin="50"
+                             DataContext="{Binding DataContext.addEditDataContext, ElementName=discover}"
+                             closeCommand="{Binding DataContext.closeAddEditGifCommand, ElementName=discover}"/>
+        </Grid>
+
+
     </Grid>
 </UserControl>

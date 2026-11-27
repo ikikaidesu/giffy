@@ -1,0 +1,48 @@
+﻿<UserControl x:Class="giffy.view.elements.v_discoverGif"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:giffy.view.elements"
+             xmlns:gif="http://wpfanimatedgif.codeplex.com"
+             x:Name="discoverGif"
+             mc:Ignorable="d">
+    <Border MouseEnter="Border_MouseEnter">
+        <Grid Background="#CBA6F7"
+              Height="{Binding gifHeight, ElementName=discoverGif}">
+            <!-- Статичное изображение -->
+            <Image Source="{Binding path, ElementName=discoverGif}"
+                   d:Source="/utilities/data/images/cat-yes-sir.gif"
+                   Stretch="Fill">
+                <Image.Style>
+                    <Style TargetType="Image">
+                        <Setter Property="Visibility" Value="Visible"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Border}}"
+                                     Value="True">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Image.Style>
+            </Image>
+
+            <!-- GIF -->
+            <Image gif:ImageBehavior.AnimatedSource="{Binding gifPath, ElementName=discoverGif}"
+                   Name="gif"
+                   Stretch="Fill">
+                <Image.Style>
+                    <Style TargetType="Image">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Border}}"
+                                     Value="True">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Image.Style>
+            </Image>
+        </Grid>
+    </Border>
+</UserControl>

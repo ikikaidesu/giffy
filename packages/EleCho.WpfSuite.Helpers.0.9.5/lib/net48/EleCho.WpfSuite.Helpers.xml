@@ -1,0 +1,617 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>EleCho.WpfSuite.Helpers</name>
+    </assembly>
+    <members>
+        <member name="T:EleCho.WpfSuite.Helpers.BindingProxy">
+            <summary>
+            Proxy for binding
+            </summary>
+            <remarks>
+            You can bind data to the Data of the BindingProxy and make the BindingProxy a static resource, <br/>
+            so that elements outside of the main visual tree can also bind to the corresponding data through the BindingProxy
+            </remarks>
+        </member>
+        <member name="P:EleCho.WpfSuite.Helpers.BindingProxy.Data">
+            <summary>
+            Data
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.BindingProxy.DataProperty">
+            <summary>
+            Dependency property of Data property
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.BindingProxy.CreateInstanceCore">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Helpers.Dpi">
+            <summary>
+            DPI
+            </summary>
+            <param name="X">Horizontal value</param>
+            <param name="Y">Vertical value</param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.Dpi.#ctor(System.Int32,System.Int32)">
+            <summary>
+            DPI
+            </summary>
+            <param name="X">Horizontal value</param>
+            <param name="Y">Vertical value</param>
+        </member>
+        <member name="P:EleCho.WpfSuite.Helpers.Dpi.X">
+            <summary>Horizontal value</summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Helpers.Dpi.Y">
+            <summary>Vertical value</summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Helpers.Dpi.FactorX">
+            <summary>
+            Horizontal factor to standard DPI
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Helpers.Dpi.FactorY">
+            <summary>
+            Vertical factor to standard DPI
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Helpers.Dpi.Standard">
+            <summary>
+            Standard DPI
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Helpers.Dpi.System">
+            <summary>
+            System DPI
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.Dpi.GetDpiFromVisual(System.Windows.Media.Visual)">
+            <summary>
+            Get <see cref="T:EleCho.WpfSuite.Helpers.Dpi"/> from <see cref="T:System.Windows.Media.Visual"/>
+            </summary>
+            <param name="visual"></param>
+            <returns></returns>
+        </member>
+        <member name="T:EleCho.WpfSuite.Helpers.TypeMatchDataTemplateSelector">
+            <summary>
+            DataTemplate selector based on the type of data
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Helpers.TypeMatchDataTemplateSelector.Templates">
+            <summary>
+            Matches for DataTemplate selection
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.TypeMatchDataTemplateSelector.SelectTemplate(System.Object,System.Windows.DependencyObject)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Helpers.WindowAccentState">
+            <summary>
+            Window accent state
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowAccentState.None">
+            <summary>
+            None
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowAccentState.Gradient">
+            <summary>
+            Gradient
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowAccentState.Transparent">
+            <summary>
+            Transparent
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowAccentState.BlurBehind">
+            <summary>
+            Blur behind
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowAccentState.AcrylicBlurBehind">
+            <summary>
+            Acrylic blur behind
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowAccentState.HostBackdrop">
+            <summary>
+            Host backdrop
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Helpers.WindowBackdrop">
+            <summary>
+            Window backdrop
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowBackdrop.Auto">
+            <summary>
+            Automatic
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowBackdrop.None">
+            <summary>
+            None
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowBackdrop.Mica">
+            <summary>
+            Mica
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowBackdrop.Acrylic">
+            <summary>
+            Acrylic
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowBackdrop.MicaAlt">
+            <summary>
+            Mica alternate
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Helpers.WindowCorner">
+            <summary>
+            Window corner
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowCorner.Default">
+            <summary>
+            Default
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowCorner.DoNotRound">
+            <summary>
+            Do not round
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowCorner.Round">
+            <summary>
+            Round
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowCorner.RoundSmall">
+            <summary>
+            Round small
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Helpers.WindowOption">
+            <summary>
+            Window options
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowOption.s_versionWindows11_22000">
+            <summary>
+            DWM 支持 Corner, BorderColor, CaptionColor, TextColor
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowOption.s_versionWindows11_22621">
+            <summary>
+            DWM 支持暗色模式与 Backdrop 属性
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Helpers.WindowOption.CanSetBackdrop">
+            <summary>
+            Check whether the current platform can set backdrop property
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Helpers.WindowOption.CanSetAccent">
+            <summary>
+            Check whether the current platform can set accent properties
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOption.GetBackdrop(System.Windows.DependencyObject)">
+            <summary>
+            Get value of Backdrop property
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOption.SetBackdrop(System.Windows.DependencyObject,EleCho.WpfSuite.Helpers.WindowBackdrop)">
+            <summary>
+            Set value of Backdrop property
+            </summary>
+            <param name="obj"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOption.GetCorner(System.Windows.DependencyObject)">
+            <summary>
+            Get value of Corner property
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOption.SetCorner(System.Windows.DependencyObject,EleCho.WpfSuite.Helpers.WindowCorner)">
+            <summary>
+            Set value of Corner property
+            </summary>
+            <param name="obj"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOption.GetCaptionColor(System.Windows.DependencyObject)">
+            <summary>
+            Get value of CaptionColor property
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOption.SetCaptionColor(System.Windows.DependencyObject,EleCho.WpfSuite.Helpers.WindowOptionColor)">
+            <summary>
+            Set value of CaptionColor property
+            </summary>
+            <param name="obj"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOption.GetTextColor(System.Windows.DependencyObject)">
+            <summary>
+            Get value of TextColor property
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOption.SetTextColor(System.Windows.DependencyObject,EleCho.WpfSuite.Helpers.WindowOptionColor)">
+            <summary>
+            Set value of TextColor property
+            </summary>
+            <param name="obj"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOption.GetBorderColor(System.Windows.DependencyObject)">
+            <summary>
+            Get value of BorderColor property
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOption.SetBorderColor(System.Windows.DependencyObject,EleCho.WpfSuite.Helpers.WindowOptionColor)">
+            <summary>
+            Set value of BorderColor property
+            </summary>
+            <param name="obj"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOption.GetIsDarkMode(System.Windows.DependencyObject)">
+            <summary>
+            Get value of IsDarkMode property
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOption.SetIsDarkMode(System.Windows.DependencyObject,System.Boolean)">
+            <summary>
+            Set value of IsDarkMode property
+            </summary>
+            <param name="obj"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOption.GetAccentState(System.Windows.DependencyObject)">
+            <summary>
+            Get value of AccentState property
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOption.SetAccentState(System.Windows.DependencyObject,EleCho.WpfSuite.Helpers.WindowAccentState)">
+            <summary>
+            Set value of AccentState property
+            </summary>
+            <param name="obj"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOption.GetAccentBorder(System.Windows.DependencyObject)">
+            <summary>
+            Get value of AccentBorder property
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOption.SetAccentBorder(System.Windows.DependencyObject,System.Boolean)">
+            <summary>
+            Set value of AccentBorder property
+            </summary>
+            <param name="obj"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOption.GetAccentGradientColor(System.Windows.DependencyObject)">
+            <summary>
+            Get value of AccentGradientColor property
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOption.SetAccentGradientColor(System.Windows.DependencyObject,System.Windows.Media.Color)">
+            <summary>
+            Set value of AccentGradientColor property
+            </summary>
+            <param name="obj"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOption.GetIsCaptionVisible(System.Windows.DependencyObject)">
+            <summary>
+            Get value of IsCaptionVisible property
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOption.SetIsCaptionVisible(System.Windows.DependencyObject,System.Boolean)">
+            <summary>
+            Set value of IsCaptionVisible property
+            </summary>
+            <param name="obj"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOption.GetIsCaptionMenuVisible(System.Windows.DependencyObject)">
+            <summary>
+            Get value of IsCaptionMenuVisible property
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOption.SetIsCaptionMenuVisible(System.Windows.DependencyObject,System.Boolean)">
+            <summary>
+            Set value of IsCaptionMenuVisible property
+            </summary>
+            <param name="obj"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOption.GetIsMaximumButton(System.Windows.DependencyObject)">
+            <summary>
+            Get value of IsMaximumButton property
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOption.SetIsMaximumButton(System.Windows.DependencyObject,System.Boolean)">
+            <summary>
+            Set value of IsMaximumButton property
+            </summary>
+            <param name="obj"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOption.GetIsMinimumButton(System.Windows.DependencyObject)">
+            <summary>
+            Get value of IsMinimumButton property
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOption.SetIsMinimumButton(System.Windows.DependencyObject,System.Boolean)">
+            <summary>
+            Set value of IsMinimumButton property
+            </summary>
+            <param name="obj"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOption.GetIsCloseButton(System.Windows.DependencyObject)">
+            <summary>
+            Get value of IsCloseButton property
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOption.SetIsCloseButton(System.Windows.DependencyObject,System.Boolean)">
+            <summary>
+            Set value of IsCloseButton property
+            </summary>
+            <param name="obj"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOption.GetIsCaption(System.Windows.DependencyObject)">
+            <summary>
+            Get value of IsCaption property
+            </summary>
+            <param name="obj"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOption.SetIsCaption(System.Windows.DependencyObject,System.Boolean)">
+            <summary>
+            Set value of IsCaption property
+            </summary>
+            <param name="obj"></param>
+            <param name="value"></param>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowOption.BackdropProperty">
+            <summary>
+            The DependencyProperty of Backdrop property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowOption.CornerProperty">
+            <summary>
+            The DependencyProperty of Corner property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowOption.CaptionColorProperty">
+            <summary>
+            The DependencyProperty of CaptionColor property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowOption.TextColorProperty">
+            <summary>
+            The DependencyProperty of TextColor property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowOption.BorderColorProperty">
+            <summary>
+            The DependencyProperty of BorderColor property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowOption.IsDarkModeProperty">
+            <summary>
+            The DependencyProperty of IsDarkMode property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowOption.AccentStateProperty">
+            <summary>
+            The DependencyProperty of AccentState property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowOption.AccentBorderProperty">
+            <summary>
+            The DependencyProperty of AccentBorder property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowOption.AccentGradientColorProperty">
+            <summary>
+            The DependencyProperty of AccentGradientColor property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowOption.IsCaptionVisibleProperty">
+            <summary>
+            The DependencyProperty of IsCaptionVisible property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowOption.IsCaptionMenuVisibleProperty">
+            <summary>
+            The DependencyProperty of IsCaptionMenuVisible property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowOption.IsMaximumButtonProperty">
+            <summary>
+            The DependencyProperty of IsMaximumButton property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowOption.IsMinimumButtonProperty">
+            <summary>
+            The DependencyProperty of IsMinimumButton property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowOption.IsCloseButtonProperty">
+            <summary>
+            The DependencyProperty of IsCloseButton property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowOption.IsCaptionProperty">
+            <summary>
+            The DependencyProperty of IsCaption property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowOption.NativeDefinition.WindowCompositionAttributeData.Attribute">
+            <summary>
+            A flag describing which value to get or set, specified as a value of the <see cref="T:EleCho.WpfSuite.Helpers.WindowOption.NativeDefinition.WindowCompositionAttribute"/> enumeration. 
+            This parameter specifies which attribute to get or set, and the pvData member points to an object containing the attribute value.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowOption.NativeDefinition.WindowCompositionAttributeData.DataPointer">
+            <summary>
+            When used with the GetWindowCompositionAttribute function, this member contains a pointer to a variable that will hold the value of the requested attribute when the function returns. <br/>
+            When used with the SetWindowCompositionAttribute function, it points an object containing the attribute value to set. <br/>
+            The type of the value set depends on the value of the Attrib member.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Helpers.WindowOption.NativeDefinition.WindowCompositionAttributeData.DataSize">
+            <summary>
+            The size of the object pointed to by the pvData member, in bytes.
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Helpers.WindowOptionColor">
+            <summary>
+            Color for WindowOption
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Helpers.WindowOptionColor.Value">
+            <summary>
+            Integer value
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Helpers.WindowOptionColor.R">
+            <summary>
+            Red channel value
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Helpers.WindowOptionColor.G">
+            <summary>
+            Green channel value
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Helpers.WindowOptionColor.B">
+            <summary>
+            Blue channel value
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Helpers.WindowOptionColor.Extra">
+            <summary>
+            Extra byte
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOptionColor.#ctor">
+            <summary>
+            Create an empty window option color
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOptionColor.#ctor(System.Byte,System.Byte,System.Byte)">
+            <summary>
+            Create a window option color with specified channel values
+            </summary>
+            <param name="r">Red channel value</param>
+            <param name="g">Green channel value</param>
+            <param name="b">Blue channel value</param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOptionColor.#ctor(System.Byte,System.Byte,System.Byte,System.Byte)">
+            <summary>
+            Create a window option color with specified channel values and extra byte
+            </summary>
+            <param name="r">Red channel value</param>
+            <param name="g">Green channel value</param>
+            <param name="b">Blue channel value</param>
+            <param name="extra">Extra byte</param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOptionColor.#ctor(System.Int32)">
+            <summary>
+            Create a window option color with specified value
+            </summary>
+            <param name="value"></param>
+        </member>
+        <member name="P:EleCho.WpfSuite.Helpers.WindowOptionColor.Default">
+            <summary>
+            Default color
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Helpers.WindowOptionColor.None">
+            <summary>
+            No color
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOptionColor.op_Implicit(EleCho.WpfSuite.Helpers.WindowOptionColor)~System.Windows.Media.Color">
+            <summary>
+            Convert window option color to color
+            </summary>
+            <param name="color"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOptionColor.op_Implicit(System.Windows.Media.Color)~EleCho.WpfSuite.Helpers.WindowOptionColor">
+            <summary>
+            Convert color to window option color
+            </summary>
+            <param name="color"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOptionColor.op_Equality(EleCho.WpfSuite.Helpers.WindowOptionColor,EleCho.WpfSuite.Helpers.WindowOptionColor)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOptionColor.op_Inequality(EleCho.WpfSuite.Helpers.WindowOptionColor,EleCho.WpfSuite.Helpers.WindowOptionColor)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOptionColor.Equals(System.Object)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOptionColor.Equals(EleCho.WpfSuite.Helpers.WindowOptionColor)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOptionColor.GetHashCode">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOptionColor.ToString">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Helpers.WindowOptionColorConverter">
+            <summary>
+            <see cref="T:EleCho.WpfSuite.Helpers.WindowOptionColor"/> converter
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOptionColorConverter.CanConvertFrom(System.ComponentModel.ITypeDescriptorContext,System.Type)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Helpers.WindowOptionColorConverter.ConvertFrom(System.ComponentModel.ITypeDescriptorContext,System.Globalization.CultureInfo,System.Object)">
+            <inheritdoc/>
+        </member>
+    </members>
+</doc>

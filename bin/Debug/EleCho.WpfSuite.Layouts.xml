@@ -1,0 +1,596 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>EleCho.WpfSuite.Layouts</name>
+    </assembly>
+    <members>
+        <member name="T:EleCho.WpfSuite.ValidationUtils">
+            <summary>
+            Validation Utilities
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValidationUtils.IsNotDoubleInfinity(System.Object)">
+            <summary>
+            Value is not double infinity
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValidationUtils.IsInRangeOfPosDoubleIncludeZero(System.Object)">
+            <summary>
+            Value is in range of positive double number include zero
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.ValidationUtils.IsInRangeOfPosInt(System.Object)">
+            <summary>
+            Value is in range of positive integer
+            </summary>
+            <param name="value"></param>
+            <returns></returns>
+        </member>
+        <member name="T:EleCho.WpfSuite.Layouts.BoxPanel">
+            <summary>
+            Box. <br/>
+            Each member takes up the entire container's space
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.BoxPanel.MeasureOverride(System.Windows.Size)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.BoxPanel.ArrangeOverride(System.Windows.Size)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Layouts.Grid">
+            <inheritdoc/>
+        </member>
+        <member name="P:EleCho.WpfSuite.Layouts.Grid.ColumnDefinitions">
+            <inheritdoc/>
+        </member>
+        <member name="P:EleCho.WpfSuite.Layouts.Grid.RowDefinitions">
+            <inheritdoc/>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.Grid.ColumnDefinitionsProperty">
+            <summary>
+            DependencyProperty of <see cref="P:EleCho.WpfSuite.Layouts.Grid.ColumnDefinitions"/>
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.Grid.RowDefinitionsProperty">
+            <summary>
+            DependencyProperty of <see cref="P:EleCho.WpfSuite.Layouts.Grid.RowDefinitions"/>
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Layouts.MasonryPanel">
+            <summary>
+            Masonry layout panel
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Layouts.MasonryPanel.Orientation">
+            <summary>
+            Layout orientation
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Layouts.MasonryPanel.Flows">
+            <summary>
+            Flow count
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Layouts.MasonryPanel.FlowSpacing">
+            <summary>
+            Spacing between flows
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Layouts.MasonryPanel.ItemSpacing">
+            <summary>
+            Spacing between items in a flow
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.MasonryPanel.Layout(System.Windows.Size,System.Boolean)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.MasonryPanel.MeasureOverride(System.Windows.Size)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.MasonryPanel.ArrangeOverride(System.Windows.Size)">
+            <inheritdoc/>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.MasonryPanel.OrientationProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Layouts.MasonryPanel.Orientation"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.MasonryPanel.FlowsProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Layouts.MasonryPanel.Flows"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.MasonryPanel.FlowSpacingProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Layouts.MasonryPanel.FlowSpacing"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.MasonryPanel.ItemSpacingProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Layouts.MasonryPanel.ItemSpacing"/> property
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Layouts.RelativePanel">
+            <summary>
+            Defines an area within which you can position and align child objects in relation to each other or the parent panel.
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.RelativePanel.AlignLeftWithPanelProperty">
+            <summary>
+            Identifies the AlignLeftWithPanel attached property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.RelativePanel.AlignTopWithPanelProperty">
+            <summary>
+            Identifies the AlignTopWithPanel attached property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.RelativePanel.AlignRightWithPanelProperty">
+            <summary>
+            Identifies the AlignRightWithPanel attached property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.RelativePanel.AlignBottomWithPanelProperty">
+            <summary>
+            Identifies the AlignBottomWithPanel attached property
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.SetAlignLeftWithPanel(System.Windows.DependencyObject,System.Boolean)">
+            <summary>
+            Set value of AlignLeftWithPanel attached property
+            </summary>
+            <param name="element"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.GetAlignLeftWithPanel(System.Windows.DependencyObject)">
+            <summary>
+            Get value of AlignLeftWithPanel attached property
+            </summary>
+            <param name="element"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.SetAlignTopWithPanel(System.Windows.DependencyObject,System.Boolean)">
+            <summary>
+            Set value of AlignTopWithPanel attached property
+            </summary>
+            <param name="element"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.GetAlignTopWithPanel(System.Windows.DependencyObject)">
+            <summary>
+            Get value of AlignTopWithPanel attached property
+            </summary>
+            <param name="element"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.SetAlignRightWithPanel(System.Windows.DependencyObject,System.Boolean)">
+            <summary>
+            Set value of AlignRightWithPanel attached property
+            </summary>
+            <param name="element"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.GetAlignRightWithPanel(System.Windows.DependencyObject)">
+            <summary>
+            Get value of AlignRightWithPanel attached property
+            </summary>
+            <param name="element"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.SetAlignBottomWithPanel(System.Windows.DependencyObject,System.Boolean)">
+            <summary>
+            Set value of AlignBottomWithPanel attached property
+            </summary>
+            <param name="element"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.GetAlignBottomWithPanel(System.Windows.DependencyObject)">
+            <summary>
+            Get value of AlignBottomWithPanel attached property
+            </summary>
+            <param name="element"></param>
+            <returns></returns>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.RelativePanel.AlignLeftWithProperty">
+            <summary>
+            Identifies the AlignLeftWith attached property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.RelativePanel.AlignTopWithProperty">
+            <summary>
+            Identifies the AlignTopWith attached property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.RelativePanel.AlignRightWithProperty">
+            <summary>
+            Identifies the AlignRightWith attached property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.RelativePanel.AlignBottomWithProperty">
+            <summary>
+            Identifies the AlignBottomWith attached property
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.SetAlignLeftWith(System.Windows.DependencyObject,System.Windows.UIElement)">
+            <summary>
+            Set value of AlignLeftWith attached property
+            </summary>
+            <param name="element"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.GetAlignLeftWith(System.Windows.DependencyObject)">
+            <summary>
+            Get value of AlignLeftWith attached property
+            </summary>
+            <param name="element"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.SetAlignTopWith(System.Windows.DependencyObject,System.Windows.UIElement)">
+            <summary>
+            Set value of AlignTopWith attached property
+            </summary>
+            <param name="element"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.GetAlignTopWith(System.Windows.DependencyObject)">
+            <summary>
+            Get value of AlignTopWith attached property
+            </summary>
+            <param name="element"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.SetAlignRightWith(System.Windows.DependencyObject,System.Windows.UIElement)">
+            <summary>
+            Set value of AlignRightWith attached property
+            </summary>
+            <param name="element"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.GetAlignRightWith(System.Windows.DependencyObject)">
+            <summary>
+            Get value of AlignRightWith attached property
+            </summary>
+            <param name="element"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.SetAlignBottomWith(System.Windows.DependencyObject,System.Windows.UIElement)">
+            <summary>
+            Set value of AlignBottomWith attached property
+            </summary>
+            <param name="element"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.GetAlignBottomWith(System.Windows.DependencyObject)">
+            <summary>
+            Get value of AlignBottomWith attached property
+            </summary>
+            <param name="element"></param>
+            <returns></returns>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.RelativePanel.LeftOfProperty">
+            <summary>
+            Identifies the LeftOf attached property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.RelativePanel.AboveProperty">
+            <summary>
+            Identifies the Above attached property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.RelativePanel.RightOfProperty">
+            <summary>
+            Identifies the RightOf attached property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.RelativePanel.BelowProperty">
+            <summary>
+            Identifies the Below attached property
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.SetLeftOf(System.Windows.DependencyObject,System.Windows.UIElement)">
+            <summary>
+            Set value of LeftOf attached property
+            </summary>
+            <param name="element"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.GetLeftOf(System.Windows.DependencyObject)">
+            <summary>
+            Get value of LeftOf attached property
+            </summary>
+            <param name="element"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.SetAbove(System.Windows.DependencyObject,System.Windows.UIElement)">
+            <summary>
+            Set value of Above attached property
+            </summary>
+            <param name="element"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.GetAbove(System.Windows.DependencyObject)">
+            <summary>
+            Get value of Above attached property
+            </summary>
+            <param name="element"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.SetRightOf(System.Windows.DependencyObject,System.Windows.UIElement)">
+            <summary>
+            Set value of RightOf attached property
+            </summary>
+            <param name="element"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.GetRightOf(System.Windows.DependencyObject)">
+            <summary>
+            Get value of RightOf attached property
+            </summary>
+            <param name="element"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.SetBelow(System.Windows.DependencyObject,System.Windows.UIElement)">
+            <summary>
+            Set value of Below attached property
+            </summary>
+            <param name="element"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.GetBelow(System.Windows.DependencyObject)">
+            <summary>
+            Get value of Below attached property
+            </summary>
+            <param name="element"></param>
+            <returns></returns>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.RelativePanel.AlignHorizontalCenterWithPanelProperty">
+            <summary>
+            Identifies the AlignHorizontalCenterWithPanel attached property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.RelativePanel.AlignVerticalCenterWithPanelProperty">
+            <summary>
+            Identifies the AlignVerticalCenterWithPanel attached property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.RelativePanel.AlignHorizontalCenterWithProperty">
+            <summary>
+            Identifies the AlignHorizontalCenterWith attached property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.RelativePanel.AlignVerticalCenterWithProperty">
+            <summary>
+            Identifies the AlignVerticalCenterWith attached property
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.SetAlignHorizontalCenterWithPanel(System.Windows.DependencyObject,System.Boolean)">
+            <summary>
+            Set value of AlignHorizontalCenterWithPanel attached property
+            </summary>
+            <param name="element"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.GetAlignHorizontalCenterWithPanel(System.Windows.DependencyObject)">
+            <summary>
+            Get value of AlignHorizontalCenterWithPanel attached property
+            </summary>
+            <param name="element"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.SetAlignVerticalCenterWithPanel(System.Windows.DependencyObject,System.Boolean)">
+            <summary>
+            Set value of AlignVerticalCenterWithPanel attached property
+            </summary>
+            <param name="element"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.GetAlignVerticalCenterWithPanel(System.Windows.DependencyObject)">
+            <summary>
+            Get value of AlignVerticalCenterWithPanel attached property
+            </summary>
+            <param name="element"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.SetAlignHorizontalCenterWith(System.Windows.DependencyObject,System.Windows.UIElement)">
+            <summary>
+            Set value of AlignHorizontalCenterWith attached property
+            </summary>
+            <param name="element"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.GetAlignHorizontalCenterWith(System.Windows.DependencyObject)">
+            <summary>
+            Get value of AlignHorizontalCenterWith attached property
+            </summary>
+            <param name="element"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.SetAlignVerticalCenterWith(System.Windows.DependencyObject,System.Windows.UIElement)">
+            <summary>
+            Set value of AlignVerticalCenterWith attached property
+            </summary>
+            <param name="element"></param>
+            <param name="value"></param>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.GetAlignVerticalCenterWith(System.Windows.DependencyObject)">
+            <summary>
+            Get value of AlignVerticalCenterWith attached property
+            </summary>
+            <param name="element"></param>
+            <returns></returns>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.MeasureOverride(System.Windows.Size)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.RelativePanel.ArrangeOverride(System.Windows.Size)">
+            <inheritdoc/>
+        </member>
+        <member name="T:EleCho.WpfSuite.Layouts.StackPanel">
+            <summary>
+            Arranges child elements into a single line that can be oriented horizontally or vertically.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Layouts.StackPanel.Orientation">
+            <summary>
+            Layout orientation
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Layouts.StackPanel.Spacing">
+            <summary>
+            Spacing between children
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.StackPanel.MeasureOverride(System.Windows.Size)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.StackPanel.ArrangeOverride(System.Windows.Size)">
+            <inheritdoc/>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.StackPanel.OrientationProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Layouts.StackPanel.Orientation"/> property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.StackPanel.SpacingProperty">
+            <summary>
+            The DependencyProperty of <see cref="P:EleCho.WpfSuite.Layouts.StackPanel.Spacing"/> property
+            </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Layouts.UniformGrid">
+            <summary>
+            Provides a way to arrange content in a grid where all the cells in the grid have the same size.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Layouts.UniformGrid.Columns">
+            <summary>
+            The number of columns that are in the grid.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Layouts.UniformGrid.Rows">
+            <summary>
+            The number of rows that are in the grid.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Layouts.UniformGrid.FirstColumn">
+            <summary>
+            The number of leading blank cells in the first row of the grid.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Layouts.UniformGrid.HorizontalSpacing">
+            <summary>
+            Horizontal spacing between items
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Layouts.UniformGrid.VerticalSpacing">
+            <summary>
+            Vertical spacing between items
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.UniformGrid.ColumnsProperty">
+            <summary>
+            DependencyProperty of <see cref="P:EleCho.WpfSuite.Layouts.UniformGrid.Columns"/> Property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.UniformGrid.RowsProperty">
+            <summary>
+            DependencyProperty of <see cref="P:EleCho.WpfSuite.Layouts.UniformGrid.Rows"/> Property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.UniformGrid.FirstColumnProperty">
+            <summary>
+            DependencyProperty of <see cref="P:EleCho.WpfSuite.Layouts.UniformGrid.FirstColumn"/> Property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.UniformGrid.HorizontalSpacingProperty">
+            <summary>
+            DependencyProperty of <see cref="P:EleCho.WpfSuite.Layouts.UniformGrid.HorizontalSpacing"/> Property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.UniformGrid.VerticalSpacingProperty">
+            <summary>
+            DependencyProperty of <see cref="P:EleCho.WpfSuite.Layouts.UniformGrid.VerticalSpacing"/> Property
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.UniformGrid.MeasureOverride(System.Windows.Size)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.UniformGrid.ArrangeOverride(System.Windows.Size)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.UniformGrid.UpdateComputedValues">
+             <summary>
+             If either Rows or Columns are set to 0, then dynamically compute these
+             values based on the actual number of non-collapsed children.
+            
+             In the case when both Rows and Columns are set to 0, then make Rows 
+             and Columns be equal, thus laying out in a square grid.
+             </summary>
+        </member>
+        <member name="T:EleCho.WpfSuite.Layouts.WrapPanel">
+            <summary>
+            Enhanced WrapPanel
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Layouts.WrapPanel.Orientation">
+            <summary>
+            Layout orientation
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Layouts.WrapPanel.ItemWidth">
+            <summary>
+            Item width. double.NaN for auto width.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Layouts.WrapPanel.ItemHeight">
+            <summary>
+            Item height. double.NaN for auto height.
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Layouts.WrapPanel.VerticalSpacing">
+            <summary>
+            Vertical spacing between items
+            </summary>
+        </member>
+        <member name="P:EleCho.WpfSuite.Layouts.WrapPanel.HorizontalSpacing">
+            <summary>
+            Horizontal spacing between items
+            </summary>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.WrapPanel.MeasureOverride(System.Windows.Size)">
+            <inheritdoc/>
+        </member>
+        <member name="M:EleCho.WpfSuite.Layouts.WrapPanel.ArrangeOverride(System.Windows.Size)">
+            <inheritdoc/>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.WrapPanel.OrientationProperty">
+            <summary>
+            Dependency property of Orientation property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.WrapPanel.ItemHeightProperty">
+            <summary>
+            Dependency property of ItemHeight property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.WrapPanel.ItemWidthProperty">
+            <summary>
+            Dependency property of ItemWidth property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.WrapPanel.VerticalSpacingProperty">
+            <summary>
+            Dependency property of VerticalSpacing property
+            </summary>
+        </member>
+        <member name="F:EleCho.WpfSuite.Layouts.WrapPanel.HorizontalSpacingProperty">
+            <summary>
+            Dependency property of HorizontalSpacing property
+            </summary>
+        </member>
+    </members>
+</doc>
