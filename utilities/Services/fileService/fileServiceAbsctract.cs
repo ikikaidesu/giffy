@@ -31,7 +31,10 @@ namespace giffy.utilities.Services.fileService
 
         public void createFile(string path)
         {
-            FileStream fs = File.Create(path);
+            using (FileStream fs = File.Create(path))
+            {
+
+            }
         }
 
         public string moveFile(string filePath, string newDirectoryPath)
@@ -66,6 +69,15 @@ namespace giffy.utilities.Services.fileService
             }
 
             return result;
+        }
+
+        public string readAllFileText(string path)
+        {
+            return File.ReadAllText(path);
+        }
+        public void writeFileText(string path, string text)
+        {
+            File.WriteAllText(path, text);
         }
     }
 }

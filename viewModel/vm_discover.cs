@@ -119,7 +119,7 @@ namespace giffy.viewModel
         {
             if (string.IsNullOrEmpty(searchText) == true)
             {
-                _searchTokenSource?.Cancel();
+                releaseSearchToken();
 
                 gifs.Clear();
                 foreach (var i in trendingGifs)
@@ -133,9 +133,15 @@ namespace giffy.viewModel
             }
         }
 
-        private async void debounceSearch()
+        private void releaseSearchToken()
         {
             _searchTokenSource?.Cancel();
+            _searchTokenSource?.Dispose();
+        }
+
+        private async void debounceSearch()
+        {
+            releaseSearchToken();
             _searchTokenSource = new CancellationTokenSource();
             CancellationToken token = _searchTokenSource.Token;
 

@@ -22,4 +22,36 @@
             </Setter.Value>
         </Setter>
     </Style>
+
+    <Style TargetType="ToggleButton" x:Key="toggleButton_switchButton">
+        <Setter Property="Width" Value="55"/>
+        <Setter Property="Height" Value="29"/>
+        <Setter Property="Background" Value="#252538"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="switchBackground"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="15">
+                        <Grid>
+                            <Ellipse x:Name="switchThumb"
+                                     Width="23"
+                                     Height="23"
+                                     Fill="#CBA6F7"
+                                     HorizontalAlignment="Left"
+                                     Margin="2"/>
+                        </Grid>
+                    </Border>
+
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter Property="HorizontalAlignment" Value="Right" TargetName="switchThumb"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                    
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
 </ResourceDictionary>

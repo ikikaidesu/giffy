@@ -41,8 +41,8 @@
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
                             <ws:MasonryPanel Flows="4"
-                                             FlowSpacing="10"
-                                             ItemSpacing="10"/>
+                                             FlowSpacing="20"
+                                             ItemSpacing="20"/>
                         </ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>

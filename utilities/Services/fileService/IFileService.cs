@@ -14,5 +14,7 @@ namespace giffy.utilities.Services.fileService
         void createFile(string path);
         Task<string> createFile(Stream file, string filePath, string name);
         string moveFile(string filePath, string newPath);
+        string readAllFileText(string path);
+        void writeFileText(string path, string text);
     }
 }

@@ -12,6 +12,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using giffy.utilities.Services.apiService;
+using giffy.utilities.Services.ymlService;
 
 namespace giffy
 {
@@ -35,6 +36,9 @@ namespace giffy
             // сервис текстовых файлов
             txtService txtService = new txtService(dirService, fileService);
             txtService.createIfNotExist();
+            // сервис yaml файлов
+            ymlService yamlService = new ymlService(dirService, fileService);
+            yamlService.createIfNotExist();
             // сервис бд
             localDbService dbService = new localDbService(dirService, fileService);
             dbService.createDbIfNotExist();
@@ -43,7 +47,7 @@ namespace giffy
 
 
             // сервис локатор
-            serviceLocator serviceLocator = new serviceLocator(dirService, fileService, txtService, dbService, apiService);
+            serviceLocator serviceLocator = new serviceLocator(dirService, fileService, txtService, yamlService, dbService, apiService);
             // апи сама себе ключ получает
             apiService.getApiKey();
 

@@ -121,6 +121,9 @@
     <Reference Include="WpfAnimatedGif, Version=2.0.0.0, Culture=neutral, PublicKeyToken=9e7cd3b544a090dc, processorArchitecture=MSIL">
       <HintPath>packages\WpfAnimatedGif.2.0.2\lib\net40\WpfAnimatedGif.dll</HintPath>
     </Reference>
+    <Reference Include="YamlDotNet, Version=18.0.0.0, Culture=neutral, PublicKeyToken=ec19458f3c15af5e, processorArchitecture=MSIL">
+      <HintPath>packages\YamlDotNet.18.1.0\lib\net47\YamlDotNet.dll</HintPath>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml">
@@ -130,6 +133,7 @@
     <Compile Include="models\m_addEditGif.cs" />
     <Compile Include="models\m_discover.cs" />
     <Compile Include="models\m_gifs.cs" />
+    <Compile Include="models\m_settings.cs" />
     <Compile Include="utilities\converters\cnvtr_boolVisibilityConverter.cs" />
     <Compile Include="utilities\converters\cnvtr_enumPagesToBoolConverter.cs" />
     <Compile Include="utilities\data\enums\enum_sizeDirection.cs" />
@@ -138,6 +142,7 @@
     <Compile Include="utilities\entities\e_downloadedFile.cs" />
     <Compile Include="utilities\entities\e_gif.cs" />
     <Compile Include="utilities\entities\e_IDbEntity.cs" />
+    <Compile Include="utilities\entities\e_settings.cs" />
     <Compile Include="utilities\entities\e_sizeButton.cs" />
     <Compile Include="utilities\enums\e_pages.cs" />
     <Compile Include="utilities\mainViewModel.cs" />
@@ -161,6 +166,9 @@
     <Compile Include="utilities\Services\txtService\ITxtService.cs" />
     <Compile Include="utilities\Services\txtService\txtService.cs" />
     <Compile Include="utilities\Services\txtService\txtServiceAbstract.cs" />
+    <Compile Include="utilities\Services\ymlService\IYmlService.cs" />
+    <Compile Include="utilities\Services\ymlService\ymlService.cs" />
+    <Compile Include="utilities\Services\ymlService\ymlServiceAbstract.cs" />
     <Compile Include="utilities\u_ViewElelementHelper.cs" />
     <Compile Include="viewModel\vm_addEditGif.cs" />
     <Compile Include="viewModel\vm_discover.cs" />
@@ -251,6 +259,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="utilities\styles\s_repeatButton.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="utilities\styles\s_scrollBar.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -259,11 +271,19 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="utilities\styles\s_slider.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="utilities\styles\s_textblock.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="utilities\styles\s_textbox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="utilities\styles\s_thumb.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

@@ -22,4 +22,9 @@
         <Setter Property="FontSize" Value="24"/>
     </Style>
 
+    <Style TargetType="TextBlock" x:Key="TextBlock_settingsParameter">
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontSize" Value="20"/>
+    </Style>
+
 </ResourceDictionary>

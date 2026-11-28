@@ -5,8 +5,51 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:giffy.view"
              mc:Ignorable="d" 
-             d:DesignHeight="600" d:DesignWidth="800">
-    <Grid>
-        <TextBlock Text="{Binding Text}" Foreground="White"/>
+             d:DesignHeight="600" d:DesignWidth="725">
+    <Grid Margin="15">
+        <StackPanel Orientation="Vertical">
+            <TextBlock Text="Настройки" 
+                   Foreground="White"
+                   FontSize="32"
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Top"/>
+            <Grid Margin="0,25,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Громкость"
+                           Grid.Row="0"
+                           Grid.Column="0"
+                           Style="{StaticResource TextBlock_settingsParameter}"
+                           Margin="0,0,0,25"/>
+                
+                <TextBlock Text="Включать при запуске системы?"
+                           Grid.Row="1"
+                           Grid.Column="0"
+                           Style="{StaticResource TextBlock_settingsParameter}"/>
+
+                <Slider Grid.Row="0" 
+                        Grid.Column="1" 
+                        Margin="15,0,0,0"
+                        VerticalAlignment="Top"
+                        HorizontalAlignment="Left"
+                        Style="{StaticResource slider_default}"
+                        Value="{Binding volume, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                <ToggleButton Grid.Row="1" 
+                              Grid.Column="1"
+                              HorizontalAlignment="Left"
+                              Margin="15,0,0,0"
+                              Style="{StaticResource toggleButton_switchButton}"
+                              IsChecked="{Binding isStartWithSystem, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+            </Grid>
+        </StackPanel>
     </Grid>
 </UserControl>

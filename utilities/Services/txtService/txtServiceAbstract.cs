@@ -32,7 +32,6 @@ namespace giffy.utilities.Services.txtService
         }
         public void createFile()
         {
-            string projectDir = dirService.getProjectDirectory();
             fileService.createFile(fulllPathFile);
         }
         public void createIfNotExist()
