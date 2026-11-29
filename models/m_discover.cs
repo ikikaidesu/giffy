@@ -11,6 +11,7 @@ namespace giffy.models
     public class m_discover
     {
         private List<e_gif> gifs;
+        private List<string> usedBinds;
 
         public m_discover()
         {
@@ -20,11 +21,14 @@ namespace giffy.models
         public async Task initializeData()
         {
             gifs = new List<e_gif>();
+            usedBinds =new List<string>();
 
             gifs = await getPopularGifs();
+            usedBinds = fillUsedBinds();
         }
 
         public List<e_gif> getGifs() => gifs;
+        public List<string> getUsedBinds() => usedBinds;
 
 
         public async Task<List<e_gif>> getPopularGifs()
@@ -47,6 +51,7 @@ namespace giffy.models
         
         public void addGif(e_gif newGif)
         {
+            usedBinds.Add(newGif.bind);
             addGifAsync(newGif);
         }
 
@@ -71,6 +76,12 @@ namespace giffy.models
                 string downloadedGifPath = await serviceLocator.instance.fileService.createFile(gifFileHttp.stream, gifsDir, gifName);
                 newGif.path = downloadedGifPath;
             }    
+        }
+
+        private List<string> fillUsedBinds()
+        {
+            List<string> binds = serviceLocator.instance.dbService.dataService.gifService.GetAllData().Select(ch => (e_gif)ch).Select(ch => ch.bind).ToList();
+            return binds;
         }
     }
 }

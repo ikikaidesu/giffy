@@ -16,5 +16,6 @@ namespace giffy.utilities.Services.fileService
         string moveFile(string filePath, string newPath);
         string readAllFileText(string path);
         void writeFileText(string path, string text);
+        void deleteFile(string path);
     }
 }

@@ -107,3 +107,4 @@ E:\бебра 2\giffy\obj\Debug\utilities\styles\s_slider.baml
 E:\бебра 2\giffy\obj\Debug\utilities\styles\s_thumb.baml
 E:\бебра 2\giffy\bin\Debug\YamlDotNet.dll
 E:\бебра 2\giffy\bin\Debug\YamlDotNet.xml
+E:\бебра 2\giffy\obj\Debug\utilities\styles\s_listViewItem.baml

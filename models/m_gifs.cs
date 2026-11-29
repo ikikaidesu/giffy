@@ -60,9 +60,10 @@ namespace giffy.models
             serviceLocator.instance.dbService.dataService.gifService.UpdateData(gif);
         }
 
-        public void deleteGif(int id)
+        public void deleteGif(e_gif gif)
         {
-            serviceLocator.instance.dbService.dataService.gifService.DeleteDataById(id);
+            serviceLocator.instance.dbService.dataService.gifService.DeleteDataById(gif.id);
+            serviceLocator.instance.fileService.deleteFile(gif.path);
         }
     }
 }

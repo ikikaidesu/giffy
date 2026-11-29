@@ -76,12 +76,16 @@
                   d:ItemsSource="{d:SampleData ItemCount=3}">
 
             <ListView.Template>
-                <ControlTemplate>
-                    <ScrollViewer Style="{StaticResource scrollViewer_vertical}">
-                            <ItemsPresenter/>
-                        </ScrollViewer>
+                <ControlTemplate TargetType="ListView">
+                    <ScrollViewer Name="itemBorder" Style="{StaticResource scrollViewer_vertical}">
+                        <ItemsPresenter/>
+                    </ScrollViewer>
                 </ControlTemplate>
             </ListView.Template>
+            
+            <ListView.ItemContainerStyle>
+                <StaticResource ResourceKey="listViewItem_default"/>
+            </ListView.ItemContainerStyle>
             
             <ListView.ItemsPanel>
                 <ItemsPanelTemplate>

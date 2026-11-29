@@ -143,7 +143,9 @@ namespace giffy.viewModel
                 gifInteractWith = null;
             }
 
-            addEditDataContext.updateData(gifInteractWith);
+            string[] usedBinds = gifs.Select(ch => ch.bind).ToArray();
+
+            addEditDataContext.updateData(gifInteractWith, usedBinds);
 
             addEditGifVisibility = true;
         }
@@ -180,7 +182,7 @@ namespace giffy.viewModel
         {
             if (gifInteractWith != null)
             {
-                model.deleteGif(gifInteractWith.id);
+                model.deleteGif(gifInteractWith);
 
                 gifs.Remove(gifInteractWith);
                 gifInteractWith = null;

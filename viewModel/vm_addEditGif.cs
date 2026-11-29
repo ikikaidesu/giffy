@@ -65,6 +65,8 @@ namespace giffy.viewModel
             }
         }
 
+        private string[] usedBinds;
+
         public enum_sizeDirection widthDirection { get; set; } = enum_sizeDirection.width;
         public enum_sizeDirection heightDirection { get; set; } = enum_sizeDirection.height;
 
@@ -81,6 +83,7 @@ namespace giffy.viewModel
 
         private string errorTextPath = "Выберите файл для отображения!";
         private string errorTextBind = "Выберите кнопку-бинд для запуска отображения!";
+        private string errorTextExistedBind = "У вас уже есть файл с такой клавишой для привязки!";
         private string errorTextName = "Выберите название для вашего файла!";
         private string errorTextNameSymbols = "Используйте в названии файла только русские или английские языки!";
         private string errorTextFileName = "У вас уже существует такой файл, пожалуйста измените название если хотите его добавить!";
@@ -115,6 +118,7 @@ namespace giffy.viewModel
         {
             widthButton = model.getWidthButton();
             heightButton = model.getHeightButton();
+            usedBinds = new string[] { };
         }
 
         private e_gif getDefaultGif()
@@ -130,7 +134,7 @@ namespace giffy.viewModel
             return gif;
         }
 
-        public void updateData(e_gif gif)
+        public void updateData(e_gif gif, string[] usedBinds)
         {
             if (gif == null)
             {
@@ -151,6 +155,9 @@ namespace giffy.viewModel
                     minSize=gif.minSize
                 };
             }
+
+            this.usedBinds = usedBinds;
+
             moveSizeButtons(currentGif);
         }
 
@@ -163,7 +170,15 @@ namespace giffy.viewModel
         {
             if (obj != null && obj.GetType() == typeof(string))
             {
-                currentGif.bind = obj.ToString();
+                string bind = obj.ToString();
+                if (usedBinds.Contains(bind) == true)
+                {
+                    navigation.showError(errorTextExistedBind);
+                }
+                else
+                {
+                    currentGif.bind = bind;
+                }
             }
 
             bindGifVisibility = false;
@@ -306,8 +321,7 @@ namespace giffy.viewModel
                 navigation.showError(errorTextBind);
                 showError = true;
             }
-            var ruComparer = StringComparer.Create(new CultureInfo("ru-RU"), ignoreCase: false);
-            string filterName = new string(currentGif.name.Where(ch => (ch >= 'a' && ch <= 'z') || (ch >= 'a' && ch <= 'Z') || (ch >= 'а' && ch <= 'я') || (ch >= 'А' && ch <= 'Я')).OrderBy(ch => ch.ToString(), ruComparer).ToArray());
+            string filterName = new string(currentGif.name.Where(ch => (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || (ch >= 'а' && ch <= 'я') || (ch >= 'А' && ch <= 'Я')).ToArray());
             if (string.IsNullOrEmpty(currentGif.name))
             {
                 navigation.showError(errorTextName);

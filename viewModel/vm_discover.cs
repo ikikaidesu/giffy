@@ -100,10 +100,10 @@ namespace giffy.viewModel
             addEditDataContext = new vm_addEditGif(navigation, saveAddEditGifCommand);
 
 
-            initializeDataAsync();
+            fillGifsAsync();
         }
 
-        private async void initializeDataAsync()
+        private async void fillGifsAsync()
         {
 
             await model.initializeData();
@@ -174,7 +174,9 @@ namespace giffy.viewModel
             if (obj.GetType() == typeof(e_gif))
             {
                 e_gif selectedGif = (e_gif)obj;
-                addEditDataContext.updateData(selectedGif);
+
+                List<string> usedBinds = model.getUsedBinds();
+                addEditDataContext.updateData(selectedGif, usedBinds.ToArray());
             }
             addEditGifVisibility = true;
         }

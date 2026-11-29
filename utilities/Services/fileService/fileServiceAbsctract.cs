@@ -79,5 +79,13 @@ namespace giffy.utilities.Services.fileService
         {
             File.WriteAllText(path, text);
         }
+
+        public void deleteFile(string path)
+        {
+            if (isFileExist(path) == true)
+            {
+                File.Delete(path);
+            }
+        }
     }
 }

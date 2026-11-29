@@ -14,6 +14,7 @@
                 <ResourceDictionary Source="/utilities/styles/s_toggleButton.xaml"/>
                 <ResourceDictionary Source="/utilities/styles/s_radioButton.xaml"/>
                 <ResourceDictionary Source="/utilities/styles/s_listView.xaml"/>
+                <ResourceDictionary Source="/utilities/styles/s_listViewItem.xaml"/>
                 <ResourceDictionary Source="/utilities/styles/s_border.xaml"/>
                 <ResourceDictionary Source="/utilities/styles/s_button.xaml"/>
                 <ResourceDictionary Source="/utilities/styles/s_textblock.xaml"/>
