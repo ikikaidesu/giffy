@@ -12,6 +12,9 @@ using dirService = giffy.utilities.Services.directoryService.directoryService;
 using txtServ = giffy.utilities.Services.txtService.txtService;
 using ymlServ = giffy.utilities.Services.ymlService.ymlService;
 using apiServ = giffy.utilities.Services.apiService.apiService;
+using dataServ = giffy.utilities.Services.dataService.dataService;
+using bindServ = giffy.utilities.Services.bindService.bindService;
+
 using giffy.utilities.Services.localDbService;
 using giffy.utilities.Services.apiService;
 
@@ -24,16 +27,20 @@ namespace giffy.utilities.Services.serviceLocator
         public txtServ txtService { get; private set; }
         public ymlServ yamlService { get; private set; }
         public LocalDb dbService { get; private set; }
+        public dataServ dataService { get; private set; } 
         public apiServ apiService { get; private set; }
+        public bindServ bindService { get; private set; }
         public static serviceLocator instance { get; private set; }
-        public serviceLocator(dirService dirService, FileServ fileService, txtServ txtService, ymlServ yamlService, LocalDb localDbService, apiServ apiService)
+        public serviceLocator(dirService dirService, FileServ fileService, txtServ txtService, ymlServ yamlService, LocalDb dbService, dataServ dataService, apiServ apiService, bindServ bindService)
         {
             directoryService = dirService;
             this.fileService = fileService;
             this.txtService = txtService;
             this.yamlService = yamlService;
-            dbService = localDbService;
+            this.dbService = dbService;
+            this.dataService = dataService;
             this.apiService = apiService;
+            this.bindService = bindService;
             instance = this;
         }
     }

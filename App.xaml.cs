@@ -13,6 +13,8 @@ using System.Threading.Tasks;
 using System.Windows;
 using giffy.utilities.Services.apiService;
 using giffy.utilities.Services.ymlService;
+using giffy.utilities.Services.dataService;
+using giffy.utilities.Services.bindService;
 
 namespace giffy
 {
@@ -22,10 +24,14 @@ namespace giffy
     public partial class App : Application
     {
         vm_navigation mainVM;
+        Window mainWindow;
         protected override void OnStartup(StartupEventArgs e)
         {
             // при запуске
             base.OnStartup(e);
+
+            // создаем окошко
+            mainWindow = new MainWindow();
 
             // запуск сервисов
             // сервис папок
@@ -42,17 +48,21 @@ namespace giffy
             // сервис бд
             localDbService dbService = new localDbService(dirService, fileService);
             dbService.createDbIfNotExist();
+            // сервис данных
+            dataService dataService = new dataService(dbService);
             // сервис апи
             apiService apiService = new apiService();
-
+            // сервис отслеживания нажатия биндов
+            bindService bindService = new bindService(dataService, mainWindow);
 
             // сервис локатор
-            serviceLocator serviceLocator = new serviceLocator(dirService, fileService, txtService, yamlService, dbService, apiService);
+            serviceLocator serviceLocator = new serviceLocator(dirService, fileService, txtService, yamlService, dbService, dataService, apiService, bindService);
             // апи сама себе ключ получает
             apiService.getApiKey();
 
             mainVM = new vm_navigation();
-            new MainWindow() { DataContext = mainVM }.Show();
+            mainWindow.DataContext = mainVM;
+            mainWindow.Show();
         }
     }
 }

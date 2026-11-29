@@ -34,8 +34,12 @@ namespace giffy.models
         public async Task<List<e_gif>> getPopularGifs()
         {
             List<e_gif> result = new List<e_gif>();
-
-            result = await serviceLocator.instance.apiService.getPopularGifsAsync();
+            if (serviceLocator.instance.dataService.getPopularGifs() == null)
+            {
+                List<e_gif> gifs = await serviceLocator.instance.apiService.getPopularGifsAsync();
+                serviceLocator.instance.dataService.setPopularGifs(gifs);
+            }
+            result = serviceLocator.instance.dataService.getPopularGifs();
 
             return result;
         }
@@ -53,6 +57,7 @@ namespace giffy.models
         {
             usedBinds.Add(newGif.bind);
             addGifAsync(newGif);
+            serviceLocator.instance.dataService.addGif(newGif);
         }
 
         public async void addGifAsync(e_gif newGif)
@@ -80,8 +85,7 @@ namespace giffy.models
 
         private List<string> fillUsedBinds()
         {
-            List<string> binds = serviceLocator.instance.dbService.dataService.gifService.GetAllData().Select(ch => (e_gif)ch).Select(ch => ch.bind).ToList();
-            return binds;
+            return serviceLocator.instance.dataService.getBinds();
         }
     }
 }

@@ -150,6 +150,13 @@
     <Compile Include="utilities\Services\apiService\apiService.cs" />
     <Compile Include="utilities\Services\apiService\apiServiceAbstract.cs" />
     <Compile Include="utilities\Services\apiService\IApiService.cs" />
+    <Compile Include="utilities\Services\bindService\bindService.cs" />
+    <Compile Include="utilities\Services\bindService\bindServiceAbstract.cs" />
+    <Compile Include="utilities\Services\bindService\hotKey.cs" />
+    <Compile Include="utilities\Services\bindService\IBindService.cs" />
+    <Compile Include="utilities\Services\dataService\dataService.cs" />
+    <Compile Include="utilities\Services\dataService\dataServiceAbstract.cs" />
+    <Compile Include="utilities\Services\dataService\IDataService.cs" />
     <Compile Include="utilities\Services\directoryService\directoryService.cs" />
     <Compile Include="utilities\Services\directoryService\directoryServiceAbstract.cs" />
     <Compile Include="utilities\Services\directoryService\IDirectoryService.cs" />
@@ -175,7 +182,6 @@
     <Compile Include="viewModel\vm_gifs.cs" />
     <Compile Include="viewModel\vm_navigation.cs" />
     <Compile Include="viewModel\vm_settings.cs" />
-    <Compile Include="viewModel\vm_test.cs" />
     <Compile Include="view\elements\v_addEditGifCanvasGif.xaml.cs">
       <DependentUpon>v_addEditGifCanvasGif.xaml</DependentUpon>
     </Compile>

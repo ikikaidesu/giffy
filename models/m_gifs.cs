@@ -23,10 +23,9 @@ namespace giffy.models
         {
             gifs = new List<e_gif>();
 
-            foreach (var i in serviceLocator.instance.dbService.dataService.gifService.GetAllData())
+            foreach (var i in serviceLocator.instance.dataService.getGifs())
             {
-                var gif = i as e_gif;
-                gifs.Add(gif);
+                gifs.Add(i);
             }
         }
 
@@ -39,6 +38,8 @@ namespace giffy.models
             int id = serviceLocator.instance.dbService.dataService.gifService.AddData(newGif);
             newGif.id = id;
             gifs.Add(newGif);
+
+            serviceLocator.instance.dataService.addGif(newGif);
 
             return newGif;
         }
@@ -58,12 +59,14 @@ namespace giffy.models
             createGifInGifDir(gif);
 
             serviceLocator.instance.dbService.dataService.gifService.UpdateData(gif);
+            serviceLocator.instance.dataService.editGif(gif);
         }
 
         public void deleteGif(e_gif gif)
         {
             serviceLocator.instance.dbService.dataService.gifService.DeleteDataById(gif.id);
             serviceLocator.instance.fileService.deleteFile(gif.path);
+            serviceLocator.instance.dataService.deleteGif(gif);
         }
     }
 }
