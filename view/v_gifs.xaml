@@ -101,7 +101,7 @@
                             Margin="0"
                             Background="#252538"
                             CornerRadius="10"
-                            Width="320"
+                            Width="315"
                             Height="235">
                         <StackPanel Orientation="Vertical">
                             <Border MinHeight="175" 

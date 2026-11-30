@@ -1,8 +1,14 @@
-﻿using giffy.utilities.Services.directoryService;
+﻿using giffy.utilities.Services.apiService;
+using giffy.utilities.Services.bindService;
+using giffy.utilities.Services.dataService;
+using giffy.utilities.Services.directoryService;
 using giffy.utilities.Services.fileService;
-using giffy.utilities.Services.txtService;
 using giffy.utilities.Services.localDbService;
 using giffy.utilities.Services.serviceLocator;
+using giffy.utilities.Services.showGifService;
+using giffy.utilities.Services.txtService;
+using giffy.utilities.Services.ymlService;
+using giffy.view.elements;
 using giffy.viewModel;
 using System;
 using System.Collections.Generic;
@@ -11,10 +17,6 @@ using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
-using giffy.utilities.Services.apiService;
-using giffy.utilities.Services.ymlService;
-using giffy.utilities.Services.dataService;
-using giffy.utilities.Services.bindService;
 
 namespace giffy
 {
@@ -25,13 +27,21 @@ namespace giffy
     {
         vm_navigation mainVM;
         Window mainWindow;
+
+        // отображение гиф
+        Window showGifWindow;
+        vm_showGif showGifVM;
         protected override void OnStartup(StartupEventArgs e)
         {
             // при запуске
             base.OnStartup(e);
 
-            // создаем окошко
+            // создаем окошко основное
             mainWindow = new MainWindow();
+            // создаем окно и вм для отображения гиф
+            showGifWindow = new showGifWindow();
+            showGifVM = new vm_showGif();
+            showGifWindow.DataContext = showGifVM;
 
             // запуск сервисов
             // сервис папок
@@ -53,12 +63,17 @@ namespace giffy
             // сервис апи
             apiService apiService = new apiService();
             // сервис отслеживания нажатия биндов
-            bindService bindService = new bindService(dataService, mainWindow);
+            bindService bindService = new bindService(dataService);
+            // сервис вывода гифок
+            showGifService showGifService = new showGifService(showGifWindow, showGifVM);
 
             // сервис локатор
-            serviceLocator serviceLocator = new serviceLocator(dirService, fileService, txtService, yamlService, dbService, dataService, apiService, bindService);
+            serviceLocator serviceLocator = new serviceLocator(dirService, fileService, txtService, yamlService, dbService, dataService, apiService, bindService, showGifService);
             // апи сама себе ключ получает
             apiService.getApiKey();
+            // бинд сервис регистрирует бинды для отслежки
+            bindService.initializeKeyBinds(mainWindow);
+
 
             mainVM = new vm_navigation();
             mainWindow.DataContext = mainVM;

@@ -11,7 +11,7 @@ namespace giffy.utilities.Services.bindService
 {
     public class bindService : bindServiceAbstract
     {
-        public bindService(dataServ dataService, Window window) : base(dataService, window)
+        public bindService(dataServ dataService) : base(dataService)
         {
 
         }

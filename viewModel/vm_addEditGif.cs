@@ -309,12 +309,12 @@ namespace giffy.viewModel
             }
             else
             {
-                string fileName = Path.GetFileName(currentGif.path);
-                if (serviceLocator.instance.fileService.isFileExistInGifDir(fileName))
-                {
-                    navigation.showError(errorTextFileName);
-                    showError = true;
-                }
+                //string fileName = Path.GetFileName(currentGif.path);
+                //if (serviceLocator.instance.fileService.isFileExistInGifDir(fileName))
+                //{
+                //    navigation.showError(errorTextFileName);
+                //    showError = true;
+                //}
             }
             if (string.IsNullOrEmpty(currentGif.bind))
             {

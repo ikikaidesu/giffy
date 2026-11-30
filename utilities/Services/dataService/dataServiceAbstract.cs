@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 using dbServ = giffy.utilities.Services.localDbService.localDbService;
 
 namespace giffy.utilities.Services.dataService
@@ -15,6 +16,11 @@ namespace giffy.utilities.Services.dataService
         private List<e_gif> popularGifs;
         private List<string> binds;
         private dbServ dbService;
+        private Vector defaultWindow = new Vector()
+        {
+            X = 1920,
+            Y = 1080
+        };
 
         public dataServiceAbstract(dbServ dbService)
         {
@@ -32,8 +38,13 @@ namespace giffy.utilities.Services.dataService
             gifs = dbService.dataService.gifService.GetAllData().Select(ch => (e_gif)ch).ToList();
             binds = gifs.Select(ch => ch.bind).ToList();
         }
-
+        public Vector getDefaultWindow() => defaultWindow;
         public List<e_gif> getGifs() => gifs;
+        public e_gif getGifByBind(string bind)
+        {
+            e_gif gif = gifs.First(ch => ch.bind == bind);
+            return gif;
+        }
         public void addGif(e_gif gif)
         {
             gifs.Add(gif);
@@ -48,7 +59,8 @@ namespace giffy.utilities.Services.dataService
         {
             e_gif gifToEdit = gifs.First(ch => ch.id == gif.id);
             deleteBind(gifToEdit.bind);
-            gifToEdit = gif;
+            int ind = gifs.IndexOf(gifToEdit);
+            gifs[ind] = gif;
             addBind(gifToEdit.bind);
         }
 

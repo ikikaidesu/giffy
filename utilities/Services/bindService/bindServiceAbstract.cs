@@ -1,4 +1,5 @@
-﻿using giffy.utilities.Services.dataService;
+﻿using giffy.utilities.entities;
+using giffy.utilities.Services.dataService;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -18,11 +19,10 @@ namespace giffy.utilities.Services.bindService
         private HotKey hk;
         private dataServ dataService;
 
-        public bindServiceAbstract(dataServ dataService, Window window)
+        public bindServiceAbstract(dataServ dataService)
         {
             this.dataService = dataService;
             updateBindsData();
-            initializeKeyBinds(window);
         }
 
         public void initializeKeyBinds(Window window)
@@ -50,7 +50,9 @@ namespace giffy.utilities.Services.bindService
         }
         public void onBindKeyPressed(Key key)
         {
-            MessageBox.Show(key.ToString());
+            string bind = key.ToString();
+            e_gif gif = serviceLocator.serviceLocator.instance.dataService.getGifByBind(bind);
+            serviceLocator.serviceLocator.instance.showGifService.prepareDataBeforeShow(gif);
         }
     }
 }

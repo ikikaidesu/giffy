@@ -169,7 +169,8 @@ namespace giffy.viewModel
                 else
                 {
                     e_gif gifFromList = gifs.First(ch => ch.id == gif.id);
-                    gifFromList = gif;
+                    int ind = gifs.IndexOf(gifFromList);
+                    gifs[ind] = gif;
 
                     model.editGif(gif);
                 }
