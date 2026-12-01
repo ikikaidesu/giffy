@@ -16,7 +16,6 @@ namespace giffy.utilities.Services.showGifService
     {
         private Window _windowToShow;
         private vm_showGif _dataContextWindow;
-        private double _gifTime;
         private CancellationTokenSource _displayTokenSource;
 
         public showGifServiceAbstract(Window window, vm_showGif viewModel)
@@ -27,8 +26,6 @@ namespace giffy.utilities.Services.showGifService
 
         public void prepareDataBeforeShow(e_gif gif)
         {
-            releaseSearchToken();
-
             e_gif gifToShow = new e_gif()
             {
                 path = gif.path,
@@ -39,7 +36,6 @@ namespace giffy.utilities.Services.showGifService
                 size = gif.size
             };
 
-            _dataContextWindow.updateData(gifToShow);
             TimeSpan gifTime = GetGifDuration(gifToShow.path);
 
             Vector scales = scalingGif();
@@ -56,6 +52,8 @@ namespace giffy.utilities.Services.showGifService
             };
             gifToShow.pos = newGifPos;
 
+            releaseSearchToken();
+            _dataContextWindow.updateData(gifToShow);
             showGif(gifTime);
         }
         public void showGif(TimeSpan gifTime)
@@ -77,7 +75,7 @@ namespace giffy.utilities.Services.showGifService
             }
             catch (OperationCanceledException)
             {
-                hideGifWindow();
+                
             }
         }
 

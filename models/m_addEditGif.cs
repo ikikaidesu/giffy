@@ -67,7 +67,7 @@ namespace giffy.models
             var folderDialog = new OpenFileDialog()
             {
                 Title = "Выберите файл",
-                Filter = "gif-файлы (*.gif)|*.gif|webm-файлы (*.webm)|*.webm",
+                Filter = "gif-файлы (*.gif)|*.gif",
                 InitialDirectory = downloadPath
             };
 

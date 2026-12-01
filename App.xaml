@@ -5,6 +5,7 @@
              xmlns:view="clr-namespace:giffy.view"
              xmlns:vm="clr-namespace:giffy.viewModel"
              xmlns:el="clr-namespace:giffy.view.elements"
+             ShutdownMode="OnExplicitShutdown"
              xmlns:cnvtr="clr-namespace:giffy.utilities.converters">
     <Application.Resources>
         <ResourceDictionary>

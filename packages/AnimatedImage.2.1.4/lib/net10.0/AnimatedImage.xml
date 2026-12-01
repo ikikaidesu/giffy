@@ -1,0 +1,676 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>AnimatedImage</name>
+    </assembly>
+    <members>
+        <member name="P:AnimatedImage.Formats.Png.ApngFile.IsSimplePNG">
+            <summary>
+                Indicate whether the file is a simple PNG.
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.Formats.Png.ApngFile.DefaultImage">
+            <summary>
+                Gets the base image.
+                If IsSimplePNG = True, returns the only image;
+                if False, returns the default image
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.Formats.Png.ApngFile.Frames">
+            <summary>
+                Gets the frame array.
+                If IsSimplePNG = True, returns empty
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.Formats.Png.ApngFile.IHDRChunk">
+            <summary>
+                Gets the IHDR Chunk
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.Formats.Png.ApngFile.acTLChunk">
+            <summary>
+                Gets the acTL Chunk
+            </summary>
+        </member>
+        <member name="T:AnimatedImage.Formats.Png.ApngFrame">
+            <summary>
+                Describe a single frame.
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.Formats.Png.ApngFrame.IHDRChunk">
+            <summary>
+                Gets or Sets the acTL chunk
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.Formats.Png.ApngFrame.fcTLChunk">
+            <summary>
+                Gets or Sets the fcTL chunk
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.Formats.Png.ApngFrame.IDATChunks">
+            <summary>
+                Gets or Sets the IDAT chunks
+            </summary>
+        </member>
+        <member name="M:AnimatedImage.Formats.Png.ApngFrame.AddIDATChunk(AnimatedImage.Formats.Png.Chunks.IDATChunk)">
+            <summary>
+                Add an IDAT Chunk to end end of existing list.
+            </summary>
+        </member>
+        <member name="T:AnimatedImage.Formats.Png.ChunkStream">
+            <summary>
+            The class for simplifying the reading of Chunk data.
+            This provides digits that are converted from BigEndian(PNG) to LittleEndian(.NET).
+            </summary>
+        </member>
+        <member name="T:AnimatedImage.Formats.Png.Chunks.acTLChunk">
+            <summary>
+            Animation Control Chunk
+            </summary>
+        </member>
+        <member name="T:AnimatedImage.Formats.Png.Chunks.Chunk">
+            <summary>
+            A chunk not handled in this project
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.Formats.Png.Chunks.Chunk.RawData">
+            <summary>
+                Get raw data of the chunk
+            </summary>
+        </member>
+        <member name="M:AnimatedImage.Formats.Png.Chunks.Chunk.ModifyChunkData(System.Int32,System.Byte[])">
+            <summary>
+                Modify the ChunkData part.
+            </summary>
+        </member>
+        <member name="M:AnimatedImage.Formats.Png.Chunks.Chunk.ModifyChunkData(System.Int32,System.UInt32)">
+            <summary>
+                Modify the ChunkData part.
+            </summary>
+        </member>
+        <member name="T:AnimatedImage.Formats.Png.Chunks.fcTLChunk">
+            <summary>
+            Frame Control Chunk
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.Formats.Png.Chunks.fcTLChunk.SequenceNumber">
+            <summary>
+                Sequence number of the animation chunk, starting from 0
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.Formats.Png.Chunks.fcTLChunk.Width">
+            <summary>
+                Width of the following frame
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.Formats.Png.Chunks.fcTLChunk.Height">
+            <summary>
+                Height of the following frame
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.Formats.Png.Chunks.fcTLChunk.XOffset">
+            <summary>
+                X position at which to render the following frame
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.Formats.Png.Chunks.fcTLChunk.YOffset">
+            <summary>
+                Y position at which to render the following frame
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.Formats.Png.Chunks.fcTLChunk.DelayNum">
+            <summary>
+                Frame delay fraction numerator
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.Formats.Png.Chunks.fcTLChunk.DelayDen">
+            <summary>
+                Frame delay fraction denominator
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.Formats.Png.Chunks.fcTLChunk.DisposeOp">
+            <summary>
+                Type of frame area disposal to be done after rendering this frame
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.Formats.Png.Chunks.fcTLChunk.BlendOp">
+            <summary>
+                Type of frame area rendering for this frame
+            </summary>
+        </member>
+        <member name="M:AnimatedImage.Formats.Png.Chunks.fcTLChunk.ComputeDelay">
+            <summary>
+                Compute delay time from DelayNum and DlayDen
+            </summary>
+        </member>
+        <member name="T:AnimatedImage.Formats.Png.Chunks.fdATChunk">
+            <summary>
+            Fragment Data Chunk
+            </summary>
+        </member>
+        <member name="T:AnimatedImage.Formats.Png.Chunks.IDATChunk">
+            <summary>
+            Image Data
+            </summary>
+        </member>
+        <member name="T:AnimatedImage.Formats.Png.Chunks.IENDChunk">
+            <summary>
+            The last chunk
+            </summary>
+        </member>
+        <member name="M:AnimatedImage.Formats.Png.Chunks.IHDRChunk.#ctor(AnimatedImage.Formats.Png.ChunkStream)">
+            <summary>
+            Image Header Chunk
+            </summary>
+            <param name="cs"></param>
+        </member>
+        <member name="T:AnimatedImage.Formats.Png.Chunks.PLTEChunk">
+            <summary>
+            Color Palette Chunk
+            </summary>
+        </member>
+        <member name="M:AnimatedImage.Formats.Png.Helper.ConvertEndian(System.Byte[])">
+            <summary>
+                Convert big-endian to little-endian or reserve
+            </summary>
+        </member>
+        <member name="M:AnimatedImage.Formats.Png.Helper.ConvertEndian(System.Int32)">
+            <summary>
+                Convert big-endian to little-endian or reserve
+            </summary>
+        </member>
+        <member name="M:AnimatedImage.Formats.Png.Helper.ConvertEndian(System.UInt32)">
+            <summary>
+                Convert big-endian to little-endian or reserve
+            </summary>
+        </member>
+        <member name="M:AnimatedImage.Formats.Png.Helper.ConvertEndian(System.Int16)">
+            <summary>
+                Convert big-endian to little-endian or reserve
+            </summary>
+        </member>
+        <member name="M:AnimatedImage.Formats.Png.Helper.ConvertEndian(System.UInt16)">
+            <summary>
+                Convert big-endian to little-endian or reserve
+            </summary>
+        </member>
+        <member name="M:AnimatedImage.Formats.Png.Helper.IsBytesEqual(System.Byte[],System.Byte[])">
+            <summary>
+                Compare two byte array
+            </summary>
+        </member>
+        <member name="T:AnimatedImage.Formats.WebP.WebpWrapper.WEBP_CSP_MODE">
+            <summary>Describes the byte-ordering of packed samples in memory</summary>
+        </member>
+        <member name="F:AnimatedImage.Formats.WebP.WebpWrapper.WEBP_CSP_MODE.MODE_RGB">
+            <summary>Byte-order: R,G,B,R,G,B,..</summary>
+        </member>
+        <member name="F:AnimatedImage.Formats.WebP.WebpWrapper.WEBP_CSP_MODE.MODE_RGBA">
+            <summary>Byte-order: R,G,B,A,R,G,B,A,..</summary>
+        </member>
+        <member name="F:AnimatedImage.Formats.WebP.WebpWrapper.WEBP_CSP_MODE.MODE_BGR">
+            <summary>Byte-order: B,G,R,B,G,R,..</summary>
+        </member>
+        <member name="F:AnimatedImage.Formats.WebP.WebpWrapper.WEBP_CSP_MODE.MODE_BGRA">
+            <summary>Byte-order: B,G,R,A,B,G,R,A,..</summary>
+        </member>
+        <member name="F:AnimatedImage.Formats.WebP.WebpWrapper.WEBP_CSP_MODE.MODE_ARGB">
+            <summary>Byte-order: A,R,G,B,A,R,G,B,..</summary>
+        </member>
+        <member name="F:AnimatedImage.Formats.WebP.WebpWrapper.WEBP_CSP_MODE.MODE_RGBA_4444">
+            <summary>Byte-order: RGB-565: [a4 a3 a2 a1 a0 r5 r4 r3], [r2 r1 r0 g4 g3 g2 g1 g0], ...
+            WEBP_SWAP_16BITS_CSP is defined, 
+            Byte-order: RGB-565: [a4 a3 a2 a1 a0 b5 b4 b3], [b2 b1 b0 g4 g3 g2 g1 g0], ..</summary>
+        </member>
+        <member name="F:AnimatedImage.Formats.WebP.WebpWrapper.WEBP_CSP_MODE.MODE_RGB_565">
+            <summary>Byte-order: RGB-565: [r4 r3 r2 r1 r0 g5 g4 g3], [g2 g1 g0 b4 b3 b2 b1 b0], ...
+            WEBP_SWAP_16BITS_CSP is defined, 
+            Byte-order: [b3 b2 b1 b0 a3 a2 a1 a0], [r3 r2 r1 r0 g3 g2 g1 g0], ..</summary>
+        </member>
+        <member name="F:AnimatedImage.Formats.WebP.WebpWrapper.WEBP_CSP_MODE.MODE_rgbA">
+            <summary>RGB-premultiplied transparent modes (alpha value is preserved)</summary>
+        </member>
+        <member name="F:AnimatedImage.Formats.WebP.WebpWrapper.WEBP_CSP_MODE.MODE_bgrA">
+            <summary>RGB-premultiplied transparent modes (alpha value is preserved)</summary>
+        </member>
+        <member name="F:AnimatedImage.Formats.WebP.WebpWrapper.WEBP_CSP_MODE.MODE_Argb">
+            <summary>RGB-premultiplied transparent modes (alpha value is preserved)</summary>
+        </member>
+        <member name="F:AnimatedImage.Formats.WebP.WebpWrapper.WEBP_CSP_MODE.MODE_rgbA_4444">
+            <summary>RGB-premultiplied transparent modes (alpha value is preserved)</summary>
+        </member>
+        <member name="F:AnimatedImage.Formats.WebP.WebpWrapper.WEBP_CSP_MODE.MODE_YUV">
+            <summary>YUV 4:2:0</summary>
+        </member>
+        <member name="F:AnimatedImage.Formats.WebP.WebpWrapper.WEBP_CSP_MODE.MODE_YUVA">
+            <summary>YUV 4:2:0</summary>
+        </member>
+        <member name="F:AnimatedImage.Formats.WebP.WebpWrapper.WEBP_CSP_MODE.MODE_LAST">
+            <summary>MODE_LAST -> 13</summary>
+        </member>
+        <member name="T:AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimDecoderOptions">
+            <summary>Anim decoder options</summary>
+        </member>
+        <member name="F:AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimDecoderOptions.color_mode">
+            <summary>Output colorspace. Only the following modes are supported:
+            MODE_RGBA, MODE_BGRA, MODE_rgbA and MODE_bgrA.</summary>
+        </member>
+        <member name="F:AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimDecoderOptions.use_threads">
+            <summary>If true, use multi-threaded decoding</summary>
+        </member>
+        <member name="F:AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimDecoderOptions.pad1">
+            <summary>Padding for later use</summary>
+        </member>
+        <member name="F:AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimDecoderOptions.pad2">
+            <summary>Padding for later use</summary>
+        </member>
+        <member name="F:AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimDecoderOptions.pad3">
+            <summary>Padding for later use</summary>
+        </member>
+        <member name="F:AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimDecoderOptions.pad4">
+            <summary>Padding for later use</summary>
+        </member>
+        <member name="F:AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimDecoderOptions.pad5">
+            <summary>Padding for later use</summary>
+        </member>
+        <member name="F:AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimDecoderOptions.pad6">
+            <summary>Padding for later use</summary>
+        </member>
+        <member name="F:AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimDecoderOptions.pad7">
+            <summary>Padding for later use</summary>
+        </member>
+        <member name="T:AnimatedImage.Formats.WebP.WebpWrapper.WebPData">
+            <summary>
+            Data type used to describe 'raw' data, e.g., chunk data
+            (ICC profile, metadata) and WebP compressed image data.
+            'bytes' memory must be allocated using WebPMalloc() and such.
+            </summary>
+        </member>
+        <member name="T:AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimDecoder">
+            <summary>Main opaque object.</summary>
+        </member>
+        <member name="T:AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimInfo">
+            <summary>Global information about the animation</summary>
+        </member>
+        <member name="F:AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimInfo.pad1">
+            <summary>Padding for later use</summary>
+        </member>
+        <member name="F:AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimInfo.pad2">
+            <summary>Padding for later use</summary>
+        </member>
+        <member name="F:AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimInfo.pad3">
+            <summary>Padding for later use</summary>
+        </member>
+        <member name="F:AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimInfo.pad4">
+            <summary>Padding for later use</summary>
+        </member>
+        <member name="T:AnimatedImage.Formats.WebP.WebpWrapper.WebPIterator">
+            <summary>
+             Frame iteration.
+            </summary>
+        </member>
+        <member name="F:AnimatedImage.Formats.WebP.WebpWrapper.WebPIterator.pad1">
+            <summary>Padding for later use</summary>
+        </member>
+        <member name="F:AnimatedImage.Formats.WebP.WebpWrapper.WebPIterator.pad2">
+            <summary>Padding for later use</summary>
+        </member>
+        <member name="M:AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimDecoderOptionsInit(AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimDecoderOptions@)">
+            <summary>Should always be called, to initialize a fresh WebPAnimDecoderOptions
+            structure before modification. Returns false in case of version mismatch.
+            WebPAnimDecoderOptionsInit() must have succeeded before using the
+            'dec_options' object.</summary>
+            <param name="dec_options">(in/out) options used for decoding animation</param>
+            <returns>true/false - success/error</returns>
+        </member>
+        <member name="M:AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimDecoderNew(AnimatedImage.Formats.WebP.WebpWrapper.WebPData@,AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimDecoderOptions@)">
+            <summary>
+            Creates and initializes a WebPAnimDecoder object.
+            </summary>
+            <param name="webp_data">(in) WebP bitstream. This should remain unchanged during the 
+                lifetime of the output WebPAnimDecoder object.</param>
+            <param name="dec_options">(in) decoding options. Can be passed NULL to choose 
+                reasonable defaults (in particular, color mode MODE_RGBA 
+                will be picked).</param>
+            <returns>A pointer to the newly created WebPAnimDecoder object, or NULL in case of
+                parsing error, invalid option or memory error.</returns>
+        </member>
+        <member name="M:AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimDecoderGetInfo(System.IntPtr,AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimInfo@)">
+            <summary>Get global information about the animation.</summary>
+            <param name="dec">(in) decoder instance to get information from.</param>
+            <param name="info">(out) global information fetched from the animation.</param>
+            <returns>True on success.</returns>
+        </member>
+        <member name="M:AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimDecoderHasMoreFrames(AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimDecoder)">
+            <summary>Check if there are more frames left to decode.</summary>
+            <param name="dec">(in) decoder instance to be checked.</param>
+            <returns>
+            True if 'dec' is not NULL and some frames are yet to be decoded.
+            Otherwise, returns false.
+            </returns>
+        </member>
+        <member name="M:AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimDecoderGetNext(System.IntPtr,System.IntPtr@,System.Int32@)">
+            <summary>
+            Fetch the next frame from 'dec' based on options supplied to
+            WebPAnimDecoderNew(). This will be a fully reconstructed canvas of size
+            'canvas_width * 4 * canvas_height', and not just the frame sub-rectangle. The
+            returned buffer 'buf' is valid only until the next call to
+            WebPAnimDecoderGetNext(), WebPAnimDecoderReset() or WebPAnimDecoderDelete().
+            </summary>
+            <param name="dec">(in/out) decoder instance from which the next frame is to be fetched.</param>
+            <param name="buf">(out) decoded frame.</param>
+            <param name="timestamp">(out) timestamp of the frame in milliseconds.</param>
+            <returns>
+            False if any of the arguments are NULL, or if there is a parsing or
+            decoding error, or if there are no more frames. Otherwise, returns true.
+            </returns>
+        </member>
+        <member name="M:AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimDecoderReset(AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimDecoder)">
+            <summary>
+            Resets the WebPAnimDecoder object, so that next call to
+            WebPAnimDecoderGetNext() will restart decoding from 1st frame. This would be
+            helpful when all frames need to be decoded multiple times (e.g.
+            info.loop_count times) without destroying and recreating the 'dec' object.
+            </summary>
+            <param name="dec">(in/out) decoder instance to be reset</param>
+        </member>
+        <member name="M:AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimDecoderDelete(AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimDecoder)">
+            <summary>Deletes the WebPAnimDecoder object.</summary>
+            <param name="decoder">(in/out) decoder instance to be deleted</param>
+        </member>
+        <member name="M:AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimDecoderGetDemuxer(AnimatedImage.Formats.WebP.WebpWrapper.WebPAnimDecoder)">
+            <summary>
+            Grab the internal demuxer object.
+             Getting the demuxer object can be useful if one wants to use operations only
+             available through demuxer; e.g. to get XMP/EXIF/ICC metadata. The returned
+             demuxer object is owned by 'dec' and is valid only until the next call to
+             WebPAnimDecoderDelete().
+            </summary>
+            <param name="dec">(in) decoder instance from which the demuxer object is to be fetched.</param>
+            <returns></returns>
+        </member>
+        <member name="M:AnimatedImage.Formats.WebP.WebpWrapper.WebPDemuxGetFrame(System.IntPtr,System.Int32,AnimatedImage.Formats.WebP.WebpWrapper.WebPIterator@)">
+            <summary>
+             Retrieves frame 'frame_number' from 'dmux'.
+            'iter->fragment' points to the frame on return from this function.
+            Setting 'frame_number' equal to 0 will return the last frame of the image.
+            
+            Call WebPDemuxReleaseIterator() when use of the iterator is complete.
+            NOTE: 'dmux' must persist for the lifetime of 'iter'.
+            </summary>
+            <param name="dmux"></param>
+            <param name="frame_number"></param>
+            <param name="iter"></param>
+            <returns>return false if 'dmux' is NULL or frame 'frame_number' is not present.</returns>
+        </member>
+        <member name="M:AnimatedImage.Formats.WebP.WebpWrapper.WebPDemuxGetFrameInternal(System.IntPtr,System.Int32,AnimatedImage.Formats.WebP.WebpWrapper.WebPIterator@)">
+            
+        </member>
+        <member name="M:AnimatedImage.Formats.WebP.WebpWrapper.WebPDemuxNextFrame(AnimatedImage.Formats.WebP.WebpWrapper.WebPIterator@)">
+            <summary>
+            Sets 'iter->fragment' to point to the next ('iter->frame_num' + 1) or
+            previous ('iter->frame_num' - 1) frame. These functions do not loop.
+            </summary>
+            <param name="iter"></param>
+            <returns>Returns true on success, false otherwise.</returns>
+        </member>
+        <member name="M:AnimatedImage.Formats.WebP.WebpWrapper.WebPDemuxReleaseIterator(AnimatedImage.Formats.WebP.WebpWrapper.WebPIterator@)">
+            <summary>
+            Releases any memory associated with 'iter'.
+            Must be called before any subsequent calls to WebPDemuxGetChunk() on the same
+            iter. Also, must be called before destroying the associated WebPDemuxer with
+            WebPDemuxDelete().
+            </summary>
+            <param name="iter"></param>
+        </member>
+        <member name="T:AnimatedImage.FrameRenderer">
+            <summary>
+            Rendering helper for one image source.
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.FrameRenderer.CurrentIndex">
+            <summary>
+            Currently drawn frame index.
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.FrameRenderer.FrameCount">
+            <summary>
+            Total frame count.
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.FrameRenderer.RepeatCount">
+            <summary>
+            How many repeat animation loop.
+            This value is got from the image source.
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.FrameRenderer.Duration">
+            <summary>
+            The duration of one loop of animation.
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.FrameRenderer.Current">
+            <summary>
+            The image whitch the current frame was drawn.
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.FrameRenderer.Item(System.Int32)">
+            <summary>
+            Accesses a frame information
+            </summary>
+            <param name="frameIndex">The frame index</param>
+            <returns></returns>
+        </member>
+        <member name="M:AnimatedImage.FrameRenderer.ProcessFrame(System.TimeSpan)">
+            <summary>
+            Computes target frame to be drawn from elapsed time, and draws it.
+            </summary>
+            <param name="timespan">The elapsed time. It may be larger than <see cref="P:AnimatedImage.FrameRenderer.Duration"/>.</param>
+        </member>
+        <member name="M:AnimatedImage.FrameRenderer.ProcessFrame(System.Int32)">
+            <summary>
+            Draws the frame indicated by index.
+            </summary>
+            <param name="frameIndex">The target frame index.</param>
+            <exception cref="T:System.ArgumentOutOfRangeException">
+            frameindex is less than 0, or larger than or equals to the count of frames.
+            </exception>
+        </member>
+        <member name="M:AnimatedImage.FrameRenderer.ProcessFrameAsync(System.Int32)">
+            <summary>
+            Draws the frame indicated by index as an asynchronous operation.
+            </summary>
+            <param name="frameIndex">The target frame index.</param>
+            <returns>The task object representing the asynchronous operation.</returns>
+        </member>
+        <member name="M:AnimatedImage.FrameRenderer.GetStartTime(System.Int32)">
+            <summary>
+            Retrieves the elapsed time until the specified frame is drawn.
+            If the first frame is specified, returns 0 seconds.
+            </summary>
+            <param name="idx"></param>
+            <returns></returns>
+        </member>
+        <member name="M:AnimatedImage.FrameRenderer.Clone">
+            <summary>
+            Clones this instance.
+            </summary>
+            <returns>the cloned instance.</returns>
+        </member>
+        <member name="M:AnimatedImage.FrameRenderer.Create(System.IO.Stream,AnimatedImage.IBitmapFaceFactory)">
+            <summary>
+            Parses the binary stream and creats a FrameRenderer instance.
+            </summary>
+            <param name="stream">File streams, response data, etc.</param>
+            <param name="factory">A wrapper for image creation and image rendering.</param>
+            <returns>created instance.</returns>
+        </member>
+        <member name="M:AnimatedImage.FrameRenderer.TryCreate(System.IO.Stream,AnimatedImage.IBitmapFaceFactory,AnimatedImage.FrameRenderer@)">
+            <summary>
+            Parses the binary stream and creats a FrameRenderer instance.
+            </summary>
+            <param name="stream">File streams, response data, etc.</param>
+            <param name="factory">A wrapper for image creation and image rendering.</param>
+            <param name="renderer">created instance.</param>
+            <returns>Returns true if a binary stream is supported.</returns>
+        </member>
+        <member name="M:AnimatedImage.FrameRenderer.Finalize">
+            <summary>
+            Finalizer: Release unmanaged resource when IDisposable.Dispose is not called.
+            </summary>
+        </member>
+        <member name="M:AnimatedImage.FrameRenderer.DisposeUnmanagedResource">
+            <summary>
+            Release unmanaged resources used by this instance.
+            </summary>
+            <remarks>
+            This method is called only once when IDisposable.Dispose or Finalizer is called.
+            It is used to free unmanaged resource. For example, pointers or handles generated by native code.
+            </remarks>
+        </member>
+        <member name="M:AnimatedImage.FrameRenderer.DisposeManagedResource">
+            <summary>
+            Release managed resources used by this instance.
+            </summary>
+            <remarks>
+            This method is called only once when IDisposable.Dispose is called.
+            It is used to dispose managed resource. For example, System.IO.Stream object.
+            </remarks>
+        </member>
+        <member name="T:AnimatedImage.FrameRenderFrame">
+            <summary>
+            Encapsulates frame area and drawing time.
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.FrameRenderFrame.X">
+            <summary>
+            The left positions of the frame area.
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.FrameRenderFrame.Y">
+            <summary>
+            The top positions of the frame area.
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.FrameRenderFrame.Width">
+            <summary>
+            The width of the frame area.
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.FrameRenderFrame.Height">
+            <summary>
+            The height of the frame area.
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.FrameRenderFrame.Begin">
+            <summary>
+            The elapsed time until the specified frame is drawn
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.FrameRenderFrame.End">
+            <summary>
+            The elapsed time until the drawing result of the specified frame is disposes
+            </summary>
+        </member>
+        <member name="M:AnimatedImage.FrameRenderFrame.#ctor(System.Int32,System.Int32,System.Int32,System.Int32,System.TimeSpan,System.TimeSpan)">
+            <summary>
+            Creates the insntace.
+            </summary>
+            <param name="x"><see cref="P:AnimatedImage.FrameRenderFrame.X"/></param>
+            <param name="y"><see cref="P:AnimatedImage.FrameRenderFrame.Y"/></param>
+            <param name="width"><see cref="P:AnimatedImage.FrameRenderFrame.Width"/></param>
+            <param name="height"><see cref="P:AnimatedImage.FrameRenderFrame.Height"/></param>
+            <param name="begin"><see cref="P:AnimatedImage.FrameRenderFrame.Begin"/></param>
+            <param name="end"><see cref="P:AnimatedImage.FrameRenderFrame.End"/></param>
+        </member>
+        <member name="M:AnimatedImage.FrameRenderFrame.IsInvolve(AnimatedImage.FrameRenderFrame)">
+            <summary>
+            Determines whether this instance contains the specified area.
+            </summary>
+            <param name="frame">The specified area.</param>
+            <returns>Returns true if this instance contains the specified area.</returns>
+        </member>
+        <member name="T:AnimatedImage.IBitmapFace">
+            <summary>
+            The wrapper for image rendering.
+            </summary>
+        </member>
+        <member name="M:AnimatedImage.IBitmapFace.WriteBGRA(System.Byte[],System.Int32,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Writes BGRA pixels to the specified area in the image.
+            </summary>
+            <remarks>
+            Pixels are represented as a byte array. 
+            For each pixel is allocated 32bit.Pixel has 4 channels; blue, green, red and alpha.
+            Each channel is allocated 8 bits per pixel.
+            </remarks>
+            <param name="buffer">The pixel array</param>
+            <param name="x">The left position of the specified area</param>
+            <param name="y">The top position of the specified area</param>
+            <param name="width">The width of the specified area</param>
+            <param name="height">The height of the specified area</param>
+        </member>
+        <member name="M:AnimatedImage.IBitmapFace.ReadBGRA(System.Byte[],System.Int32,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Reads BGRA pixels to the specified area in the image.
+            </summary>
+            <remarks>
+            Pixels are represented as a byte array. 
+            For each pixel is allocated 32bit.Pixel has 4 channels; blue, green, red and alpha.
+            Each channel is allocated 8 bits per pixel.
+            </remarks>
+            <param name="buffer">The pixel array</param>
+            <param name="x">The left position of the specified area</param>
+            <param name="y">The top position of the specified area</param>
+            <param name="width">The width of the specified area</param>
+            <param name="height">The height of the specified area</param>
+        </member>
+        <member name="M:AnimatedImage.IBitmapFace.Clear(System.Int32,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Writes 0 to the specified area in the image.
+            </summary>
+            <param name="x">The left position of the specified area</param>
+            <param name="y">The top position of the specified area</param>
+            <param name="width">The width of the specified area</param>
+            <param name="height">The height of the specified area</param>
+        </member>
+        <member name="T:AnimatedImage.IBitmapFaceFactory">
+            <summary>
+            The wrapper for image creation.
+            </summary>
+        </member>
+        <member name="M:AnimatedImage.IBitmapFaceFactory.Create(System.Int32,System.Int32)">
+            <summary>
+            Creates the blank image with the specified area.
+            </summary>
+            <param name="width">The width of the specified area.</param>
+            <param name="height">The width of the specified area.</param>
+            <returns>The wrapper for image rendering.</returns>
+        </member>
+        <member name="T:AnimatedImage.NativeLibsLocator">
+            <summary>
+            The utility class for locating and loading native libraries used by AnimatedImage.
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.NativeLibsLocator.RIDNativeDirectory">
+            <summary>
+            Gets the directory path for the native libraries specific to the current Runtime Identifier (RID).
+            </summary>
+        </member>
+        <member name="P:AnimatedImage.NativeLibsLocator.NativeLibraryPath">
+            <summary>
+            Gets the directory path for loading native library. 
+            If null, <see cref="P:AnimatedImage.NativeLibsLocator.RIDNativeDirectory"/> and <see cref="P:System.AppContext.BaseDirectory"/> are used.
+            </summary>
+        </member>
+        <member name="M:AnimatedImage.NativeLibsLocator.SetNativeLibraryPath(System.String)">
+            <summary>
+            Sets the directory path for loading native library. 
+            If null, <see cref="P:AnimatedImage.NativeLibsLocator.RIDNativeDirectory"/> and <see cref="P:System.AppContext.BaseDirectory"/> are used instead.
+            </summary>
+            <exception cref="T:System.InvalidOperationException">
+            If native libraries have already been loaded.
+            </exception>
+        </member>
+    </members>
+</doc>

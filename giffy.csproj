@@ -36,7 +36,20 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>13464ae3-f629-4a32-84b8-6101499438af.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup>
+    <Win32Resource>
+    </Win32Resource>
+  </PropertyGroup>
   <ItemGroup>
+    <Reference Include="AnimatedImage, Version=2.1.4.0, Culture=neutral, PublicKeyToken=75a6352eaa886748, processorArchitecture=MSIL">
+      <HintPath>packages\AnimatedImage.2.1.4\lib\net472\AnimatedImage.dll</HintPath>
+    </Reference>
+    <Reference Include="AnimatedImage.Wpf, Version=2.1.4.0, Culture=neutral, PublicKeyToken=75a6352eaa886748, processorArchitecture=MSIL">
+      <HintPath>packages\AnimatedImage.Wpf.2.1.4\lib\net472\AnimatedImage.Wpf.dll</HintPath>
+    </Reference>
     <Reference Include="EleCho.WpfSuite, Version=0.10.22.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>packages\EleCho.WpfSuite.0.10.22\lib\net48\EleCho.WpfSuite.dll</HintPath>
     </Reference>
@@ -70,6 +83,9 @@
     <Reference Include="Microsoft.Data.Sqlite, Version=10.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
       <HintPath>packages\Microsoft.Data.Sqlite.Core.10.0.0\lib\netstandard2.0\Microsoft.Data.Sqlite.dll</HintPath>
     </Reference>
+    <Reference Include="SharpCompress, Version=0.36.0.0, Culture=neutral, PublicKeyToken=afb0a02973931d96, processorArchitecture=MSIL">
+      <HintPath>packages\SharpCompress.0.36.0\lib\net462\SharpCompress.dll</HintPath>
+    </Reference>
     <Reference Include="SQLitePCLRaw.batteries_v2, Version=2.1.11.2622, Culture=neutral, PublicKeyToken=8226ea5df37bcae9, processorArchitecture=MSIL">
       <HintPath>packages\SQLitePCLRaw.bundle_e_sqlite3.2.1.11\lib\net461\SQLitePCLRaw.batteries_v2.dll</HintPath>
     </Reference>
@@ -101,6 +117,9 @@
     <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
       <HintPath>packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
     </Reference>
+    <Reference Include="System.Text.Encoding.CodePages, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.Text.Encoding.CodePages.8.0.0\lib\net462\System.Text.Encoding.CodePages.dll</HintPath>
+    </Reference>
     <Reference Include="System.Text.Encodings.Web, Version=10.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>packages\System.Text.Encodings.Web.10.0.0\lib\net462\System.Text.Encodings.Web.dll</HintPath>
     </Reference>
@@ -110,6 +129,7 @@
     <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.4.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>packages\System.Threading.Tasks.Extensions.4.6.3\lib\net462\System.Threading.Tasks.Extensions.dll</HintPath>
     </Reference>
+    <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Core" />
@@ -127,6 +147,9 @@
     </Reference>
     <Reference Include="YamlDotNet, Version=18.0.0.0, Culture=neutral, PublicKeyToken=ec19458f3c15af5e, processorArchitecture=MSIL">
       <HintPath>packages\YamlDotNet.18.1.0\lib\net47\YamlDotNet.dll</HintPath>
+    </Reference>
+    <Reference Include="ZstdSharp, Version=0.7.4.0, Culture=neutral, PublicKeyToken=8d151af33a4ad5cf, processorArchitecture=MSIL">
+      <HintPath>packages\ZstdSharp.Port.0.7.4\lib\net462\ZstdSharp.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>
@@ -177,6 +200,9 @@
     <Compile Include="utilities\Services\showGifService\IShowGifService.cs" />
     <Compile Include="utilities\Services\showGifService\showGifService.cs" />
     <Compile Include="utilities\Services\showGifService\showGifServiceAbstract.cs" />
+    <Compile Include="utilities\Services\trayService\ITrayService.cs" />
+    <Compile Include="utilities\Services\trayService\trayService.cs" />
+    <Compile Include="utilities\Services\trayService\trayServiceAbstract.cs" />
     <Compile Include="utilities\Services\txtService\ITxtService.cs" />
     <Compile Include="utilities\Services\txtService\txtService.cs" />
     <Compile Include="utilities\Services\txtService\txtServiceAbstract.cs" />
@@ -402,7 +428,14 @@
   <ItemGroup>
     <Resource Include="utilities\data\images\c632c49a-c474-4e11-99c2-84c1260c60f8.png" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Content Include="resources\logo.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="13464ae3-f629-4a32-84b8-6101499438af.ico" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="packages\System.ValueTuple.4.6.1\build\net471\System.ValueTuple.targets" Condition="Exists('packages\System.ValueTuple.4.6.1\build\net471\System.ValueTuple.targets')" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

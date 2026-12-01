@@ -85,9 +85,6 @@ E:\бебра 2\giffy\bin\Debug\EleCho.WpfSuite.Markup.xml
 E:\бебра 2\giffy\bin\Debug\EleCho.WpfSuite.Media.xml
 E:\бебра 2\giffy\bin\Debug\EleCho.WpfSuite.ValueConverters.xml
 E:\бебра 2\giffy\bin\Debug\zh-Hans\EleCho.WpfSuite.Common.resources.dll
-E:\бебра 2\giffy\bin\Debug\WpfAnimatedGif.dll
-E:\бебра 2\giffy\bin\Debug\WpfAnimatedGif.pdb
-E:\бебра 2\giffy\bin\Debug\WpfAnimatedGif.xml
 E:\бебра 2\giffy\obj\Debug\view\elements\v_discoverGif.g.cs
 E:\бебра 2\giffy\obj\Debug\view\elements\v_discoverGif.baml
 E:\бебра 2\giffy\obj\Debug\giffy.csproj.SuggestedBindingRedirects.cache
@@ -113,3 +110,17 @@ E:\бебра 2\giffy\obj\Debug\view\elements\showGifWindow.baml
 E:\бебра 2\giffy\bin\Debug\System.Drawing.Common.dll
 E:\бебра 2\giffy\bin\Debug\System.Drawing.Common.pdb
 E:\бебра 2\giffy\bin\Debug\System.Drawing.Common.xml
+E:\бебра 2\giffy\bin\Debug\AnimatedImage.dll
+E:\бебра 2\giffy\bin\Debug\AnimatedImage.Wpf.dll
+E:\бебра 2\giffy\bin\Debug\SharpCompress.dll
+E:\бебра 2\giffy\bin\Debug\System.Text.Encoding.CodePages.dll
+E:\бебра 2\giffy\bin\Debug\ZstdSharp.dll
+E:\бебра 2\giffy\bin\Debug\AnimatedImage.pdb
+E:\бебра 2\giffy\bin\Debug\AnimatedImage.xml
+E:\бебра 2\giffy\bin\Debug\AnimatedImage.Wpf.xml
+E:\бебра 2\giffy\bin\Debug\System.Text.Encoding.CodePages.xml
+E:\бебра 2\giffy\obj\Debug\giffy_Content.g.cs
+E:\бебра 2\giffy\bin\Debug\resources\logo.ico
+E:\бебра 2\giffy\bin\Debug\WpfAnimatedGif.dll
+E:\бебра 2\giffy\bin\Debug\WpfAnimatedGif.pdb
+E:\бебра 2\giffy\bin\Debug\WpfAnimatedGif.xml

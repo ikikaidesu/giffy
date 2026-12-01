@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:giffy.view.elements"
-        xmlns:gif="http://wpfanimatedgif.codeplex.com"
+        xmlns:anim="https://github.com/whistyun/AnimatedImage.Wpf"
         mc:Ignorable="d"
         WindowStyle="None"
         Background="Transparent"
@@ -12,13 +12,13 @@
         Topmost="True"
         ShowInTaskbar="False"
         WindowStartupLocation="Manual"
-        Left="{Binding gif.pos.X}"
-        Top="{Binding gif.pos.Y}"
-        Width="{Binding gif.size.X}"
-        Height="{Binding gif.size.Y}"
+        Left="{Binding left, Mode=TwoWay}"
+        Top="{Binding top, Mode=TwoWay}"
+        Width="{Binding width, Mode=TwoWay}"
+        Height="{Binding height, Mode=TwoWay}"
         Title="showGifWindow">
     <Grid>
-        <Image gif:ImageBehavior.AnimatedSource="{Binding gif.path}"
+        <Image anim:ImageBehavior.AnimatedSource="{Binding path}"
                d:Source="/utilities/data/images/cat-yes-sir.gif"
                Name="gif"
                Stretch="Fill"/>

@@ -32,7 +32,7 @@
 
                         <!-- выбор файла -->
                         <StackPanel Orientation="Vertical" Grid.Row="0">
-                            <TextBlock Text="Выберите файл видео(только .gif и .webm) " 
+                            <TextBlock Text="Выберите файл видео(.gif) " 
                                Style="{StaticResource TextBlock_gifAddEditPopupButton}"/>
                             <el:v_selectGifFile path="{Binding currentGif.path}"
                                                 openFolderDialogCommand="{Binding openFolderDialogCommand}"/>

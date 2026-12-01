@@ -15,6 +15,7 @@ using apiServ = giffy.utilities.Services.apiService.apiService;
 using dataServ = giffy.utilities.Services.dataService.dataService;
 using bindServ = giffy.utilities.Services.bindService.bindService;
 using showGifServ = giffy.utilities.Services.showGifService.showGifService;
+using trayServ = giffy.utilities.Services.trayService.trayService;
 
 using giffy.utilities.Services.localDbService;
 using giffy.utilities.Services.apiService;
@@ -32,8 +33,11 @@ namespace giffy.utilities.Services.serviceLocator
         public apiServ apiService { get; private set; }
         public bindServ bindService { get; private set; }
         public showGifServ showGifService { get; private set; }
+        public trayServ trayService { get; private set; }
         public static serviceLocator instance { get; private set; }
-        public serviceLocator(dirService dirService, FileServ fileService, txtServ txtService, ymlServ yamlService, LocalDb dbService, dataServ dataService, apiServ apiService, bindServ bindService, showGifServ showGifService)
+        public serviceLocator(dirService dirService, FileServ fileService, txtServ txtService, ymlServ yamlService, LocalDb dbService, 
+                              dataServ dataService, apiServ apiService, bindServ bindService, showGifServ showGifService,
+                              trayServ trayService)
         {
             directoryService = dirService;
             this.fileService = fileService;
@@ -44,6 +48,7 @@ namespace giffy.utilities.Services.serviceLocator
             this.apiService = apiService;
             this.bindService = bindService;
             this.showGifService = showGifService;
+            this.trayService = trayService;
             instance = this;
         }
     }
