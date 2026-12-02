@@ -6,6 +6,15 @@ using System.Threading.Tasks;
 
 namespace giffy.utilities.entities
 {
+    /// <summary>
+    /// Сущность для передачи данных настроек.
+    /// <br/>
+    /// Содержит:
+    /// <br/>
+    /// volume - громкость(В итоговом варианте видео с звуком решил не добавлять),
+    /// <br/>
+    /// isStartWithSystem - запускать ли приложение с системой(автозагрузка),
+    /// </summary>
     public class e_settings : mainViewModel
     {
         private int _volume;

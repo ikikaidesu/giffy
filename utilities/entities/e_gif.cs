@@ -7,6 +7,27 @@ using System.Windows;
 
 namespace giffy.utilities.entities
 {
+    /// <summary>
+    /// Сущность для передачи данных гифки.
+    /// <br/>
+    /// Содержит:
+    /// <br/>
+    /// id - айди в бд гифки,
+    /// <br/>
+    /// path - полный путь до файла гиф,
+    /// <br/>
+    /// name - название гифки,
+    /// <br/>
+    /// bind - привязанная клавиша для активации вывода,
+    /// <br/>
+    /// createDate - дата создания гифки,
+    /// <br/>
+    /// pos - позиция гифки на экране(Х - left, Y - top),
+    /// <br/>
+    /// size - размер гифки на экране(Х - width, Y - height),
+    /// <br/>
+    /// minSize - минимальный размер гифки на экране(Х - width, Y - height),
+    /// </summary>
     public class e_gif : mainViewModel, e_IDbEntity
     {
         private int _id;

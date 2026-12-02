@@ -47,8 +47,36 @@ namespace giffy.viewModel
             }
         }
 
+
+        private bool _isInfoWindowVisible;
+        public bool isInfoWindowVisible
+        {
+            get { return _isInfoWindowVisible; }
+            set
+            {
+                _isInfoWindowVisible = value;
+                OnPropertyChanged(nameof(isInfoWindowVisible));
+            }
+        }
+
+        private string _infoText;
+        public string infoText
+        {
+            get { return _infoText; }
+            set
+            {
+                _infoText = value;
+                OnPropertyChanged(nameof(infoText));
+            }
+        }
+
+
+
+
+
         private int _timerTimeMax;
-        private int _currentTimerTime;
+        private int _currentErrorTime;
+        private int _currentInfoTime;
 
         public ICommand goToGifPageCommand { get; set; }
         public ICommand goToDiscoverPageCommand { get; set; }
@@ -60,7 +88,7 @@ namespace giffy.viewModel
 
             isErrorWindowVisible = false;
             _timerTimeMax = 5;
-            _currentTimerTime = 0;
+            _currentErrorTime = 0;
 
             goToGifPageCommand = new relayCommand(goToGifPage);
             goToDiscoverPageCommand = new relayCommand(goToDiscoverPage);
@@ -114,7 +142,7 @@ namespace giffy.viewModel
                 if (this.errorText.Contains(errorText) == false)
                 {
                     this.errorText += "\n" + errorText;
-                    _currentTimerTime = 0;
+                    _currentErrorTime = 0;
                 }
             }
         }
@@ -123,14 +151,46 @@ namespace giffy.viewModel
         {
             isErrorWindowVisible = true;
 
-            while (_currentTimerTime <= _timerTimeMax)
+            while (_currentErrorTime <= _timerTimeMax)
             {
-                _currentTimerTime++;
+                _currentErrorTime++;
                 await Task.Delay(1000);
             }
 
-            _currentTimerTime = 0;
+            _currentErrorTime = 0;
             isErrorWindowVisible = false;
+        }
+
+        public void showInfo(string infoText)
+        {
+            if (isInfoWindowVisible == false)
+            {
+                this.infoText = infoText;
+
+                infoTimer();
+            }
+            else
+            {
+                if (this.infoText.Contains(infoText) == false)
+                {
+                    this.infoText += "\n" + infoText;
+                    _currentInfoTime = 0;
+                }
+            }
+        }
+        
+        public async void infoTimer()
+        {
+            isInfoWindowVisible = true;
+
+            while (_currentInfoTime <= _timerTimeMax)
+            {
+                _currentInfoTime++;
+                await Task.Delay(1000);
+            }
+
+            _currentInfoTime = 0;
+            isInfoWindowVisible = false;
         }
     }
 }

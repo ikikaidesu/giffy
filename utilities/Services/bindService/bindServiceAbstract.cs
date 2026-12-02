@@ -13,6 +13,9 @@ using dataServ = giffy.utilities.Services.dataService.dataService;
 
 namespace giffy.utilities.Services.bindService
 {
+    /// <summary>
+    /// Сервис для создания действующих биндов и отслеживания их нажатий.
+    /// </summary>
     public abstract class bindServiceAbstract : IBindService
     {
         private List<string> bindStrings;
@@ -25,6 +28,11 @@ namespace giffy.utilities.Services.bindService
             updateBindsData();
         }
 
+        /// <summary>
+        /// Метод создания хоткеев для отслеживания.
+        /// Саму регистрацию смотреть нужно в классе <see cref="HotKey"/>
+        /// </summary>
+        /// <param name="window"></param>
         public void initializeKeyBinds(Window window)
         {
             hk = new HotKey(window);
@@ -35,19 +43,39 @@ namespace giffy.utilities.Services.bindService
             }
 
         }
+
+        /// <summary>
+        /// Метод получения всех биндов из бд
+        /// </summary>
         public void updateBindsData()
         {
             bindStrings = dataService.getBinds();
         }
+
+        /// <summary>
+        /// Метод регистрации бинда
+        /// </summary>
+        /// <param name="keyString"></param>
         public void registerKey(string keyString)
         {
             Enum.TryParse(keyString, true, out Key key);
             hk.Register(key);
         }
+
+        /// <summary>
+        /// Метод удаления бинда
+        /// </summary>
+        /// <param name="keyString"></param>
         public void disposeKey(string keyString)
         {
             hk.DisposeBind(keyString);
         }
+
+        /// <summary>
+        /// Метод который вызывается при нажатии на бинд.
+        /// Тут получается гиф и передается в сервис вывода гиф на экран
+        /// </summary>
+        /// <param name="key"></param>
         public void onBindKeyPressed(Key key)
         {
             string bind = key.ToString();

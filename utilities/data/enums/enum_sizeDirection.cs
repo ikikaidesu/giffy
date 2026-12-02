@@ -6,6 +6,9 @@ using System.Threading.Tasks;
 
 namespace giffy.utilities.data.enums
 {
+    /// <summary>
+    /// Перечисление плоскостей 2д объекта
+    /// </summary>
     public enum enum_sizeDirection
     {
         width,

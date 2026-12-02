@@ -11,9 +11,10 @@ using System.Windows.Interop;
 
 namespace giffy.utilities.Services.bindService
 {
-    // весь этот класс я взял с стековерфлоу переделав под себя, так что я не знаю что делают большинство вещей...
+    // весь этот класс я взял с стековерфлоу переделав под себя, так что объяснить все я не смогу...
     public class HotKey : IDisposable
     {
+        // адрес/что-то чтобы дать понять винде, что мы остлеижваем нажатия клавиши
         private const int WM_HOTKEY = 0x0312;
 
         [DllImport("user32.dll", SetLastError = true)]
@@ -34,6 +35,8 @@ namespace giffy.utilities.Services.bindService
         private readonly IntPtr _handle;
 
         private int _nextId = 0;
+
+        // список действующих биндов
         private Dictionary<int, Key> _registeredKeys = new Dictionary<int, Key>();
 
         public event Action<Key> HotKeyPressed;
@@ -46,6 +49,11 @@ namespace giffy.utilities.Services.bindService
             _source.AddHook(WndProc);
         }
 
+        /// <summary>
+        /// Метод регистрации/добавления бинда в список отслеживаемых биндов
+        /// </summary>
+        /// <param name="key"></param>
+        /// <returns></returns>
         public bool Register(Key key)
         {
             if (_registeredKeys.Values.Contains(key))
@@ -69,6 +77,10 @@ namespace giffy.utilities.Services.bindService
             return true;
         }
 
+        /// <summary>
+        /// Метод удаления регистрации бинда
+        /// </summary>
+        /// <param name="id"></param>
         public void Unregister(int id)
         {
             if (_registeredKeys.ContainsKey(id) == false)
@@ -79,6 +91,16 @@ namespace giffy.utilities.Services.bindService
             _registeredKeys.Remove(id);
         }
 
+        /// <summary>
+        /// Метод получения сообщений от винды дабы она смогла нам сказать когда клавиша нажата.
+        /// Грубо говоря винда сообщает нам когда выбранные нами клавиши нажаты и указывает какая именно
+        /// </summary>
+        /// <param name="hwnd"></param>
+        /// <param name="msg"></param>
+        /// <param name="wParam"></param>
+        /// <param name="lParam"></param>
+        /// <param name="handled"></param>
+        /// <returns></returns>
         private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
         {
             if (msg == WM_HOTKEY)
@@ -95,6 +117,9 @@ namespace giffy.utilities.Services.bindService
             return IntPtr.Zero;
         }
 
+        /// <summary>
+        /// Метод уничтожения хоткеев
+        /// </summary>
         public void Dispose()
         {
             foreach (int id in _registeredKeys.Keys.ToList())
@@ -105,6 +130,10 @@ namespace giffy.utilities.Services.bindService
             _source.RemoveHook(WndProc);
         }
 
+        /// <summary>
+        /// Метод удаления бинда по его названию
+        /// </summary>
+        /// <param name="keyString"></param>
         public void DisposeBind(string keyString)
         {
             Enum.TryParse(keyString, true, out Key key);

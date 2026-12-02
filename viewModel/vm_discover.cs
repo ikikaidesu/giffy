@@ -74,6 +74,9 @@ namespace giffy.viewModel
             }
         }
 
+        private string gifIsDownloaded = "Ваша gif из интернета успешно установилась!";
+        private string gifDownloadError= "В ходе установки gif из интернета произошла ошибка, попробуйте еще раз и проверьте свое соединение с интернетом.";
+
         public ICommand openAddEditGifCommand { get; set; }
         public ICommand closeAddEditGifCommand { get; set; }
         public ICommand saveAddEditGifCommand { get; set; }
@@ -191,9 +194,23 @@ namespace giffy.viewModel
             if (obj.GetType() == typeof(e_gif))
             {
                 e_gif gif = (e_gif)obj;
-                model.addGif(gif);
+                addGifAsync(gif);
             }    
             addEditGifVisibility = false;
+        }
+
+        private async void addGifAsync(e_gif gif)
+        {
+            bool result = await model.addGifAsync(gif);
+            switch (result)
+            {
+                case true:
+                    navigation.showInfo(gifIsDownloaded);
+                    break;
+                case false:
+                    navigation.showError(gifDownloadError);
+                    break;
+            }
         }
     }
 }

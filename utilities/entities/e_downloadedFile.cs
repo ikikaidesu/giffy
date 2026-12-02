@@ -8,6 +8,17 @@ using System.Threading.Tasks;
 
 namespace giffy.utilities.entities
 {
+    /// <summary>
+    /// Сущность для передачи данных при скачивании файла в поток на странице discovery.
+    /// <br/>
+    /// Содержит:
+    /// <br/>
+    /// _response - ответ на запрос апи,
+    /// <br/>
+    /// _httpClient - клиент через которого это все проходит
+    /// <br/>
+    /// stream - сам поток для сохранения в него гифки
+    /// </summary>
     public class e_downloadedFile : IDisposable
     {
         private HttpResponseMessage _response;

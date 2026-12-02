@@ -16,12 +16,16 @@ using dataServ = giffy.utilities.Services.dataService.dataService;
 using bindServ = giffy.utilities.Services.bindService.bindService;
 using showGifServ = giffy.utilities.Services.showGifService.showGifService;
 using trayServ = giffy.utilities.Services.trayService.trayService;
+using startUpServ = giffy.utilities.Services.startUpService.startUpService;
 
 using giffy.utilities.Services.localDbService;
 using giffy.utilities.Services.apiService;
 
 namespace giffy.utilities.Services.serviceLocator
 {
+    /// <summary>
+    /// Сервис реализующий частично синглтон для удобного обращения к любому из сервисов в любой точке проекта
+    /// </summary>
     public class serviceLocator
     {
         public dirService directoryService { get; private set; }
@@ -34,10 +38,11 @@ namespace giffy.utilities.Services.serviceLocator
         public bindServ bindService { get; private set; }
         public showGifServ showGifService { get; private set; }
         public trayServ trayService { get; private set; }
+        public startUpServ startUpService { get; private set; }
         public static serviceLocator instance { get; private set; }
         public serviceLocator(dirService dirService, FileServ fileService, txtServ txtService, ymlServ yamlService, LocalDb dbService, 
                               dataServ dataService, apiServ apiService, bindServ bindService, showGifServ showGifService,
-                              trayServ trayService)
+                              trayServ trayService, startUpServ startUpService)
         {
             directoryService = dirService;
             this.fileService = fileService;
@@ -49,6 +54,7 @@ namespace giffy.utilities.Services.serviceLocator
             this.bindService = bindService;
             this.showGifService = showGifService;
             this.trayService = trayService;
+            this.startUpService = startUpService;
             instance = this;
         }
     }

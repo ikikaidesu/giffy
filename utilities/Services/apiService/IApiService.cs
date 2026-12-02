@@ -12,6 +12,5 @@ namespace giffy.utilities.Services.apiService
         void getApiKey();
         Task<List<e_gif>> getPopularGifsAsync();
         Task<List<e_gif>> getGifsBySearchAsync(string search);
-        bool checkIfReturnedDataCorrect(object data);
     }
 }

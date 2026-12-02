@@ -9,6 +9,9 @@ using System.Windows.Data;
 
 namespace giffy.utilities.converters
 {
+    /// <summary>
+    /// Преобразователь булева типа данных в тип данных видимости. При true объект виден, при false скрыт
+    /// </summary>
     public class cnvtr_boolVisibilityConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)

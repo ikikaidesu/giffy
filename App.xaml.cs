@@ -6,6 +6,7 @@ using giffy.utilities.Services.fileService;
 using giffy.utilities.Services.localDbService;
 using giffy.utilities.Services.serviceLocator;
 using giffy.utilities.Services.showGifService;
+using giffy.utilities.Services.startUpService;
 using giffy.utilities.Services.trayService;
 using giffy.utilities.Services.txtService;
 using giffy.utilities.Services.ymlService;
@@ -69,9 +70,11 @@ namespace giffy
             showGifService showGifService = new showGifService(showGifWindow, showGifVM);
             // сервис создания трея
             trayService trayService = new trayService(mainWindow);
+            // сервис стартапа
+            startUpService startUpService = new startUpService();
 
             // сервис локатор
-            serviceLocator serviceLocator = new serviceLocator(dirService, fileService, txtService, yamlService, dbService, dataService, apiService, bindService, showGifService, trayService);
+            serviceLocator serviceLocator = new serviceLocator(dirService, fileService, txtService, yamlService, dbService, dataService, apiService, bindService, showGifService, trayService, startUpService);
             // апи сама себе ключ получает
             apiService.getApiKey();
             // бинд сервис регистрирует бинды для отслежки
@@ -79,6 +82,7 @@ namespace giffy
             // трей сервис создает иконку в трее
             trayService.initializeData();
 
+            // наконец само окно настраиваем и показываем
             mainVM = new vm_navigation();
             mainWindow.DataContext = mainVM;
             mainWindow.Show();

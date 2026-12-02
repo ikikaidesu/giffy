@@ -17,5 +17,6 @@ namespace giffy.utilities.Services.fileService
         string readAllFileText(string path);
         void writeFileText(string path, string text);
         void deleteFile(string path);
+        void createShortCut(string dir, string fileName);
     }
 }

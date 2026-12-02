@@ -183,10 +183,10 @@ namespace giffy.viewModel
         {
             if (gifInteractWith != null)
             {
-                model.deleteGif(gifInteractWith);
-
                 gifs.Remove(gifInteractWith);
                 gifInteractWith = null;
+
+                model.deleteGif(gifInteractWith);
             }
 
             closeDeleteGif(null);

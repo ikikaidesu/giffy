@@ -14,6 +14,9 @@ using txtServ =  giffy.utilities.Services.txtService.txtService;
 
 namespace giffy.utilities.Services.apiService
 {
+    /// <summary>
+    /// Сервис для взаимодействия с апи giphy
+    /// </summary>
     public abstract class apiServiceAbstract : IApiService
     {
         private string _apiKey;
@@ -30,12 +33,19 @@ namespace giffy.utilities.Services.apiService
         }
 
 
+        /// <summary>
+        /// Метод получения апи ключа пользователя из .txt файла.
+        /// </summary>
         public void getApiKey()
         {
             _apiKey = serviceLocator.serviceLocator.instance.txtService.getFileContent();
         }
 
-
+        /// <summary>
+        /// Метод запроса к апи
+        /// </summary>
+        /// <param name="url">Ссылка запрос</param>
+        /// <returns>Json-ответ</returns>
         private async Task<string> doRequestToApiAsync(string url)
         {
             using (HttpClient client = new HttpClient())
@@ -50,13 +60,15 @@ namespace giffy.utilities.Services.apiService
             }
         }
 
+        /// <summary>
+        /// Метод получения популярных гифок от апи
+        /// </summary>
+        /// <returns>Список из гифок</returns>
         public async Task<List<e_gif>> getPopularGifsAsync()
         {
             List<e_gif> result = new List<e_gif>();
 
-            List<string> urls = new List<string>();
-
-
+            // запрос 
             string url = $"http://api.giphy.com/v1/gifs/trending?api_key={_apiKey}&limit={gifRequestLimit}";
             string jsonData = await doRequestToApiAsync(url);
             JsonNode json = JsonNode.Parse(jsonData);
@@ -64,6 +76,7 @@ namespace giffy.utilities.Services.apiService
 
             foreach (var i in JsonData)
             {
+                // вытаскивание из объекта данных для гифки
                 string gifName = i[9].ToString();
                 JsonObject gifImages = (JsonObject)i[17];
                 JsonObject gifOriginalImage = (JsonObject)gifImages[0];
@@ -96,13 +109,16 @@ namespace giffy.utilities.Services.apiService
             return result;
         }
 
+        /// <summary>
+        /// Метод получения гифок по запросу
+        /// </summary>
+        /// <param name="search">Запрос</param>
+        /// <returns>Список с гифками</returns>
         public async Task<List<e_gif>> getGifsBySearchAsync(string search)
         {
             List<e_gif> result = new List<e_gif>();
 
-            List<string> urls = new List<string>();
-
-
+            // запрос
             string url = $"http://api.giphy.com/v1/gifs/search?api_key={_apiKey}&q={search}&limit={gifRequestLimit}";
             string jsonData = await doRequestToApiAsync(url);
             JsonNode json = JsonNode.Parse(jsonData);
@@ -110,6 +126,7 @@ namespace giffy.utilities.Services.apiService
 
             foreach (var i in JsonData)
             {
+                // вытаскивание из объекта данных для гифки
                 string gifName = i[9].ToString();
                 JsonObject gifImages = (JsonObject)i[17];
                 JsonObject gifOriginalImage = (JsonObject)gifImages[0];
@@ -143,13 +160,11 @@ namespace giffy.utilities.Services.apiService
         }
 
 
-        public bool checkIfReturnedDataCorrect(object data)
-        {
-
-
-            return false;
-        }
-
+        /// <summary>
+        /// Метод скачивания гифки по ссылке в поток для дальнейшего скачивания в папку кеша программы.
+        /// </summary>
+        /// <param name="url">прямая ссылка на гиф</param>
+        /// <returns>Данные файла для работы с ними</returns>
         public async Task<e_downloadedFile> downloadFileAsync(string url)
         {
             HttpResponseMessage response = await httpClient.GetAsync(url, HttpCompletionOption.ResponseHeadersRead);

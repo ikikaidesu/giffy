@@ -7,7 +7,16 @@ using System.Windows;
 
 namespace giffy.utilities.entities
 {
-    public  class e_sizeButton : mainViewModel
+    /// <summary>
+    /// Сущность для передачи данных кнопки.
+    /// <br/>
+    /// Содержит:
+    /// <br/>
+    /// pos - позиция (Х - left, Y - top),
+    /// <br/>
+    /// size - размер (Х - width, Y - height),
+    /// </summary>
+    public class e_sizeButton : mainViewModel
     {
         private Vector _pos;
         public Vector pos

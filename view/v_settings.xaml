@@ -23,26 +23,26 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
 
-                <TextBlock Text="Громкость"
+                <!--<TextBlock Text="Громкость"
+                           Grid.Row="1"
+                           Grid.Column="0"
+                           Style="{StaticResource TextBlock_settingsParameter}"/>-->
+                
+                <TextBlock Text="Включать при запуске системы?"
                            Grid.Row="0"
                            Grid.Column="0"
                            Style="{StaticResource TextBlock_settingsParameter}"
                            Margin="0,0,0,25"/>
-                
-                <TextBlock Text="Включать при запуске системы?"
-                           Grid.Row="1"
-                           Grid.Column="0"
-                           Style="{StaticResource TextBlock_settingsParameter}"/>
 
-                <Slider Grid.Row="0" 
+                <!--<Slider Grid.Row="1" 
                         Grid.Column="1" 
                         Margin="15,0,0,0"
                         VerticalAlignment="Top"
                         HorizontalAlignment="Left"
                         Style="{StaticResource slider_default}"
-                        Value="{Binding volume, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        Value="{Binding volume, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>-->
 
-                <ToggleButton Grid.Row="1" 
+                <ToggleButton Grid.Row="0" 
                               Grid.Column="1"
                               HorizontalAlignment="Left"
                               Margin="15,0,0,0"
