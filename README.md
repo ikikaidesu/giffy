@@ -1,5 +1,5 @@
 <p align="center">
-      <img src="https://i.ibb.co/hFKKn7WH/giffy-logo.png" alt="Project Logo">
+      <img src="https://i.ibb.co/530VBnJ/giffy-logo.png" alt="Project Logo">
 </p>
 
 <p align="center">
