@@ -146,7 +146,6 @@ namespace giffy.viewModel
         private void closeDeleteGif(object obj)
         {
             deleteGifVisibility = false;
-            gifInteractWith = null;
         }
 
         /// <summary>
@@ -212,7 +211,7 @@ namespace giffy.viewModel
                     model.editGif(gif);
                 }
             }
-
+            addEditDataContext.updateData(null, null);
             closeAddEditGif(null);
         }
 
@@ -224,10 +223,11 @@ namespace giffy.viewModel
         {
             if (gifInteractWith != null)
             {
+                // принудительно убираем путь потому что иначе путь к гиф будет храниться в кеше и не даст удалить файл
+                gifs.First(ch => ch.id == gifInteractWith.id).path = "";
                 gifs.Remove(gifInteractWith);
-                gifInteractWith = null;
-
                 model.deleteGif(gifInteractWith);
+                gifInteractWith = null;
             }
 
             closeDeleteGif(null);

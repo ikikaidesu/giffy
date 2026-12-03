@@ -20,7 +20,7 @@ namespace giffy.utilities.Services.trayService
         private Window _mainWindow;
 
         public trayServiceAbstract(Window window)
-        { 
+        {
             _mainWindow = window;
         }
 
@@ -72,10 +72,16 @@ namespace giffy.utilities.Services.trayService
         /// </summary>
         public void closeProgram()
         {
-            _notifyIcon.Visible = false;
-            _notifyIcon.Dispose();
+            hideTrayIcon();
             _contextMenu.Dispose();
             System.Windows.Application.Current.Shutdown();
+        }
+
+        public void hideTrayIcon()
+        {
+            _notifyIcon.Visible = false;
+            _notifyIcon.Dispose();
+            _notifyIcon = null;
         }
     }
 }

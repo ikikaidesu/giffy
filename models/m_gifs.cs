@@ -92,9 +92,9 @@ namespace giffy.models
         /// <param name="gif"></param>
         public void deleteGif(e_gif gif)
         {
+            serviceLocator.instance.fileService.deleteFile(gif.path);
             serviceLocator.instance.dbService.dataService.gifService.DeleteDataById(gif.id);
             serviceLocator.instance.dataService.deleteGif(gif);
-            serviceLocator.instance.fileService.deleteFile(gif.path);
         }
     }
 }

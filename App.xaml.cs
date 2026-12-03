@@ -92,7 +92,6 @@ namespace giffy
             catch (Exception ex)
             {
                 MessageBox.Show("Ошибка при запуске приложения: " + ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
-                Application.Current.Shutdown();
             }
         }
     }
