@@ -66,6 +66,11 @@ namespace giffy.viewModel
             }
         }
 
+        /// <summary>
+        /// Метод для обновления даных в окне вывода гифки.
+        /// Данные сначала обнуляются, а потом ставятся новые
+        /// </summary>
+        /// <param name="gif">Новая гифка</param>
         public void updateData(e_gif gif)
         {
             resetData();
@@ -80,6 +85,10 @@ namespace giffy.viewModel
             top = gif.pos.Y;
         }
 
+
+        /// <summary>
+        /// Метод для сброса данных гифки которая выводится
+        /// </summary>
         public void resetData()
         {
             path = null;

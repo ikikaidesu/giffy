@@ -6,9 +6,11 @@
              xmlns:local="clr-namespace:giffy.view.elements"
              x:Name="selectGifFile"
              mc:Ignorable="d">
+    <!-- Элемент для выбора файла в окне добавления/изменения гифок -->
     <Border Style="{StaticResource border_gifAddEditFile}"
             Margin="0,10,0,0">
         <StackPanel Orientation="Horizontal">
+            <!-- Кнопка с иконкой -->
             <Button Style="{StaticResource button_transparent}"
                     Command="{Binding openFolderDialogCommand, ElementName=selectGifFile}">
                 <Border Background="#2A2A3E">
@@ -21,6 +23,8 @@
             </Button>
 
             <Grid Margin="15,0,0,0">
+                
+                <!-- Текст -->
                 <TextBlock Foreground="White"
                        Text="{Binding path, ElementName=selectGifFile}"
                        FontSize="16"

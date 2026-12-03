@@ -93,6 +93,9 @@ namespace giffy.viewModel
             initializeData();
         }
 
+        /// <summary>
+        /// Метод инициализации данных.
+        /// </summary>
         private void initializeData()
         {
             gifs = new ObservableCollection<e_gif>();
@@ -106,6 +109,9 @@ namespace giffy.viewModel
             fillGifsAsync();
         }
 
+        /// <summary>
+        /// Асихнронный метод получения гифок из инета. При входе выводятся сначала гифки популярные. Дабы не застопорить вывод метод асихнронен
+        /// </summary>
         private async void fillGifsAsync()
         {
 
@@ -118,10 +124,14 @@ namespace giffy.viewModel
             }
         }
 
+        /// <summary>
+        /// Метод поиска гифок по вводимому тексту
+        /// </summary>
         private void searchGif()
         {
             if (string.IsNullOrEmpty(searchText) == true)
             {
+                // Если строка пустая - вывести популярные гифки которые мы сохранили после первого вывода
                 releaseSearchToken();
 
                 gifs.Clear();
@@ -132,24 +142,33 @@ namespace giffy.viewModel
             }
             else
             {
+                // если строка не пустая - запускаем поиск с техникой дебаунса
                 debounceSearch();
             }
         }
 
+        /// <summary>
+        ///  Метод оповещения токена о том, что действие(поиск) отменилось
+        /// </summary>
         private void releaseSearchToken()
         {
             _searchTokenSource?.Cancel();
             _searchTokenSource?.Dispose();
         }
 
+        /// <summary>
+        /// Метод поиска техникой дебаунса.
+        /// <br/>
+        /// Суть в том, что после каждого изменения строки мы ждем произвольное число прежде чем вызвать метод поиска.
+        /// </summary>
         private async void debounceSearch()
         {
             releaseSearchToken();
             _searchTokenSource = new CancellationTokenSource();
             CancellationToken token = _searchTokenSource.Token;
 
-            // трай нужен ведь в случае отмены операции
-            // ниже ожидание таймера выдаст ошибку
+            // производим ожидание прежде чем начать поиск по тексту
+            // в случае если строка изменится, то токен отменится и выдаст об этом оповещение в виде ошибки OperationCanceledException
             try
             {
                 await Task.Delay(TimeSpan.FromMilliseconds(_timerTimeMax), token);
@@ -162,6 +181,10 @@ namespace giffy.viewModel
             }
         }
 
+        /// <summary>
+        /// Метод получения гифок из запроса
+        /// </summary>
+        /// <returns></returns>
         private async Task getSearchGifs()
         {
             gifs.Clear();
@@ -172,6 +195,10 @@ namespace giffy.viewModel
             }
         }
 
+        /// <summary>
+        /// Метод открытия окна добавления/изменения(хотя в обзоре только добавлять можно) гифок.
+        /// </summary>
+        /// <param name="obj"></param>
         private void openAddEditGif(object obj)
         {
             if (obj.GetType() == typeof(e_gif))
@@ -184,11 +211,19 @@ namespace giffy.viewModel
             addEditGifVisibility = true;
         }
 
+        /// <summary>
+        /// Метод закрытия окна добавления/изменения(хотя в обзоре только добавлять можно) гифок.
+        /// </summary>
+        /// <param name="obj"></param>
         private void closeAddEditGif(object obj)
         {
             addEditGifVisibility = false;
         }
 
+        /// <summary>
+        /// Метод сохранения гифки в окне добавления/изменения(хотя в обзоре только добавлять можно) гифок.
+        /// </summary>
+        /// <param name="obj"></param>
         private void saveAddEditGif(object obj)
         {
             if (obj.GetType() == typeof(e_gif))
@@ -199,6 +234,10 @@ namespace giffy.viewModel
             addEditGifVisibility = false;
         }
 
+        /// <summary>
+        /// Метод добавления гифки в бд с оповещением об этом.
+        /// </summary>
+        /// <param name="gif"></param>
         private async void addGifAsync(e_gif gif)
         {
             bool result = await model.addGifAsync(gif);

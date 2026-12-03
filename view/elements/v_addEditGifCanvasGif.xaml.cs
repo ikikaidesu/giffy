@@ -94,7 +94,12 @@ namespace giffy.view.elements
             UpdatePosition(e);
         }
 
-        // обновялем позицию
+        /// <summary>
+        /// Метод обновления позиции гифки.
+        /// <br/>
+        /// Суть работы в том, что мы получаем новую позицию гифки через отслеживание мыши
+        /// </summary>
+        /// <param name="e"></param>
         void UpdatePosition(MouseEventArgs e)
         {
             var point = e.GetPosition(container);
@@ -102,6 +107,7 @@ namespace giffy.view.elements
             // новая позиция гифки
             Vector pos = (Vector)(point - relativeMousePos);
 
+            // сохраняем все данные для передачи в метод изменения размера
             e_canvasMoveGifButton result = new e_canvasMoveGifButton()
             {
                 canvasSize = new Vector()

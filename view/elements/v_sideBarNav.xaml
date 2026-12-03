@@ -7,22 +7,25 @@
              Name="sideBarNav"
              mc:Ignorable="d" 
              Width="75" Background="#252538">
+    <!-- Боковая навигационная панель -->
     <Grid>
         <StackPanel HorizontalAlignment="Center"
                     VerticalAlignment="Top"
                     Margin="0,15,0,0">
+            <!-- Иконка приложения -->
             <Path Data="{StaticResource iconLogo}"
                       Fill="#CBA6F7"
                       Height="48"
                       Width="48"
                       Stretch="Uniform"/>
-
+            <!-- Полоска -->
             <Border Height="1"
                     Width="55"
                     Background="#D9D9D9"
                     Margin="0,20,0,0"
                     CornerRadius="1"/>
 
+            <!-- Иконки страниц -->
             <StackPanel Margin="0,20,0,0">
                 <RadioButton GroupName="sideBarNav"
                              Margin="0,0,0,15"

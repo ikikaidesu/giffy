@@ -10,6 +10,8 @@
              Focusable="True"
              IsVisibleChanged="gifAddEditBind_IsVisibleChanged"
              d:DesignHeight="600" d:DesignWidth="720">
+    
+    <!-- Окно для получения клавиши для привязки в окне добавления/изменения гифки -->
     <Grid>
         <Grid Style="{StaticResource Grid_backgroundFade}"/>
 
@@ -26,6 +28,7 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
+                <!-- текст -->
                 <Grid Grid.Row="0">
                     <TextBlock Text="Нажмите любую клавишу..."
                            TextWrapping="Wrap"
@@ -35,6 +38,7 @@
                            FontSize="32"/>
                 </Grid>
 
+                <!-- кнопка назад -->
                 <Button Grid.Row="1"
                         Style="{StaticResource button_transparent}"
                         Command="{Binding closeCommand, ElementName=gifAddEditBind}">

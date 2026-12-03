@@ -12,6 +12,9 @@ using System.Windows;
 
 namespace giffy.utilities.Services.localDbService
 {
+    /// <summary>
+    /// Сервис для взаимодействия с таблицой gifs из базы данных
+    /// </summary>
     public class dbDataGifService : localDbAbstractService, IDbDataService
     {
         public static dbDataGifService instance { get; private set; }
@@ -21,6 +24,10 @@ namespace giffy.utilities.Services.localDbService
             instance = this;
         }
 
+        /// <summary>
+        /// Метод получения всех данных из таблицы
+        /// </summary>
+        /// <returns>Список гифок</returns>
         public List<e_IDbEntity> GetAllData() 
         {
             List<e_IDbEntity> result = new List<e_IDbEntity>();
@@ -47,6 +54,11 @@ namespace giffy.utilities.Services.localDbService
             return result;
         }
 
+        /// <summary>
+        /// Метод получения данных с таким айди
+        /// </summary>
+        /// <param name="id">Айди сущности которую нужно получить</param>
+        /// <returns>Сущность с таким айди</returns>
         public e_IDbEntity getDataById(int id)
         {
             e_gif result = new e_gif();
@@ -72,7 +84,11 @@ namespace giffy.utilities.Services.localDbService
             return result;
         }
 
-        // просто вынес повторяющийся код заполнения экземпляра в отдельный метод
+        /// <summary>
+        /// Метод заполнения данных гифки из бд
+        /// </summary>
+        /// <param name="reader">Полученные данные из бд в виде потока чтения</param>
+        /// <returns>Гифка с заполненными данными</returns>
         private e_gif MapGif(SqliteDataReader reader)
         {
             e_gif result;
@@ -103,6 +119,11 @@ namespace giffy.utilities.Services.localDbService
         }
 
 
+        /// <summary>
+        /// Метод добавления данных в таблицу
+        /// </summary>
+        /// <param name="data">Новая гифка</param>
+        /// <returns>Айди новой гифки для присваивания</returns>
         public int AddData(e_IDbEntity data)
         {
             int result = -1;
@@ -144,6 +165,10 @@ namespace giffy.utilities.Services.localDbService
         }
 
 
+        /// <summary>
+        /// Метод удаления данных из таблицы по айди
+        /// </summary>
+        /// <param name="id">Айди сущности которую нужно удалить</param>
         public void DeleteDataById(int id)
         {
             string sqlGif = $@"DELETE FROM gifs WHERE id = @id";
@@ -160,6 +185,11 @@ namespace giffy.utilities.Services.localDbService
                 }
             }
         }
+
+        /// <summary>
+        /// Метод обновления данных в таблице 
+        /// </summary>
+        /// <param name="newData">Сущность с уже обновленными данными</param>
         public void UpdateData(e_IDbEntity newData) 
         {
             e_gif gifData = newData as e_gif;

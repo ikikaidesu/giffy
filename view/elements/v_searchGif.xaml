@@ -6,12 +6,14 @@
              xmlns:local="clr-namespace:giffy.view.elements"
              Name="searchGif"
              mc:Ignorable="d">
+    <!-- Блок для поиска гифки в обзоре гифок из инета-->
     <Border Style="{StaticResource border_gifDiscoverSearch}">
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
+            <!-- иконка -->
             <Border Background="#2A2A3E"
                         Grid.Column="0">
                 <Path Data="{StaticResource iconSearch}"
@@ -21,6 +23,7 @@
 
             <Grid Margin="15,0,0,0"
                       Grid.Column="1">
+                <!-- Текст -->
                 <TextBlock IsHitTestVisible="False"
                                Text="Введите запрос..."
                                Foreground="Gray"
@@ -37,6 +40,7 @@
                         </Style>
                     </TextBlock.Style>
                 </TextBlock>
+                <!-- Ввод текста -->
                 <TextBox Background="Transparent"
                          BorderThickness="0"
                          Text="{Binding searchText, ElementName=searchGif, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"

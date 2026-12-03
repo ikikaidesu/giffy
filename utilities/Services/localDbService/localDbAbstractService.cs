@@ -10,6 +10,9 @@ using System.Threading.Tasks;
 
 namespace giffy.utilities.Services.localDbService
 {
+    /// <summary>
+    /// Сервис для взаимодействия с файлом базы данных программы
+    /// </summary>
     public abstract class localDbAbstractService : ILocalDbService
     {
         protected string _dbPath;
@@ -28,10 +31,18 @@ namespace giffy.utilities.Services.localDbService
             _connectionString = $"Data Source={_dbPath};Foreign Keys=True";
         }
 
+        /// <summary>
+        /// Метод проверки существует ли база данных
+        /// </summary>
+        /// <returns></returns>
         public bool isDbExist()
         {
             return _fileService.isFileExist(_dbPath);
         }
+
+        /// <summary>
+        /// Метод создания файла базы данных
+        /// </summary>
         public void createDb()
         {
             // создания файла бдшки
@@ -41,6 +52,10 @@ namespace giffy.utilities.Services.localDbService
 
             }
         }
+
+        /// <summary>
+        ///  Метод создания таблиц базы данных в файле
+        /// </summary>
         public void createTables()
         {
             string sqlGifs = @"CREATE TABLE IF NOT EXISTS gifs (
@@ -65,6 +80,10 @@ namespace giffy.utilities.Services.localDbService
             }
 
         }
+
+        /// <summary>
+        /// Метод создания и заполнения базы данных если ее нет
+        /// </summary>
         public void createDbIfNotExist()
         {
             if (isDbExist() == false)

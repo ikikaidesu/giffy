@@ -9,6 +9,7 @@
              MouseDown="OnMouseDown" 
              MouseUp="OnMouseUp"
              Cursor="Hand">
+    <!-- гифка которую мы двигаем в окне добавления/изменения гифки-->
     <Grid>
         <Image Style="{StaticResource image_gifAddEditCanvasGif}"
                d:Source="E:\бебра 2\giffy\utilities\data\images\cat-yes-sir.gif"

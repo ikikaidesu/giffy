@@ -8,6 +8,9 @@ using System.Threading.Tasks;
 
 namespace giffy.utilities.Services.localDbService
 {
+    /// <summary>
+    /// Сервис для взаимодействия со всеми сервисами отвечающими за какую-то из таблиц баз данных
+    /// </summary>
     public class DbDataService
     {
         private IDirectoryService _dirService;

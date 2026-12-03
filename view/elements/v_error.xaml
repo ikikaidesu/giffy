@@ -7,6 +7,7 @@
              mc:Ignorable="d" 
              Name="error"
              MaxWidth="450">
+    <!--Оповещение-ошибка о чем-либо -->
     <Grid>
         <Border CornerRadius="10"
             Background="#22201ECC">
@@ -20,12 +21,12 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
-                <!-- Боковая полоска -->
+                <!-- полоска -->
                 <Border Background="Red"
                         Grid.Column="0"
                         CornerRadius="10,0,0,10"/>
 
-                <!-- Основной контент -->
+                <!-- текст -->
                 <TextBlock Text="{Binding errorText, ElementName=error}"
                            TextWrapping="Wrap"
                            Grid.Column="1"

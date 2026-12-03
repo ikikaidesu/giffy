@@ -9,12 +9,14 @@
              xmlns:ws="https://schemas.elecho.dev/wpfsuite"
              Name="discover"
              d:DesignHeight="600" d:DesignWidth="725">
+    <!--Страница обзора гифок с инета -->
     <Grid Margin="15,15,15,15">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
+        <!-- Верхняя часть страницы с текстом и поиском-->
         <Grid Grid.Row="0">
             <StackPanel Orientation="Vertical">
                 <TextBlock Text="Поиск GIF"
@@ -34,6 +36,7 @@
             </StackPanel>
         </Grid>
 
+        <!-- Вывод гифок -->
         <Grid Grid.Row="1"
               Margin="0,30,0,0">
             <ScrollViewer Style="{StaticResource scrollViewer_verticalHorizontal}">

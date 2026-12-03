@@ -7,10 +7,11 @@
              xmlns:gif="http://wpfanimatedgif.codeplex.com"
              x:Name="discoverGif"
              mc:Ignorable="d">
+    <!-- гифка из обзора гифок которая при наведении показывает гифку -->
     <Border MouseEnter="Border_MouseEnter">
         <Grid Background="#CBA6F7"
               Height="{Binding gifHeight, ElementName=discoverGif}">
-            <!-- Статичное изображение -->
+            <!-- картинка -->
             <Image Source="{Binding path, ElementName=discoverGif}"
                    d:Source="/utilities/data/images/cat-yes-sir.gif"
                    Stretch="Fill">
@@ -27,7 +28,7 @@
                 </Image.Style>
             </Image>
 
-            <!-- GIF -->
+            <!-- гифка -->
             <Image gif:ImageBehavior.AnimatedSource="{Binding gifPath, ElementName=discoverGif}"
                    Name="gif"
                    Stretch="Fill">

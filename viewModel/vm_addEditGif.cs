@@ -114,6 +114,10 @@ namespace giffy.viewModel
             clickSaveComamnd = new relayCommand(clickSave);
         }
 
+        /// <summary>
+        /// Метод инициализации данных
+        /// </summary>
+        /// <param name="gif"></param>
         private void initializeData(e_gif gif)
         {
             widthButton = model.getWidthButton();
@@ -121,6 +125,11 @@ namespace giffy.viewModel
             usedBinds = new string[] { };
         }
 
+        /// <summary>
+        /// Метод получения стандартной гифки.
+        /// Нужен в случае если пользователь передал null сюда, а значит хочет создать новую гифку.
+        /// </summary>
+        /// <returns>Гифка с стандартными значениями</returns>
         private e_gif getDefaultGif()
         {
             e_gif gif = new e_gif()
@@ -134,6 +143,12 @@ namespace giffy.viewModel
             return gif;
         }
 
+        /// <summary>
+        /// Метод обновления переданной гифки в окно.
+        /// Вызывается вместе с методом открытия окна
+        /// </summary>
+        /// <param name="gif">Новая гифка</param>
+        /// <param name="usedBinds">Уже используемые бинды</param>
         public void updateData(e_gif gif, string[] usedBinds)
         {
             if (gif == null)
@@ -161,15 +176,25 @@ namespace giffy.viewModel
             moveSizeButtons(currentGif);
         }
 
+        /// <summary>
+        /// Метод открытия окна для привязки клавиши
+        /// </summary>
+        /// <param name="obj"></param>
         private void openBindGif(object obj)
         {
             bindGifVisibility = true;
         }
 
+        /// <summary>
+        /// Метод закрытия окна привязки клавиши.
+        /// Окно закрывается при нажатии на клавишу или кнопку
+        /// </summary>
+        /// <param name="obj"></param>
         private void closeBindGif(object obj)
         {
             if (obj != null && obj.GetType() == typeof(string))
             {
+                // проверка есть ли такой бинд
                 string bind = obj.ToString();
                 if (usedBinds.Contains(bind) == true)
                 {
@@ -184,10 +209,15 @@ namespace giffy.viewModel
             bindGifVisibility = false;
         }
 
+        /// <summary>
+        /// Метод движения гифки
+        /// </summary>
+        /// <param name="obj"></param>
         private void moveGif(object obj)
         {
             if (obj.GetType() == typeof(e_canvasMoveGifButton))
             {
+                // данные о передвижении которые мы получаем из code-behind окна
                 e_canvasMoveGifButton result = (e_canvasMoveGifButton)obj;
 
                 // координаты сторон
@@ -223,6 +253,10 @@ namespace giffy.viewModel
             moveSizeButtons(currentGif);
         }
 
+        /// <summary>
+        /// Метод движения кнопок изменения размера. Из-за того, что кнопки не являются дочерними элементами гифки их нужно перемещать самостоятельно.
+        /// </summary>
+        /// <param name="gif"></param>
         private void moveSizeButtons(e_gif gif)
         {
             widthButton.pos = new Vector() { 
@@ -237,12 +271,18 @@ namespace giffy.viewModel
             };
         }
 
+        /// <summary>
+        /// Метод изменения размеров гифки
+        /// </summary>
+        /// <param name="obj"></param>
         private void sizeGif(object obj)
         {
             if (obj.GetType() == typeof(e_canvasGifSizeButton))
             {
+                // Данные о изменении размера получаем из code-behind элемента кнопки
                 e_canvasGifSizeButton result = (e_canvasGifSizeButton)obj;
 
+                // определяем по плоскости что именно нужно увеличить
                 switch (result.direction)
                 {
                     case enum_sizeDirection.width:
@@ -287,6 +327,10 @@ namespace giffy.viewModel
             moveSizeButtons(currentGif);
         }
 
+        /// <summary>
+        /// Метод открытия диалогового окна папки для выбора файла
+        /// </summary>
+        /// <param name="obj"></param>
         private void openFolderDialog(object obj)
         {
             string result = model.openFolderDialog();
@@ -299,8 +343,13 @@ namespace giffy.viewModel
             isGifToMoveVisible = true;
         }
 
+        /// <summary>
+        /// Метод сохранения гифки
+        /// </summary>
+        /// <param name="obj"></param>
         private void clickSave(object obj)
         {
+            // проверки на корректность данных
             bool showError = false;
             if (string.IsNullOrEmpty(currentGif.path))
             {

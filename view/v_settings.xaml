@@ -6,6 +6,7 @@
              xmlns:local="clr-namespace:giffy.view"
              mc:Ignorable="d" 
              d:DesignHeight="600" d:DesignWidth="725">
+    <!-- Окно настроек -->
     <Grid Margin="15">
         <StackPanel Orientation="Vertical">
             <TextBlock Text="Настройки" 
@@ -23,6 +24,7 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
 
+                <!-- Убрал изменение громкости так как отказался от добавления .webm -->
                 <!--<TextBlock Text="Громкость"
                            Grid.Row="1"
                            Grid.Column="0"

@@ -94,6 +94,9 @@ namespace giffy.viewModel
             initializeData();
         }
 
+        /// <summary>
+        /// Метод инициализации данных.
+        /// </summary>
         private void initializeData()
         {
             deleteGifVisibility = false;
@@ -108,6 +111,9 @@ namespace giffy.viewModel
             _gifInteractWith = null;
         }
 
+        /// <summary>
+        /// Метод получения гифок из бд из модели
+        /// </summary>
         private void fillGifs()
         {
             gifs = new ObservableCollection<e_gif>();
@@ -117,29 +123,50 @@ namespace giffy.viewModel
             }
         }
 
-
+        /// <summary>
+        /// Метод открытия окна удаления гифки
+        /// </summary>
+        /// <param name="obj"></param>
         private void openDeleteGif(object obj)
         {
             if (obj.GetType() == typeof(e_gif))
             {
+                // Все окна работают по принципу при котором открывая окно я получаю гифку из которой окно вызывается
+                // и присваиваю ее в свойство gifInteractWith для того чтобы удобно с ней взаимодействовать.
+                // так как в моменте можно открыть только одно конкретное окно, то такой способ идеально подходит
                 gifInteractWith = (e_gif)obj;
             }
             deleteGifVisibility = true;
         }
 
+        /// <summary>
+        /// Метод закрытия окна удаления гифки
+        /// </summary>
+        /// <param name="obj"></param>
         private void closeDeleteGif(object obj)
         {
             deleteGifVisibility = false;
+            gifInteractWith = null;
         }
 
+        /// <summary>
+        /// Метод открытия окна добавления/изменения гифки
+        /// </summary>
+        /// <param name="obj"></param>
         private void openAddEditGif(object obj)
         {
             if (obj != null && obj.GetType() == typeof(e_gif))
             {
+                // Все окна работают по принципу при котором открывая окно я получаю гифку из которой окно вызывается
+                // и присваиваю ее в свойство gifInteractWith для того чтобы удобно с ней взаимодействовать.
+                // так как в моменте можно открыть только одно конкретное окно, то такой способ идеально подходит
                 gifInteractWith = (e_gif)obj;
             }
             else
             {
+                // В данном случае мы проверяем передаваемый объект на то, передает ли он гифку или нет
+                // Если гиф не передана - пользователь хочет создать новую гиф
+                // Если передана - пользователь хочет изменить существующую
                 gifInteractWith = null;
             }
 
@@ -150,22 +177,32 @@ namespace giffy.viewModel
             addEditGifVisibility = true;
         }
 
+        /// <summary>
+        /// Метод закрытия окна добавления/изменения гифки
+        /// </summary>
+        /// <param name="obj"></param>
         private void closeAddEditGif(object obj)
         {
             addEditGifVisibility = false;
             gifInteractWith = null;
         }
 
+        /// <summary>
+        /// Метод сохранения результата в окне добавления/изменения гифки
+        /// </summary>
+        /// <param name="obj"></param>
         private void saveAddEditGif(object obj)
         {
             if (obj.GetType() == typeof(e_gif))
             {
                 e_gif gif = (e_gif)obj;
+                // Если нет айди - новая гифка
                 if (gif.id == -1)
                 {
                     e_gif newGif = model.addGif(gif);
                     gifs.Add(newGif);
                 }
+                // Если айди есть - существующая гифка
                 else
                 {
                     e_gif gifFromList = gifs.First(ch => ch.id == gif.id);
@@ -179,6 +216,10 @@ namespace giffy.viewModel
             closeAddEditGif(null);
         }
 
+        /// <summary>
+        /// Метод удаления гифки.
+        /// </summary>
+        /// <param name="obj"></param>
         private void deleteGif(object obj)
         {
             if (gifInteractWith != null)

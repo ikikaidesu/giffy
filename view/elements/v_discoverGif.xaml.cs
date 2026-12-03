@@ -49,6 +49,11 @@ namespace giffy.view.elements
         }
         public static readonly DependencyProperty gifPathProperty = DependencyProperty.Register("gifPath", typeof(string), typeof(v_discoverGif), new PropertyMetadata(default));
 
+        /// <summary>
+        /// Метод скрытия картинки и показывания гифки при наведении
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void Border_MouseEnter(object sender, MouseEventArgs e)
         {
             gifPath = path;

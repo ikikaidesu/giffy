@@ -50,14 +50,23 @@ namespace giffy.viewModel
             initializeData();
         }
 
+        /// <summary>
+        /// Метод инициализации данных.
+        /// </summary>
         private void initializeData()
         {
             e_settings settings = model.getSettings();
             volume = settings.volume;
             isStartWithSystem = settings.isStartWithSystem;
+            // 500 мс = 0.5 с.
             _timerTimeMax = 500;
         }
 
+        /// <summary>
+        /// Метод изменения громкости использующий технику дебаунса.
+        /// <br/>
+        /// Суть в том, что мы ждем 0.5с(произвольное число) прежде чем окончательно понять, что это выбор пользователя и меняем настройки.
+        /// </summary>
         private async void debounceVolume()
         {
             _searchTokenSource?.Cancel();
@@ -77,6 +86,9 @@ namespace giffy.viewModel
 
         }
 
+        /// <summary>
+        /// Метод вызова изменения настроек
+        /// </summary>
         private void changeSettings()
         {
             e_settings settings = new e_settings()

@@ -12,6 +12,9 @@ using fileServ = giffy.utilities.Services.fileService.fileService;
 
 namespace giffy.utilities.Services.ymlService
 {
+    /// <summary>
+    /// Сервис для взаимодействия с файлами типа .yaml/
+    /// </summary>
     public abstract class ymlServiceAbstract : IYmlService
     {
         private dirServ dirService;
@@ -31,21 +34,36 @@ namespace giffy.utilities.Services.ymlService
             string projectDir = dirService.getProjectDirectory();
             fulllPathFile = Path.Combine(projectDir, FileName);
         }
+
+        /// <summary>
+        /// Проверяем существует ли файл
+        /// </summary>
+        /// <returns></returns>
         public bool checkIfFileExists()
         {
             return fileService.isFileExist(fulllPathFile);
         }
+
+        /// <summary>
+        /// Создаем файл
+        /// </summary>
         public void createFile()
         {
             fileService.createFile(fulllPathFile);
         }
 
+        /// <summary>
+        /// Устанавливаем в файл стандартные данные
+        /// </summary>
         public void setDefaultDataFile()
         {
             e_settings settings = defaultSettings;
             setSettings(settings);
         }
 
+        /// <summary>
+        /// Создаем файл и вставляем в него стандартные данные
+        /// </summary>
         public void createIfNotExist()
         {
             if (checkIfFileExists() == false)
@@ -54,6 +72,11 @@ namespace giffy.utilities.Services.ymlService
                 setDefaultDataFile();
             }
         }
+
+        /// <summary>
+        /// Получаем данные из файла. В данном случае настройки из файла настроек.
+        /// </summary>
+        /// <returns></returns>
         public e_settings getSettings()
         {
             e_settings result = new e_settings();
@@ -65,6 +88,10 @@ namespace giffy.utilities.Services.ymlService
             return result;
         }
 
+        /// <summary>
+        /// Изменяем данные из файла. В данном случае настройки из файла настроек.
+        /// </summary>
+        /// <returns></returns>
         public void setSettings(e_settings newSettings)
         {
             ISerializer serializer = new SerializerBuilder().Build();

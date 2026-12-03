@@ -96,6 +96,10 @@ namespace giffy.viewModel
         }
 
 
+        /// <summary>
+        /// Метод навигации между страницами.
+        /// </summary>
+        /// <param name="page">Новая страница</param>
         public void navigateTo(e_pages page)
         {
             switch (page)
@@ -113,30 +117,48 @@ namespace giffy.viewModel
         }
 
 
+        /// <summary>
+        /// Метод перехода на страницу домашнюю с гифками
+        /// </summary>
+        /// <param name="obj"></param>
         private void goToGifPage(object obj)
         {
             navigateTo(e_pages.gifs);
         }
 
+        /// <summary>
+        /// Метод перехода на страницу обзора гифок с инета
+        /// </summary>
+        /// <param name="obj"></param>
         private void goToDiscoverPage(object obj)
         {
             navigateTo(e_pages.discover);
         }
 
+        /// <summary>
+        /// Метод перехода на страницу настроек
+        /// </summary>
+        /// <param name="obj"></param>
         private void goToSettingsPage(object obj)
         {
             navigateTo(e_pages.settings);
         }
 
 
+        /// <summary>
+        /// Метод отображения окошка с ошибкой.
+        /// </summary>
+        /// <param name="obj"></param>
         public void showError(string errorText)
         {
+            // Если окно скрыто, то показываем и запускаем таймер
             if (isErrorWindowVisible == false)
             {
                 this.errorText = errorText;
 
                 errorTimer();
             }
+            // если же окно уже открыто, то добавляем текст новый к ошибке, а также обнуляем таймер
             else
             {
                 if (this.errorText.Contains(errorText) == false)
@@ -147,6 +169,9 @@ namespace giffy.viewModel
             }
         }
 
+        /// <summary>
+        /// Метод таймера окна ошибки
+        /// </summary>
         private async void errorTimer()
         {
             isErrorWindowVisible = true;
@@ -161,14 +186,20 @@ namespace giffy.viewModel
             isErrorWindowVisible = false;
         }
 
+        /// <summary>
+        /// Метод отображения окошка с информацией.
+        /// </summary>
+        /// <param name="obj"></param>
         public void showInfo(string infoText)
         {
+            // Если окно скрыто, то показываем и запускаем таймер
             if (isInfoWindowVisible == false)
             {
                 this.infoText = infoText;
 
                 infoTimer();
             }
+            // если же окно уже открыто, то добавляем текст новый к информации, а также обнуляем таймер
             else
             {
                 if (this.infoText.Contains(infoText) == false)
@@ -179,6 +210,9 @@ namespace giffy.viewModel
             }
         }
         
+        /// <summary>
+        /// Метод таймера и информацией
+        /// </summary>
         public async void infoTimer()
         {
             isInfoWindowVisible = true;

@@ -32,12 +32,22 @@ namespace giffy.view.elements
         }
         public static readonly DependencyProperty closeCommandProperty = DependencyProperty.Register("closeCommand", typeof(ICommand), typeof(v_gifAddEditBind), new PropertyMetadata(default));
 
+        /// <summary>
+        /// Метод отслеживания нажатия клавиши в окне
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void gifAddEditBind_KeyDown(object sender, KeyEventArgs e)
         {
             string bind = e.Key.ToString();
             closeCommand.Execute(bind);
         }
 
+        /// <summary>
+        /// Метод оповещения окна о том, что при открытии этой страницы нужно отслеживать клавиатуру
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void gifAddEditBind_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
         {
             if (IsVisible)

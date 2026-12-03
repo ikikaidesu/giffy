@@ -9,8 +9,12 @@ using System.Windows.Forms;
 
 namespace giffy.utilities.Services.trayService
 {
+    /// <summary>
+    /// Сервис создания приложения в трее
+    /// </summary>
     public abstract class trayServiceAbstract : ITrayService
     {
+
         private NotifyIcon _notifyIcon;
         private ContextMenuStrip _contextMenu;
         private Window _mainWindow;
@@ -20,6 +24,9 @@ namespace giffy.utilities.Services.trayService
             _mainWindow = window;
         }
 
+        /// <summary>
+        /// Метод инициализации данных.
+        /// </summary>
         public void initializeData()
         {
             // создаем контекстное меню в трее
@@ -28,28 +35,41 @@ namespace giffy.utilities.Services.trayService
             _contextMenu.Items.Add("Открыть", null, (_, a) => openWindow());
             _contextMenu.Items.Add("Выход", null, (_, a) => closeProgram());
 
-            _notifyIcon = new System.Windows.Forms.NotifyIcon
+            // заполняем данные нашего приложения в трее
+            if (_notifyIcon == null)
             {
-                Icon = new Icon("resources/logo.ico"),
-                Text = "Giffy",
-                Visible = true,
-                ContextMenuStrip = _contextMenu
-            };
+                _notifyIcon = new NotifyIcon();
+                _notifyIcon.Icon = new Icon("resources/logo.ico");
+                _notifyIcon.Visible = true;
+                _notifyIcon.Text = "Giffy";
+                _notifyIcon.ContextMenuStrip = _contextMenu;
+            }
 
             _notifyIcon.DoubleClick += (_, a) => openWindow();
         }
 
+        /// <summary>
+        /// Метод открытия окна из трея
+        /// </summary>
         public void openWindow()
         {
             _mainWindow.Show();
             _mainWindow.WindowState = WindowState.Normal;
             _mainWindow.Activate();
         }
+
+        /// <summary>
+        /// Метод закрытия окна
+        /// </summary>
         public void hideWindow()
         {
             _mainWindow.Hide();
             _mainWindow.WindowState = WindowState.Minimized;
         }
+
+        /// <summary>
+        /// Метод завершения работы программы
+        /// </summary>
         public void closeProgram()
         {
             _notifyIcon.Visible = false;

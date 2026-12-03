@@ -9,6 +9,7 @@
              xmlns:el="clr-namespace:giffy.view.elements"
              MinWidth="600"
              MinHeight="400">
+    <!-- окно для добавления/изменения гифки -->
     <Grid>
         <Border Padding="20,20,0,20"
                 Background="#252538"
@@ -90,6 +91,7 @@
                                     Height="1080"
                                     Width="1920"
                                     Grid.Row="1">
+                                <!-- гифка -->
                                 <el:v_addEditGifCanvasGif gifPath="{Binding currentGif.path, Mode=OneWay}"
                                                           d:Visibility="Visible"
                                                           Visibility="{Binding isGifToMoveVisible, Converter={StaticResource boolVisibilityConverter}}"
@@ -98,6 +100,7 @@
                                                           Canvas.Left="{Binding currentGif.pos.X}"
                                                           Width="{Binding currentGif.size.X}"
                                                           Height="{Binding currentGif.size.Y}"/>
+                                <!-- метод изменения размера - ширина -->
                                 <el:v_addEditGifCanvasSizeButton d:Visibility="Visible"
                                                                  Visibility="{Binding isGifToMoveVisible, Converter={StaticResource boolVisibilityConverter}}"
                                                                  Canvas.Left="{Binding widthButton.pos.X}"
@@ -106,6 +109,7 @@
                                                                  Height="{Binding widthButton.size.Y}"
                                                                  sizeCommand="{Binding sizeGifCommand}"
                                                                  direction="{Binding widthDirection}"/>
+                                <!-- метод изменения размера - высота -->
                                 <el:v_addEditGifCanvasSizeButton d:Visibility="Visible"
                                                                  Visibility="{Binding isGifToMoveVisible, Converter={StaticResource boolVisibilityConverter}}"
                                                                  Canvas.Left="{Binding heightButton.pos.X}"

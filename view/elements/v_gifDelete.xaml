@@ -14,16 +14,20 @@
                 CornerRadius="10">
             <StackPanel Orientation="Vertical"
                         Margin="30,0,30,0">
+                <!-- Иконка -->
                 <Path Data="{StaticResource iconTrash}"
                       Stroke="White"
                       Height="89"
                       Width="89"
                       Stretch="Uniform"/>
+                
+                <!-- Текст -->
                 <TextBlock Text="Вы уверены?"
                            Margin="0,10,0,0"
                            Foreground="White"
                            FontSize="36"/>
 
+                <!-- Кнопки -->
                 <Grid Margin="0,15,0,0">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>

@@ -17,6 +17,7 @@
         Width="{Binding width, Mode=TwoWay}"
         Height="{Binding height, Mode=TwoWay}"
         Title="showGifWindow">
+    <!-- Окно для вывода гифки-->
     <Grid>
         <Image anim:ImageBehavior.AnimatedSource="{Binding path}"
                d:Source="/utilities/data/images/cat-yes-sir.gif"

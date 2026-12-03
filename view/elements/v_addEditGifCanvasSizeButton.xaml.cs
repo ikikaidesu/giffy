@@ -35,6 +35,8 @@ namespace giffy.view.elements
             set => SetValue(sizeCommandProperty, value);
         }
         public static readonly DependencyProperty sizeCommandProperty = DependencyProperty.Register("sizeCommand", typeof(ICommand), typeof(v_addEditGifCanvasSizeButton), new PropertyMetadata(default));
+
+        // Плоскость нашего куба
         public enum_sizeDirection direction
         {
             get => (enum_sizeDirection)GetValue(directionProperty);
@@ -95,10 +97,12 @@ namespace giffy.view.elements
             FinishDrag(sender, e);
         }
 
-        // метод обновления размера
-        // его суть в том, что пользователь его тянет и в зависимости от направления сам определяет уменьшать или увеличивать
-        // разницу же мы получаем через разницу позиции куба и позиции мыши
-        // далее мы просто передаем все данные для обработки
+        /// <summary>
+        /// Метод получения всех данных для изменения размера гифки.
+        /// <br/>
+        /// Суть в том, что мы вычисляем новый размер через разницу позиции мыши и этого куба.
+        /// </summary>
+        /// <param name="e"></param>
         void updateSize(MouseEventArgs e)
         {
             var point = e.GetPosition(container);

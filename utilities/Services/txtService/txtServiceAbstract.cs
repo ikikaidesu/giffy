@@ -12,6 +12,9 @@ using fileServ = giffy.utilities.Services.fileService.fileService;
 
 namespace giffy.utilities.Services.txtService
 {
+    /// <summary>
+    /// Сервис для взаимодействия с файлами типа .txt
+    /// </summary>
     public abstract class txtServiceAbstract : ITxtService
     {
         private dirService dirService;
@@ -26,14 +29,26 @@ namespace giffy.utilities.Services.txtService
             fulllPathFile = Path.Combine(projectDir, FileName);
         }
 
+        /// <summary>
+        /// Метод проверки существует ли файл
+        /// </summary>
+        /// <returns></returns>
         public bool checkIfFileExists()
         {
             return fileService.isFileExist(fulllPathFile);
         }
+
+        /// <summary>
+        /// Метод создания файла apiKey.txt
+        /// </summary>
         public void createFile()
         {
             fileService.createFile(fulllPathFile);
         }
+
+        /// <summary>
+        /// Метод создания файла apiKey.txt если его нет
+        /// </summary>
         public void createIfNotExist()
         {
             if (checkIfFileExists() == false)
@@ -41,6 +56,11 @@ namespace giffy.utilities.Services.txtService
                 createFile();
             }
         }
+
+        /// <summary>
+        /// Метод получения данных из файла apiKey.txt
+        /// </summary>
+        /// <returns></returns>
         public string getFileContent()
         {
             string result = "";
